@@ -24,8 +24,8 @@ export const PlayButton = ({ isPlaying, onToggle, size = 'md' }: PlayButtonProps
       onClick={onToggle}
       className={`${sizeClasses[size]} rounded-full flex items-center justify-center transition-all duration-300 ${
         isPlaying 
-          ? 'bg-accent text-accent-foreground animate-pulse-glow' 
-          : 'bg-primary text-primary-foreground hover:bg-accent hover:scale-105'
+          ? 'bg-accent text-accent-foreground' 
+          : 'bg-primary text-primary-foreground hover:bg-accent'
       }`}
     >
       {isPlaying ? (

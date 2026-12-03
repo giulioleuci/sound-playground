@@ -82,17 +82,17 @@ export function Spectrogram({
 
       switch (colorScheme) {
         case 'purple':
-          return `rgba(139, 92, 246, ${intensity})`;
+          return `rgba(15, 138, 157, ${intensity})`;
         case 'blue':
-          return `rgba(59, 130, 246, ${intensity})`;
+          return `rgba(74, 99, 168, ${intensity})`;
         case 'green':
-          return `rgba(34, 197, 94, ${intensity})`;
+          return `rgba(63, 138, 79, ${intensity})`;
         case 'rainbow': {
           const hue = (1 - intensity) * 240; // 240 (blue) to 0 (red)
           return `hsla(${hue}, 100%, 50%, ${intensity})`;
         }
         default:
-          return `rgba(139, 92, 246, ${intensity})`;
+          return `rgba(15, 138, 157, ${intensity})`;
       }
     },
     [colorScheme]
@@ -184,12 +184,12 @@ export function Spectrogram({
     <div className={cn('relative', className)}>
       <canvas
         ref={canvasRef}
-        className="w-full h-full rounded-lg bg-gray-900"
+        className="w-full h-full rounded-lg bg-slate-900"
         style={{ minHeight: '200px' }}
       />
       {!isActive && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50 rounded-lg">
-          <p className="text-white text-sm">
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded-lg">
+          <p className="text-sm text-white">
             Riproduci un suono per vedere lo spettro
           </p>
         </div>
@@ -263,10 +263,10 @@ export function Oscilloscope({
     analyser.getByteTimeDomainData(dataArray);
 
     // Draw waveform
-    ctx.strokeStyle = '#8b5cf6';
+    ctx.strokeStyle = '#4a63a8';
     ctx.lineWidth = 2;
     ctx.shadowBlur = 10;
-    ctx.shadowColor = '#8b5cf6';
+    ctx.shadowColor = '#4a63a8';
 
     ctx.beginPath();
 
@@ -321,12 +321,12 @@ export function Oscilloscope({
     <div className={cn('relative', className)}>
       <canvas
         ref={canvasRef}
-        className="w-full h-full rounded-lg bg-gray-900"
+        className="w-full h-full rounded-lg bg-slate-900"
         style={{ minHeight: '150px' }}
       />
       {!isActive && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50 rounded-lg">
-          <p className="text-white text-sm">
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded-lg">
+          <p className="text-sm text-white">
             Riproduci un suono per vedere la forma d'onda
           </p>
         </div>

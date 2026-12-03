@@ -123,22 +123,22 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
     return (
       <div className={cn('space-y-6', className)}>
         {/* Results Header */}
-        <div className="text-center p-8 bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-2xl">
-          <Trophy className="w-16 h-16 mx-auto mb-4 text-purple-600 dark:text-purple-400" />
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+        <div className="text-center p-8 bg-accent/10 rounded-lg">
+          <Trophy className="w-16 h-16 mx-auto mb-4 text-accent" />
+          <h3 className="text-2xl font-bold text-foreground mb-2">
             Quiz Completato!
           </h3>
-          <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">
-            Punteggio: <span className="font-bold text-purple-600 dark:text-purple-400">{score}%</span>
+          <p className="text-lg text-foreground mb-4">
+            Punteggio: <span className="font-bold text-accent">{score}%</span>
           </p>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-muted-foreground">
             Hai risposto correttamente a {correctCount} domande su {totalQuestions}
           </p>
         </div>
 
         {/* Review Answers */}
         <div className="space-y-4">
-          <h4 className="font-semibold text-gray-900 dark:text-gray-100">Rivedi le tue risposte:</h4>
+          <h4 className="font-semibold text-foreground">Rivedi le tue risposte:</h4>
           {questions.map((question, qIndex) => {
             const userAnswer = selectedAnswers[qIndex];
             const isCorrect = userAnswer === question.correctAnswer;
@@ -159,21 +159,21 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
                   ) : (
                     <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                   )}
-                  <p className="font-medium text-gray-900 dark:text-gray-100">{question.question}</p>
+                  <p className="font-medium text-foreground">{question.question}</p>
                 </div>
 
                 <div className="ml-8 space-y-2 text-sm">
-                  <p className="text-gray-700 dark:text-gray-300">
+                  <p className="text-foreground">
                     <span className="font-semibold">La tua risposta:</span> {question.options[userAnswer]}
                   </p>
                   {!isCorrect && (
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-foreground">
                       <span className="font-semibold">Risposta corretta:</span>{' '}
                       {question.options[question.correctAnswer]}
                     </p>
                   )}
                   {question.explanation && (
-                    <p className="text-gray-600 dark:text-gray-400 italic">{question.explanation}</p>
+                    <p className="text-muted-foreground italic">{question.explanation}</p>
                   )}
                 </div>
               </div>
@@ -185,7 +185,7 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
         <div className="flex justify-center">
           <button
             onClick={handleRestart}
-            className="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-colors"
+            className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-accent/90 transition-colors"
           >
             <RotateCcw className="w-5 h-5" />
             Rifai il Quiz
@@ -199,23 +199,23 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
     <div className={cn('space-y-6', className)}>
       {/* Progress */}
       <div className="space-y-2">
-        <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+        <div className="flex justify-between text-sm text-muted-foreground">
           <span>
             Domanda {currentQuestionIndex + 1} di {totalQuestions}
           </span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+        <div className="h-2 bg-muted rounded-full overflow-hidden">
           <div
-            className="h-full bg-purple-600 dark:bg-purple-500 transition-all duration-300"
+            className="h-full bg-accent transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
       </div>
 
       {/* Question */}
-      <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-6">
+      <div className="p-6 bg-card rounded-lg border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-6">
           {currentQuestion.question}
         </h3>
 
@@ -233,11 +233,11 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
                 disabled={hasAnswered}
                 className={cn(
                   'w-full text-left p-4 rounded-lg border-2 transition-all duration-200',
-                  'hover:border-purple-400 dark:hover:border-purple-500',
-                  !hasAnswered && 'hover:bg-purple-50 dark:hover:bg-purple-900/20',
+                  'hover:border-accent/40',
+                  !hasAnswered && 'hover:bg-accent/10',
                   isSelected &&
                     !showFeedback &&
-                    'border-purple-500 dark:border-purple-400 bg-purple-50 dark:bg-purple-900/20',
+                    'border-accent/40 bg-accent/10',
                   showFeedback &&
                     isSelected &&
                     isCorrect &&
@@ -250,18 +250,18 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
                     !isSelected &&
                     isCorrect &&
                     'border-green-500 dark:border-green-400 bg-green-50 dark:bg-green-900/20',
-                  !isSelected && !showFeedback && 'border-gray-200 dark:border-gray-700'
+                  !isSelected && !showFeedback && 'border-border'
                 )}
               >
                 <div className="flex items-center gap-3">
                   <div
                     className={cn(
                       'w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0',
-                      isSelected && !showFeedback && 'border-purple-500 dark:border-purple-400',
+                      isSelected && !showFeedback && 'border-accent/40',
                       showFeedback && isSelected && isCorrect && 'border-green-500 dark:border-green-400',
                       showFeedback && isSelected && !isCorrect && 'border-red-500 dark:border-red-400',
                       showFeedback && !isSelected && isCorrect && 'border-green-500 dark:border-green-400',
-                      !isSelected && !showFeedback && 'border-gray-300 dark:border-gray-600'
+                      !isSelected && !showFeedback && 'border-border'
                     )}
                   >
                     {showFeedback && isCorrect && (
@@ -271,7 +271,7 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
                       <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" />
                     )}
                   </div>
-                  <span className="text-gray-900 dark:text-gray-100">{option}</span>
+                  <span className="text-foreground">{option}</span>
                 </div>
               </button>
             );
@@ -280,9 +280,9 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
 
         {/* Explanation */}
         {hasAnswered && currentQuestion.explanation && (
-          <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+          <div className="mt-4 p-4 bg-muted/60 rounded-lg border border-border">
             <p className="text-sm text-blue-900 dark:text-blue-100">
-              <span className="font-semibold">💡 Spiegazione:</span> {currentQuestion.explanation}
+              <span className="font-semibold">Spiegazione:</span> {currentQuestion.explanation}
             </p>
           </div>
         )}
@@ -293,7 +293,7 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-colors"
+            className="px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-accent/90 transition-colors"
           >
             {currentQuestionIndex < totalQuestions - 1 ? 'Prossima Domanda' : 'Vedi Risultati'}
           </button>

@@ -255,9 +255,9 @@ const Module7 = () => {
                     }`}
                     style={{ left: `${position}%` }}
                   >
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold ${
+                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center text-sm font-bold ${
                       activeNote === i 
-                        ? 'bg-accent text-white shadow-glow' 
+                        ? 'bg-accent text-accent-foreground' 
                         : 'bg-primary text-primary-foreground'
                     }`}>
                       {note.name}
@@ -372,7 +372,7 @@ const Module7 = () => {
           </div>
 
           <div className="module-card text-center">
-            <div className="text-3xl font-bold text-violet-500 mb-2">2/3</div>
+            <div className="text-3xl font-bold text-accent mb-2">2/3</div>
             <div className="text-sm font-medium">Scendere di quinta</div>
             <div className="text-xs text-muted-foreground">
               Do → Fa (poi ×2 per l'ottava)

@@ -27,7 +27,7 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
     return (
       <div className={cn('flex items-center gap-3', className)}>
         <Progress value={completionPercentage} className="flex-1 h-2" />
-        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 min-w-[60px]">
+        <span className="text-sm font-semibold text-foreground min-w-[60px]">
           {completedCount}/{totalModules}
         </span>
       </div>
@@ -39,12 +39,12 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-purple-600" />
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
+          <Trophy className="w-5 h-5 text-accent" />
+          <h3 className="font-semibold text-foreground">
             Il Tuo Progresso
           </h3>
         </div>
-        <span className="text-sm text-gray-600 dark:text-gray-400">
+        <span className="text-sm text-muted-foreground">
           {completedCount} di {totalModules} moduli completati
         </span>
       </div>
@@ -52,9 +52,9 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
       {/* Progress Bar */}
       <div className="space-y-2">
         <Progress value={completionPercentage} className="h-3" />
-        <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+        <div className="flex justify-between text-xs text-muted-foreground">
           <span>0%</span>
-          <span className="font-semibold text-purple-600 dark:text-purple-400">
+          <span className="font-semibold text-accent">
             {completionPercentage}%
           </span>
           <span>100%</span>
@@ -75,21 +75,21 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
                 className={cn(
                   'flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors',
                   isCompleted && 'bg-green-50 dark:bg-green-900/20',
-                  isVisited && !isCompleted && 'bg-purple-50 dark:bg-purple-900/20',
-                  !isVisited && 'bg-gray-50 dark:bg-gray-800'
+                  isVisited && !isCompleted && 'bg-accent/10',
+                  !isVisited && 'bg-muted'
                 )}
               >
                 {isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
                 ) : (
-                  <Circle className="w-4 h-4 text-gray-400 dark:text-gray-600 flex-shrink-0" />
+                  <Circle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                 )}
                 <span
                   className={cn(
                     'font-medium',
                     isCompleted && 'text-green-700 dark:text-green-300',
-                    isVisited && !isCompleted && 'text-purple-700 dark:text-purple-300',
-                    !isVisited && 'text-gray-500 dark:text-gray-400'
+                    isVisited && !isCompleted && 'text-accent',
+                    !isVisited && 'text-muted-foreground'
                   )}
                 >
                   Modulo {moduleNum}
@@ -102,14 +102,14 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
 
       {/* Milestone Messages */}
       {completionPercentage === 100 && (
-        <div className="mt-3 p-4 bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 rounded-lg border border-purple-200 dark:border-purple-800">
+        <div className="mt-3 p-4 bg-accent/10 rounded-lg border border-accent/40">
           <div className="flex items-center gap-3">
-            <Trophy className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            <Trophy className="w-6 h-6 text-accent" />
             <div>
-              <p className="font-bold text-purple-900 dark:text-purple-100">
-                🎉 Congratulazioni!
+              <p className="font-bold text-foreground">
+                Congratulazioni!
               </p>
-              <p className="text-sm text-purple-700 dark:text-purple-300">
+              <p className="text-sm text-accent">
                 Hai completato tutti i moduli di Sound Playground!
               </p>
             </div>
@@ -127,9 +127,9 @@ export function ProgressBadge() {
   const { completionPercentage } = useModuleProgress();
 
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-100 dark:bg-purple-900/30 rounded-full">
-      <div className="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-pulse" />
-      <span className="text-sm font-semibold text-purple-900 dark:text-purple-100">
+    <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent/10 rounded-full">
+      <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+      <span className="text-sm font-semibold text-foreground">
         {completionPercentage}%
       </span>
     </div>

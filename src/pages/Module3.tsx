@@ -68,7 +68,7 @@ const Module3 = () => {
             frequency={frequency}
             amplitude={amplitude}
             isAnimating={isPlaying}
-            waveColor="#ec4899"
+            waveColor="#cf4a2e"
           />
 
           <div className="mt-6 space-y-6">
@@ -80,7 +80,7 @@ const Module3 = () => {
               step={1}
               label="Ampiezza (volume)"
               unit="%"
-              color="#ec4899"
+              color="#cf4a2e"
             />
 
             <div className="flex justify-center">
@@ -120,14 +120,13 @@ const Module3 = () => {
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="module-card">
             <h4 className="font-semibold mb-3 flex items-center gap-2">
-              <span className="text-2xl">🔈</span> 
               Suono debole
             </h4>
             <WaveVisualizer
               frequency={440}
               amplitude={25}
               isAnimating={true}
-              waveColor="#ec4899"
+              waveColor="#cf4a2e"
               showGrid={false}
             />
             <p className="text-sm text-muted-foreground mt-3">
@@ -137,14 +136,13 @@ const Module3 = () => {
           
           <div className="module-card">
             <h4 className="font-semibold mb-3 flex items-center gap-2">
-              <span className="text-2xl">🔊</span> 
               Suono forte
             </h4>
             <WaveVisualizer
               frequency={440}
               amplitude={80}
               isAnimating={true}
-              waveColor="#ec4899"
+              waveColor="#cf4a2e"
               showGrid={false}
             />
             <p className="text-sm text-muted-foreground mt-3">
@@ -154,14 +152,14 @@ const Module3 = () => {
         </div>
 
         {/* Summary */}
-        <div className="module-card bg-gradient-to-br from-pink-500/5 to-purple-500/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-4">
-            📊 Riepilogo: cosa cambia cosa?
+            Riepilogo: cosa cambia cosa?
           </h4>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-background">
+            <div className="p-4 rounded-lg bg-background">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-3 h-3 rounded-full bg-violet-500" />
+                <div className="w-3 h-3 rounded-full bg-accent" />
                 <span className="font-medium">Frequenza</span>
               </div>
               <ul className="text-sm text-muted-foreground space-y-1">
@@ -170,9 +168,9 @@ const Module3 = () => {
                 <li>→ Si misura in Hz</li>
               </ul>
             </div>
-            <div className="p-4 rounded-xl bg-background">
+            <div className="p-4 rounded-lg bg-background">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-3 h-3 rounded-full bg-pink-500" />
+                <div className="w-3 h-3 rounded-full bg-accent" />
                 <span className="font-medium"><TermTooltip term="ampiezza">Ampiezza</TermTooltip></span>
               </div>
               <ul className="text-sm text-muted-foreground space-y-1">

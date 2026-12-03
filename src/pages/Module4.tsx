@@ -13,7 +13,6 @@ type WaveType = 'sine' | 'square' | 'triangle' | 'sawtooth';
 interface InstrumentType {
   id: WaveType;
   name: string;
-  icon: string;
   color: string;
   description: string;
 }
@@ -22,29 +21,25 @@ const instruments: InstrumentType[] = [
   {
     id: 'sine',
     name: 'Onda sinusoidale',
-    icon: '〰️',
-    color: '#3b82f6',
+    color: '#0f8a9d',
     description: 'Solo la fondamentale (1° armonico). Suono puro senza armonici superiori.'
   },
   {
     id: 'triangle',
     name: 'Onda triangolare',
-    icon: '📐',
-    color: '#8b5cf6',
+    color: '#4a63a8',
     description: 'Armonici dispari (1°, 3°, 5°...) con decadimento quadratico (1, 1/9, 1/25...).'
   },
   {
     id: 'square',
     name: 'Onda quadra',
-    icon: '⬜',
-    color: '#f97316',
+    color: '#c47f0c',
     description: 'Armonici dispari (1°, 3°, 5°...) con decadimento lineare (1, 1/3, 1/5...).'
   },
   {
     id: 'sawtooth',
     name: 'Onda a dente di sega',
-    icon: '🪚',
-    color: '#ef4444',
+    color: '#cf4a2e',
     description: 'Tutti gli armonici (1°, 2°, 3°, 4°...) con decadimento lineare (1, 1/2, 1/3...).'
   },
 ];
@@ -235,9 +230,9 @@ const Module4 = () => {
               <button
                 key={inst.id}
                 onClick={() => playInstrument(inst.id)}
-                className={`p-4 rounded-xl border-2 transition-all duration-300 ${
+                className={`p-4 rounded-lg border-2 transition-all duration-300 ${
                   activeInstrument === inst.id 
-                    ? 'border-current scale-105 shadow-lg' 
+                    ? 'border-current' 
                     : 'border-transparent bg-muted/50 hover:bg-muted'
                 }`}
                 style={{
@@ -245,7 +240,6 @@ const Module4 = () => {
                   boxShadow: activeInstrument === inst.id ? `0 0 20px ${inst.color}40` : undefined,
                 }}
               >
-                <div className="text-3xl mb-2">{inst.icon}</div>
                 <div className="font-medium text-sm">{inst.name}</div>
                 {activeInstrument === inst.id && isPlaying && (
                   <div className="mt-2">
@@ -274,7 +268,7 @@ const Module4 = () => {
             </h4>
             <canvas
               ref={canvasRef}
-              className="w-full h-48 rounded-xl wave-canvas"
+              className="w-full h-48 rounded-lg wave-canvas"
               style={{ display: 'block' }}
             />
             <p className="text-sm text-muted-foreground mt-4">
@@ -293,9 +287,9 @@ const Module4 = () => {
               audioSource={oscillatorRef.current}
               fftSize={2048}
               colorScheme={
-                instruments.find(i => i.id === activeInstrument)?.color === '#3b82f6' ? 'blue' :
-                instruments.find(i => i.id === activeInstrument)?.color === '#8b5cf6' ? 'purple' :
-                instruments.find(i => i.id === activeInstrument)?.color === '#ef4444' ? 'rainbow' :
+                instruments.find(i => i.id === activeInstrument)?.color === '#0f8a9d' ? 'blue' :
+                instruments.find(i => i.id === activeInstrument)?.color === '#4a63a8' ? 'purple' :
+                instruments.find(i => i.id === activeInstrument)?.color === '#cf4a2e' ? 'rainbow' :
                 'purple'
               }
               showFrequencyLabels={true}
@@ -316,7 +310,6 @@ const Module4 = () => {
               onClick={() => playInstrument(inst.id)}
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-2xl">{inst.icon}</span>
                 <h4 className="font-semibold">{inst.name}</h4>
               </div>
               

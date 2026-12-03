@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Home } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
 import { ProgressBadge } from '@/components/ProgressBar';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 
@@ -24,7 +24,7 @@ export const ModuleLayout = ({
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+      <header className="sticky top-0 z-50 bg-background border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
@@ -60,9 +60,10 @@ export const ModuleLayout = ({
               {nextModule && (
                 <Link
                   to={nextModule.path}
-                  className="text-sm text-accent hover:text-accent/80 transition-colors"
+                  className="text-sm text-accent hover:text-accent/80 transition-colors flex items-center gap-1"
                 >
-                  {nextModule.title} →
+                  <span className="hidden sm:inline">{nextModule.title}</span>
+                  <ArrowRight size={16} />
                 </Link>
               )}
             </div>
@@ -73,11 +74,11 @@ export const ModuleLayout = ({
       {/* Main content */}
       <main className="container mx-auto px-4 py-8 animate-fade-in">
         {/* Title section */}
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 text-foreground">
+        <div className="max-w-4xl mx-auto mb-12">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
             {title}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
             {description}
           </p>
         </div>

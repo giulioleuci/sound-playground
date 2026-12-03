@@ -129,15 +129,15 @@ export default function Sfida() {
 
   if (selectedChallenge && questions.length > 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-        <header className="sticky top-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+      <div className="min-h-screen bg-background">
+        <header className="sticky top-0 z-10 bg-background border-b border-border">
           <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <h1 className="text-2xl font-bold text-foreground">
               {CHALLENGES[selectedChallenge as keyof typeof CHALLENGES].title}
             </h1>
             <button
               onClick={handleBackToMenu}
-              className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              className="px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               Torna al Menu
             </button>
@@ -156,18 +156,18 @@ export default function Sfida() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <header className="sticky top-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+    <div className="min-h-screen bg-background">
+      <header className="sticky top-0 z-10 bg-background border-b border-border">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Trophy className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <Trophy className="w-8 h-8 text-accent" />
+            <h1 className="text-2xl font-bold text-foreground">
               Modalità Sfida
             </h1>
           </div>
           <Link
             to="/"
-            className="flex items-center gap-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors"
           >
             <Home className="w-5 h-5" />
             <span className="hidden sm:inline">Home</span>
@@ -177,10 +177,10 @@ export default function Sfida() {
 
       <main className="max-w-6xl mx-auto px-6 py-12">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+          <h2 className="text-3xl font-bold text-foreground mb-4">
             Allena il Tuo Orecchio Musicale
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Metti alla prova le tue abilità di ascolto con quiz interattivi.
             Migliora la tua percezione di intervalli, frequenze e timbri!
           </p>
@@ -191,21 +191,21 @@ export default function Sfida() {
             <button
               key={key}
               onClick={() => handleStartChallenge(key)}
-              className="group p-8 bg-white dark:bg-gray-800 rounded-xl shadow-md border-2 border-gray-200 dark:border-gray-700 hover:border-purple-400 dark:hover:border-purple-600 hover:shadow-xl transition-all"
+              className="group p-8 bg-card rounded-lg border border-border hover:border-accent/40  transition-all"
             >
               <div className="flex flex-col items-center text-center">
-                <div className="p-4 bg-purple-100 dark:bg-purple-900/30 rounded-full mb-4 group-hover:scale-110 transition-transform">
-                  <div className="text-purple-600 dark:text-purple-400">
+                <div className="p-4 bg-accent/10 rounded-full mb-4 group-hover:scale-110 transition-transform">
+                  <div className="text-accent">
                     {challenge.icon}
                   </div>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                <h3 className="text-xl font-bold text-foreground mb-2">
                   {challenge.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-muted-foreground mb-4">
                   {challenge.description}
                 </p>
-                <div className="px-4 py-2 bg-purple-600 text-white rounded-lg font-semibold group-hover:bg-purple-700 transition-colors">
+                <div className="px-4 py-2 bg-accent text-accent-foreground rounded-lg font-semibold group-hover:bg-accent/90 transition-colors">
                   Inizia Sfida
                 </div>
               </div>
@@ -213,9 +213,9 @@ export default function Sfida() {
           ))}
         </div>
 
-        <div className="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+        <div className="mt-12 p-6 bg-muted/60 rounded-lg border border-border">
           <h3 className="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">
-            💡 Suggerimenti per l'Ear Training
+            Suggerimenti per l'Ear Training
           </h3>
           <ul className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
             <li>• Usa cuffie di buona qualità per distinguere meglio le sfumature</li>

@@ -59,10 +59,10 @@ export default function Module12() {
       ctx.stroke();
 
       // Draw composite waveform
-      ctx.strokeStyle = '#8b5cf6';
+      ctx.strokeStyle = '#4a63a8';
       ctx.lineWidth = 2;
       ctx.shadowBlur = 10;
-      ctx.shadowColor = '#8b5cf6';
+      ctx.shadowColor = '#4a63a8';
 
       ctx.beginPath();
 
@@ -218,19 +218,19 @@ export default function Module12() {
         </InfoBox>
 
         {/* Waveform Visualization */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Forma d'onda composita
           </h3>
           <canvas
             ref={canvasRef}
-            className="w-full h-48 rounded-lg bg-gray-900"
+            className="w-full h-48 rounded-lg bg-slate-900"
           />
         </div>
 
         {/* Base Frequency Control */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Frequenza Base
           </h3>
           <Slider
@@ -245,11 +245,11 @@ export default function Module12() {
         </div>
 
         {/* Hammond Drawbars */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Drawbars (stile Organo Hammond)
           </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+          <p className="text-sm text-muted-foreground mb-6">
             Regola l'intensità di ciascun armonico per creare timbri unici
           </p>
 
@@ -257,10 +257,10 @@ export default function Module12() {
             {harmonics.map((harmonic, index) => (
               <div key={index} className="space-y-2">
                 <div className="text-center">
-                  <p className="text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  <p className="text-xs font-semibold text-foreground">
                     {harmonic.label}
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     {harmonic.number}×
                   </p>
                 </div>
@@ -281,7 +281,7 @@ export default function Module12() {
                       width: '8px',
                     }}
                   />
-                  <span className="mt-2 text-lg font-bold text-purple-600 dark:text-purple-400">
+                  <span className="mt-2 text-lg font-bold text-accent">
                     {harmonic.level}
                   </span>
                 </div>

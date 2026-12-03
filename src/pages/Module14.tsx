@@ -376,25 +376,25 @@ export default function Module14() {
         </InfoBox>
 
         {/* Shepard Tone */}
-        <div className="p-6 bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-xl border-2 border-purple-200 dark:border-purple-800">
+        <div className="p-6 bg-accent/10 rounded-lg border-2 border-accent/40">
           <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-purple-600 dark:bg-purple-700 rounded-lg">
+            <div className="p-3 bg-accent rounded-lg">
               <TrendingUp className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Shepard Tone - La Scala Infinita
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-foreground mb-4">
                 Un'illusione auditiva che sembra salire (o scendere) all'infinito senza mai
                 fermarsi. Usata in film come "Dunkirk" e "The Dark Knight" per creare tensione.
               </p>
 
-              <div className="p-4 bg-white dark:bg-gray-800 rounded-lg mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+              <div className="p-4 bg-card rounded-lg mb-4">
+                <p className="text-sm text-foreground mb-2">
                   <strong>Come funziona:</strong>
                 </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-muted-foreground">
                   Suonano simultaneamente 5 ottave della stessa nota. Mentre le frequenze salgono,
                   le ottave più basse svaniscono gradualmente (fade out) e quelle più alte emergono
                   (fade in). Il cervello percepisce solo la direzione del movimento, non il "ciclo"!
@@ -412,7 +412,7 @@ export default function Module14() {
               {/* Spectrogram for Shepard Tone */}
               {shepardPlaying && shepardMasterGainRef.current && (
                 <div className="mt-6">
-                  <h4 className="text-md font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                  <h4 className="text-md font-semibold text-foreground mb-3">
                     Spettro delle ottave sovrapposte
                   </h4>
                   <Spectrogram
@@ -420,7 +420,7 @@ export default function Module14() {
                     fftSize={2048}
                     colorScheme="blue"
                   />
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-3">
+                  <p className="text-sm text-muted-foreground mt-3">
                     Lo spettrogramma mostra le 5 ottave che suonano simultaneamente.
                     Osserva come le frequenze si spostano verso l'alto mentre
                     l'ampiezza si distribuisce con una curva gaussiana.
@@ -432,27 +432,27 @@ export default function Module14() {
         </div>
 
         {/* Missing Fundamental */}
-        <div className="p-6 bg-gradient-to-br from-blue-50 to-green-50 dark:from-blue-900/20 dark:to-green-900/20 rounded-xl border-2 border-blue-200 dark:border-blue-800">
+        <div className="p-6 bg-muted/40 rounded-lg border border-border">
           <div className="flex items-start gap-4 mb-4">
             <div className="p-3 bg-blue-600 dark:bg-blue-700 rounded-lg">
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Fondamentale Mancante
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-foreground mb-4">
                 Il cervello "sente" una nota anche se la sua{' '}
                 <TermTooltip term="fondamentale">frequenza fondamentale</TermTooltip>{' '}
                 non è fisicamente presente! Questo permette agli altoparlanti piccoli di
                 riprodurre bassi che non possono fisicamente generare.
               </p>
 
-              <div className="p-4 bg-white dark:bg-gray-800 rounded-lg mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+              <div className="p-4 bg-card rounded-lg mb-4">
+                <p className="text-sm text-foreground mb-2">
                   <strong>L'esperimento:</strong>
                 </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                <p className="text-sm text-muted-foreground mb-3">
                   Suoniamo solo gli <TermTooltip term="armonici">armonici</TermTooltip> 2°, 3°, 4°, 5° e 6°
                   di una nota a 200 Hz (cioè: 400, 600, 800, 1000, 1200 Hz).
                   La fondamentale di 200 Hz <strong>non viene suonata</strong>, eppure il cervello
@@ -483,7 +483,7 @@ export default function Module14() {
               {/* Spectrogram for Missing Fundamental */}
               {missingFundPlaying && missingFundMasterGainRef.current && (
                 <div className="mt-6">
-                  <h4 className="text-md font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                  <h4 className="text-md font-semibold text-foreground mb-3">
                     Spettro degli armonici senza fondamentale
                   </h4>
                   <Spectrogram
@@ -491,7 +491,7 @@ export default function Module14() {
                     fftSize={2048}
                     colorScheme="green"
                   />
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-3">
+                  <p className="text-sm text-muted-foreground mt-3">
                     Lo spettrogramma mostra solo gli armonici 2°, 3°, 4°, 5° e 6° (400, 600, 800, 1000, 1200 Hz).
                     La fondamentale a 200 Hz è completamente assente, ma il cervello la percepisce comunque!
                   </p>
@@ -502,26 +502,26 @@ export default function Module14() {
         </div>
 
         {/* Mascheramento (Masking) */}
-        <div className="p-6 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-xl border-2 border-orange-200 dark:border-orange-800">
+        <div className="p-6 bg-muted/40 rounded-lg border-2 border-orange-200 dark:border-orange-800">
           <div className="flex items-start gap-4 mb-4">
             <div className="p-3 bg-orange-600 dark:bg-orange-700 rounded-lg">
               <Layers className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Mascheramento Uditivo
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-foreground mb-4">
                 Un suono forte "nasconde" suoni più deboli a frequenze vicine.
                 Questo fenomeno è sfruttato nella compressione audio (MP3, AAC) per
                 rimuovere frequenze che non percepiremmo comunque!
               </p>
 
-              <div className="p-4 bg-white dark:bg-gray-800 rounded-lg mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+              <div className="p-4 bg-card rounded-lg mb-4">
+                <p className="text-sm text-foreground mb-2">
                   <strong>L'esperimento:</strong>
                 </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                <p className="text-sm text-muted-foreground mb-3">
                   Suoniamo tre frequenze: un tono forte a 1000 Hz, uno debole a 1050 Hz (mascherato),
                   e uno debole a 1500 Hz (non mascherato). Riesci a sentire tutti e tre?
                 </p>
@@ -553,36 +553,36 @@ export default function Module14() {
         </div>
 
         {/* Ottava Phantom (Dichotic) */}
-        <div className="p-6 bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20 rounded-xl border-2 border-pink-200 dark:border-pink-800">
+        <div className="p-6 bg-accent/10 rounded-lg border-2 border-accent/40">
           <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-pink-600 dark:bg-pink-700 rounded-lg">
+            <div className="p-3 bg-accent rounded-lg">
               <Headphones className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Ottava Phantom (Ascolto Dicotico)
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-foreground mb-4">
                 Quando frequenze diverse arrivano ai due orecchi separatamente, il cervello
                 può percepire una terza frequenza "fantasma" nel mezzo!
               </p>
 
-              <div className="p-4 bg-white dark:bg-gray-800 rounded-lg mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
-                  <strong>⚠️ Usa le cuffie stereo!</strong>
+              <div className="p-4 bg-card rounded-lg mb-4">
+                <p className="text-sm text-foreground mb-2">
+                  <strong>Usa le cuffie stereo!</strong>
                 </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                <p className="text-sm text-muted-foreground mb-3">
                   Inviamo 400 Hz all'orecchio sinistro e 800 Hz al destro. Alcuni percepiscono
                   una frequenza intermedia (~600 Hz) che sembra provenire dal centro della testa!
                 </p>
                 <div className="flex justify-between text-sm">
                   <div className="flex items-center gap-2">
-                    <span className="text-pink-600 dark:text-pink-400">◀ Sinistra</span>
+                    <span className="text-accent">◀ Sinistra</span>
                     <span>400 Hz</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span>800 Hz</span>
-                    <span className="text-purple-600 dark:text-purple-400">Destra ▶</span>
+                    <span className="text-accent">Destra ▶</span>
                   </div>
                 </div>
               </div>
@@ -599,26 +599,26 @@ export default function Module14() {
         </div>
 
         {/* Paradosso del Tritono */}
-        <div className="p-6 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 rounded-xl border-2 border-green-200 dark:border-green-800">
+        <div className="p-6 bg-muted/40 rounded-lg border-2 border-green-200 dark:border-green-800">
           <div className="flex items-start gap-4 mb-4">
             <div className="p-3 bg-teal-600 dark:bg-teal-700 rounded-lg">
               <Music className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Paradosso del Tritono (Deutsch)
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-foreground mb-4">
                 Due note separate da un tritono (6 semitoni) usando Shepard tones:
                 alcune persone le percepiscono come ascendenti, altre come discendenti!
                 La percezione dipende dalla lingua madre e dal contesto culturale.
               </p>
 
-              <div className="p-4 bg-white dark:bg-gray-800 rounded-lg mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+              <div className="p-4 bg-card rounded-lg mb-4">
+                <p className="text-sm text-foreground mb-2">
                   <strong>L'esperimento:</strong>
                 </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-muted-foreground">
                   Ascolterai coppie di note (Shepard tones) separate da un tritono.
                   Senti la seconda nota come più alta o più bassa della prima?
                   Non c'è risposta "giusta" - è un'illusione auditiva!
@@ -637,16 +637,16 @@ export default function Module14() {
         </div>
 
         {/* McGurk Effect - Text Only (requires video) */}
-        <div className="p-6 bg-gradient-to-br from-gray-50 to-slate-50 dark:from-gray-900/20 dark:to-slate-900/20 rounded-xl border-2 border-gray-200 dark:border-gray-800">
+        <div className="p-6 bg-muted/40 rounded-lg border-2 border-border">
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-gray-600 dark:bg-gray-700 rounded-lg">
+            <div className="p-3 bg-primary rounded-lg">
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 Effetto McGurk
               </h3>
-              <p className="text-gray-700 dark:text-gray-300">
+              <p className="text-foreground">
                 Vedere il movimento labiale "ga" mentre si ascolta "ba" fa percepire "da".
                 La vista e l'udito si integrano nel cervello! Questo effetto richiede video,
                 cerca "McGurk effect" su YouTube per sperimentarlo.

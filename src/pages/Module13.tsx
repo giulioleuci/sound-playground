@@ -86,11 +86,11 @@ export default function Module13() {
       const sustainLevel = baseline - sustain * (baseline - peak);
 
       // Draw ADSR curve
-      ctx.strokeStyle = '#8b5cf6';
-      ctx.fillStyle = 'rgba(139, 92, 246, 0.1)';
+      ctx.strokeStyle = '#4a63a8';
+      ctx.fillStyle = 'rgba(15, 138, 157, 0.1)';
       ctx.lineWidth = 3;
       ctx.shadowBlur = 10;
-      ctx.shadowColor = '#8b5cf6';
+      ctx.shadowColor = '#4a63a8';
 
       ctx.beginPath();
       ctx.moveTo(padding, baseline);
@@ -117,7 +117,7 @@ export default function Module13() {
       ctx.fill();
 
       // Draw phase labels
-      ctx.fillStyle = '#8b5cf6';
+      ctx.fillStyle = '#4a63a8';
       ctx.font = 'bold 14px sans-serif';
       ctx.textAlign = 'center';
 
@@ -134,7 +134,7 @@ export default function Module13() {
       }
 
       // Draw vertical phase separators
-      ctx.strokeStyle = 'rgba(139, 92, 246, 0.3)';
+      ctx.strokeStyle = 'rgba(15, 138, 157, 0.3)';
       ctx.lineWidth = 1;
       ctx.setLineDash([5, 5]);
 
@@ -236,27 +236,27 @@ export default function Module13() {
         </InfoBox>
 
         {/* ADSR Visualization */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Grafico Inviluppo ADSR
           </h3>
           <canvas
             ref={canvasRef}
-            className="w-full h-64 rounded-lg bg-gray-50 dark:bg-gray-900"
+            className="w-full h-64 rounded-lg bg-muted"
           />
         </div>
 
         {/* Oscilloscope visualization */}
         {isPlaying && activeGainRef.current && (
-          <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          <div className="p-6 bg-card rounded-lg">
+            <h3 className="text-lg font-semibold text-foreground mb-4">
               Inviluppo in tempo reale
             </h3>
             <Oscilloscope
               audioSource={activeGainRef.current as any}
               fftSize={2048}
             />
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-3">
+            <p className="text-sm text-muted-foreground mt-3">
               L'oscilloscopio mostra l'inviluppo ADSR in tempo reale.
               Osserva come l'ampiezza segue le fasi Attack, Decay, Sustain e Release.
             </p>
@@ -264,8 +264,8 @@ export default function Module13() {
         )}
 
         {/* Preset Buttons */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Preset Strumenti
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -273,16 +273,16 @@ export default function Module13() {
               <button
                 key={name}
                 onClick={() => loadPreset(name)}
-                className="p-4 bg-purple-50 dark:bg-purple-900/20 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg border-2 border-purple-200 dark:border-purple-800 transition-colors"
+                className="p-4 bg-accent/10 hover:bg-accent/10 rounded-lg border-2 border-accent/40 transition-colors"
               >
                 <div className="flex flex-col items-center gap-2">
-                  {name === 'piano' && <Piano className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  {name === 'organ' && <Music className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  {name === 'strings' && <Music className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  {name === 'pluck' && <Guitar className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  {name === 'pad' && <Music className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  {name === 'brass' && <Music className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
-                  <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 capitalize">
+                  {name === 'piano' && <Piano className="w-6 h-6 text-accent" />}
+                  {name === 'organ' && <Music className="w-6 h-6 text-accent" />}
+                  {name === 'strings' && <Music className="w-6 h-6 text-accent" />}
+                  {name === 'pluck' && <Guitar className="w-6 h-6 text-accent" />}
+                  {name === 'pad' && <Music className="w-6 h-6 text-accent" />}
+                  {name === 'brass' && <Music className="w-6 h-6 text-accent" />}
+                  <span className="text-sm font-semibold text-foreground capitalize">
                     {name}
                   </span>
                 </div>
@@ -293,8 +293,8 @@ export default function Module13() {
 
         {/* ADSR Controls */}
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+          <div className="p-6 bg-card rounded-lg space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">
               Attack
             </h3>
             <Slider
@@ -306,13 +306,13 @@ export default function Module13() {
               unit="s"
               label={`${attack.toFixed(3)} s`}
             />
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Tempo per raggiungere il volume massimo
             </p>
           </div>
 
-          <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+          <div className="p-6 bg-card rounded-lg space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">
               Decay
             </h3>
             <Slider
@@ -324,13 +324,13 @@ export default function Module13() {
               unit="s"
               label={`${decay.toFixed(2)} s`}
             />
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Tempo per scendere al livello di sustain
             </p>
           </div>
 
-          <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+          <div className="p-6 bg-card rounded-lg space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">
               Sustain
             </h3>
             <Slider
@@ -342,13 +342,13 @@ export default function Module13() {
               unit=""
               label={`${(sustain * 100).toFixed(0)}%`}
             />
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Livello mantenuto (0-100%)
             </p>
           </div>
 
-          <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+          <div className="p-6 bg-card rounded-lg space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">
               Release
             </h3>
             <Slider
@@ -360,15 +360,15 @@ export default function Module13() {
               unit="s"
               label={`${release.toFixed(2)} s`}
             />
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Tempo per tornare a silenzio
             </p>
           </div>
         </div>
 
         {/* Frequency Control */}
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="p-6 bg-card rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
             Frequenza Nota
           </h3>
           <Slider
@@ -387,7 +387,7 @@ export default function Module13() {
           <button
             onClick={handlePlayNote}
             disabled={isPlaying}
-            className="px-8 py-4 bg-purple-600 text-white rounded-xl font-bold text-lg hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-lg"
+            className="px-8 py-4 bg-accent text-accent-foreground rounded-lg font-bold text-lg hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isPlaying ? 'Riproduzione...' : 'Riproduci Nota'}
           </button>

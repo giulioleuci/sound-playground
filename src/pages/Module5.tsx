@@ -165,9 +165,9 @@ const Module5 = () => {
       ctx.stroke();
 
       // Draw combined wave
-      ctx.strokeStyle = '#f97316';
+      ctx.strokeStyle = '#c47f0c';
       ctx.lineWidth = 3;
-      ctx.shadowColor = '#f97316';
+      ctx.shadowColor = '#c47f0c';
       ctx.shadowBlur = 10;
       ctx.beginPath();
 
@@ -228,7 +228,7 @@ const Module5 = () => {
             {harmonics.map((h) => (
               <div
                 key={h.n}
-                className={`p-3 rounded-xl border-2 transition-all cursor-pointer ${
+                className={`p-3 rounded-lg border-2 transition-all cursor-pointer ${
                   h.active
                     ? 'border-accent bg-accent/10'
                     : 'border-transparent bg-muted/50 hover:bg-muted'
@@ -241,7 +241,7 @@ const Module5 = () => {
                   <button
                     onClick={() => toggleHarmonic(h.n)}
                     className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                      h.active ? 'bg-accent text-white' : 'bg-muted'
+                      h.active ? 'bg-accent text-accent-foreground' : 'bg-muted'
                     }`}
                   >
                     {h.active ? <Minus size={14} /> : <Plus size={14} />}
@@ -275,7 +275,7 @@ const Module5 = () => {
             <button
               onClick={addMoreHarmonics}
               disabled={harmonics.length >= 30}
-              className="px-4 py-2 rounded-full bg-accent text-white hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-4 py-2 rounded-full bg-accent text-accent-foreground hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               <Plus size={16} />
               Aggiungi 5 armonici
@@ -289,7 +289,7 @@ const Module5 = () => {
           {/* Combined wave display */}
           <canvas
             ref={canvasRef}
-            className="w-full h-32 rounded-xl wave-canvas mb-4"
+            className="w-full h-32 rounded-lg wave-canvas mb-4"
           />
 
           <div className="flex justify-center">
@@ -329,9 +329,9 @@ const Module5 = () => {
         </InfoBox>
 
         {/* Visual explanation */}
-        <div className="module-card bg-gradient-to-br from-orange-500/5 to-red-500/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-4">
-            🎼 Come funziona?
+            Come funziona?
           </h4>
           <div className="space-y-4 text-muted-foreground">
             <p>
@@ -356,7 +356,7 @@ const Module5 = () => {
             <div className="text-xs text-muted-foreground">Un'ottava sopra</div>
           </div>
           <div className="module-card text-center">
-            <div className="text-3xl font-bold text-violet-500 mb-2">3:1</div>
+            <div className="text-3xl font-bold text-accent mb-2">3:1</div>
             <div className="text-sm font-medium">3° armonico</div>
             <div className="text-xs text-muted-foreground">Ottava + quinta</div>
           </div>

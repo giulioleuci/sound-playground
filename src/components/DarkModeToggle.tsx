@@ -18,9 +18,9 @@ export function DarkModeToggle({ className }: { className?: string }) {
       onClick={handleToggle}
       className={cn(
         'p-2 rounded-lg transition-colors',
-        'bg-gray-200 dark:bg-gray-700',
-        'hover:bg-gray-300 dark:hover:bg-gray-600',
-        'text-gray-800 dark:text-gray-200',
+        'bg-muted',
+        'hover:bg-muted',
+        'text-foreground',
         className
       )}
       title={`Passa a tema ${resolvedTheme === 'dark' ? 'chiaro' : 'scuro'}`}

@@ -118,7 +118,7 @@ const Module8 = () => {
             <div className="text-center">
               <button
                 onClick={playTonicAlone}
-                className="w-32 h-32 rounded-full bg-primary text-primary-foreground flex flex-col items-center justify-center mx-auto mb-4 hover:scale-105 transition-transform"
+                className="w-32 h-32 rounded-full bg-primary text-primary-foreground flex flex-col items-center justify-center mx-auto mb-4 transition-transform"
               >
                 <span className="text-3xl font-bold">Do</span>
                 <span className="text-sm opacity-70">Tonica</span>
@@ -132,7 +132,7 @@ const Module8 = () => {
             <div className="text-center">
               <button
                 onClick={playDominantAlone}
-                className="w-32 h-32 rounded-full bg-accent text-accent-foreground flex flex-col items-center justify-center mx-auto mb-4 hover:scale-105 transition-transform animate-pulse-glow"
+                className="w-32 h-32 rounded-full bg-accent text-accent-foreground flex flex-col items-center justify-center mx-auto mb-4 transition-transform"
               >
                 <span className="text-3xl font-bold">Sol</span>
                 <span className="text-sm opacity-70">Dominante</span>
@@ -164,9 +164,9 @@ const Module8 = () => {
         </InfoBox>
 
         {/* Why it works */}
-        <div className="module-card bg-gradient-to-br from-yellow-500/5 to-orange-500/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-4">
-            🎵 Perché funziona?
+            Perché funziona?
           </h4>
           
           <div className="space-y-4">
@@ -238,15 +238,15 @@ const Module8 = () => {
             </p>
             <ul className="text-sm space-y-2">
               <li className="flex items-center gap-2">
-                <span className="text-accent">♪</span>
+                <span className="text-accent">♪ </span>
                 Il finale di "Tanti auguri a te"
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-accent">♪</span>
+                <span className="text-accent">♪ </span>
                 L'accordo finale di una sinfonia
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-accent">♪</span>
+                <span className="text-accent">♪ </span>
                 Il ritornello di quasi ogni canzone pop
               </li>
             </ul>

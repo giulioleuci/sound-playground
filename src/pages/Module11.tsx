@@ -118,20 +118,20 @@ const Module11 = () => {
     >
       <div className="space-y-8">
         {/* The problem */}
-        <div className="module-card bg-gradient-to-br from-red-500/5 to-orange-500/5">
+        <div className="module-card bg-muted/40">
           <h3 className="font-display text-xl font-semibold mb-4">
-            ⚠️ Il problema
+            Il problema
           </h3>
           <p className="text-muted-foreground mb-4">
             Se moltiplichi 12 volte per 3/2 (le quinte), dovresti tornare alla nota 
             iniziale dopo 7 ottave. Ma...
           </p>
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
-            <div className="p-4 rounded-xl bg-background text-center">
+            <div className="p-4 rounded-lg bg-background text-center">
               <div className="text-sm text-muted-foreground mb-1">12 quinte</div>
               <div className="text-2xl font-mono font-bold">(3/2)¹² = 129.75</div>
             </div>
-            <div className="p-4 rounded-xl bg-background text-center">
+            <div className="p-4 rounded-lg bg-background text-center">
               <div className="text-sm text-muted-foreground mb-1">7 ottave</div>
               <div className="text-2xl font-mono font-bold">2⁷ = 128.00</div>
             </div>
@@ -206,7 +206,7 @@ const Module11 = () => {
                   <div className="w-12 text-sm font-medium">{note.name}</div>
                   <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-blue-500 transition-all"
+                      className="h-full bg-muted/600 transition-all"
                       style={{ width: `${(note.cents / 1200) * 100}%` }}
                     />
                   </div>
@@ -240,25 +240,21 @@ const Module11 = () => {
         </InfoBox>
 
         {/* Summary */}
-        <div className="module-card bg-gradient-to-br from-primary/5 to-accent/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-4 text-center">
-            🎓 Cosa hai imparato
+            Cosa hai imparato
           </h4>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center text-sm">
-            <div className="p-3 rounded-xl bg-background">
-              <div className="text-2xl mb-1">🔊</div>
+            <div className="p-3 rounded-lg bg-background">
               <div className="font-medium">Suono = Vibrazione</div>
             </div>
-            <div className="p-3 rounded-xl bg-background">
-              <div className="text-2xl mb-1">📐</div>
+            <div className="p-3 rounded-lg bg-background">
               <div className="font-medium">Note = Rapporti</div>
             </div>
-            <div className="p-3 rounded-xl bg-background">
-              <div className="text-2xl mb-1">🎵</div>
+            <div className="p-3 rounded-lg bg-background">
               <div className="font-medium">Armonici = Fourier</div>
             </div>
-            <div className="p-3 rounded-xl bg-background">
-              <div className="text-2xl mb-1">⚖️</div>
+            <div className="p-3 rounded-lg bg-background">
               <div className="font-medium">Compromesso = Musica</div>
             </div>
           </div>

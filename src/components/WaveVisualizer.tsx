@@ -13,7 +13,7 @@ export const WaveVisualizer = ({
   frequency,
   amplitude,
   isAnimating,
-  waveColor = '#f97316',
+  waveColor = '#c47f0c',
   showGrid = true,
   speed = 1,
 }: WaveVisualizerProps) => {
@@ -134,7 +134,7 @@ export const WaveVisualizer = ({
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-48 rounded-xl wave-canvas"
+      className="w-full h-48 rounded-lg wave-canvas"
       style={{ display: 'block' }}
     />
   );

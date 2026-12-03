@@ -81,12 +81,12 @@ export function TermTooltip({
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="inline-flex items-center gap-1 border-b border-dotted border-purple-400 cursor-help hover:border-purple-600 transition-colors">
+          <span className="inline-flex items-center gap-1 border-b border-dotted border-accent/40 cursor-help hover:border-accent/40 transition-colors">
             {children || term}
-            {showIcon && <HelpCircle className="w-3 h-3 text-purple-400" />}
+            {showIcon && <HelpCircle className="w-3 h-3 text-accent" />}
           </span>
         </TooltipTrigger>
-        <TooltipContent className="max-w-xs p-3 bg-gray-900 text-white border-gray-700">
+        <TooltipContent className="max-w-xs p-3 bg-popover text-popover-foreground border-border">
           <p className="text-sm leading-relaxed">{tooltipContent}</p>
         </TooltipContent>
       </Tooltip>

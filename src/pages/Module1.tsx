@@ -86,9 +86,6 @@ const Module1 = () => {
         {/* Key concepts */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="module-card">
-            <div className="w-10 h-10 rounded-xl bg-wave-primary/20 flex items-center justify-center mb-3">
-              <span className="text-lg">🔊</span>
-            </div>
             <h4 className="font-semibold mb-2">Il suono è movimento</h4>
             <p className="text-sm text-muted-foreground">
               Ogni suono è creato da qualcosa che si muove avanti e indietro molto velocemente:
@@ -97,9 +94,6 @@ const Module1 = () => {
           </div>
           
           <div className="module-card">
-            <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center mb-3">
-              <span className="text-lg">👂</span>
-            </div>
             <h4 className="font-semibold mb-2">Le orecchie "vedono" le vibrazioni</h4>
             <p className="text-sm text-muted-foreground">
               Le vibrazioni viaggiano nell'aria come onde nell'acqua.

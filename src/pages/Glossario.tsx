@@ -251,20 +251,20 @@ export default function Glossario() {
   }, [searchTerm, selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+      <header className="sticky top-0 z-10 bg-background border-b border-border">
         <div className="max-w-6xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <BookOpen className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <BookOpen className="w-8 h-8 text-accent" />
+              <h1 className="text-2xl font-bold text-foreground">
                 Glossario Musicale
               </h1>
             </div>
             <Link
               to="/"
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               <Home className="w-5 h-5" />
               <span className="hidden sm:inline">Home</span>
@@ -274,7 +274,7 @@ export default function Glossario() {
           {/* Search and Filters */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder="Cerca termini..."
@@ -289,8 +289,8 @@ export default function Glossario() {
                 className={cn(
                   'px-4 py-2 rounded-lg font-medium transition-colors',
                   selectedCategory === null
-                    ? 'bg-purple-600 text-white'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-muted text-foreground hover:bg-muted'
                 )}
               >
                 Tutti
@@ -302,8 +302,8 @@ export default function Glossario() {
                   className={cn(
                     'px-4 py-2 rounded-lg font-medium transition-colors',
                     selectedCategory === key
-                      ? `bg-${color}-600 text-white`
-                      : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                      ? `bg-accent text-accent-foreground`
+                      : 'bg-muted text-foreground hover:bg-muted'
                   )}
                 >
                   {label}
@@ -316,7 +316,7 @@ export default function Glossario() {
 
       {/* Content */}
       <main className="max-w-6xl mx-auto px-6 py-8">
-        <p className="text-gray-600 dark:text-gray-400 mb-6">
+        <p className="text-muted-foreground mb-6">
           {filteredTerms.length} {filteredTerms.length === 1 ? 'termine trovato' : 'termini trovati'}
         </p>
 
@@ -324,10 +324,10 @@ export default function Glossario() {
           {filteredTerms.map(term => (
             <div
               key={term.term}
-              className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow"
+              className="p-6 bg-card rounded-lg border border-border hover:shadow-md transition-shadow"
             >
               <div className="flex items-start justify-between gap-4 mb-3">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className="text-xl font-bold text-foreground">
                   {term.term}
                 </h2>
                 <div className="flex items-center gap-2">
@@ -336,7 +336,7 @@ export default function Glossario() {
                       'px-3 py-1 rounded-full text-xs font-semibold',
                       term.category === 'fisica' && 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
                       term.category === 'musicale' &&
-                        'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300',
+                        'bg-accent/10 text-accent',
                       term.category === 'tecnico' &&
                         'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300',
                       term.category === 'matematico' &&
@@ -348,7 +348,7 @@ export default function Glossario() {
                   {term.audioDemo && (
                     <button
                       onClick={term.audioDemo}
-                      className="p-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-lg hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-colors"
+                      className="p-2 bg-accent/10 text-accent rounded-lg hover:bg-accent/20 transition-colors"
                       title="Ascolta esempio"
                     >
                       <Volume2 className="w-4 h-4" />
@@ -357,12 +357,12 @@ export default function Glossario() {
                 </div>
               </div>
 
-              <p className="text-gray-700 dark:text-gray-300 mb-3 leading-relaxed">
+              <p className="text-foreground mb-3 leading-relaxed">
                 {term.definition}
               </p>
 
               {term.example && (
-                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg mb-3">
+                <div className="p-3 bg-muted/60 rounded-lg mb-3">
                   <p className="text-sm text-blue-900 dark:text-blue-100">
                     <span className="font-semibold">Esempio:</span> {term.example}
                   </p>
@@ -371,14 +371,14 @@ export default function Glossario() {
 
               {term.relatedTerms && term.relatedTerms.length > 0 && (
                 <div className="flex flex-wrap gap-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                  <span className="text-sm text-muted-foreground">
                     Termini correlati:
                   </span>
                   {term.relatedTerms.map(relatedTerm => (
                     <button
                       key={relatedTerm}
                       onClick={() => setSearchTerm(relatedTerm)}
-                      className="text-sm px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                      className="text-sm px-2 py-1 bg-muted text-foreground rounded hover:bg-muted dark:hover:bg-gray-600 transition-colors"
                     >
                       {relatedTerm}
                     </button>
@@ -391,13 +391,13 @@ export default function Glossario() {
 
         {filteredTerms.length === 0 && (
           <div className="text-center py-12">
-            <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-400 dark:text-gray-600" />
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
+            <BookOpen className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+            <p className="text-muted-foreground text-lg">
               Nessun termine trovato per "{searchTerm}"
             </p>
             <button
               onClick={() => setSearchTerm('')}
-              className="mt-4 text-purple-600 dark:text-purple-400 hover:underline"
+              className="mt-4 text-accent hover:underline"
             >
               Cancella ricerca
             </button>

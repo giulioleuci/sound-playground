@@ -95,9 +95,9 @@ const Module6 = () => {
               <button
                 key={note.name}
                 onClick={() => playNote(note.frequency, i)}
-                className={`relative p-6 rounded-2xl transition-all ${
+                className={`relative p-6 rounded-lg transition-all ${
                   activeNote === i 
-                    ? 'bg-accent text-white scale-110 shadow-glow' 
+                    ? 'bg-accent text-accent-foreground scale-110' 
                     : 'bg-muted hover:bg-muted/80'
                 }`}
                 style={{
@@ -148,9 +148,9 @@ const Module6 = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-4">
               <div className="w-24 text-right text-sm font-medium">Do₃</div>
-              <div className="flex-1 h-8 rounded-full bg-blue-500/20 relative overflow-hidden">
+              <div className="flex-1 h-8 rounded-full bg-muted/600/20 relative overflow-hidden">
                 <div 
-                  className="absolute inset-y-0 left-0 bg-blue-500 rounded-full animate-pulse"
+                  className="absolute inset-y-0 left-0 bg-muted/600 rounded-full animate-pulse"
                   style={{ width: '50%' }}
                 />
               </div>
@@ -159,9 +159,9 @@ const Module6 = () => {
             
             <div className="flex items-center gap-4">
               <div className="w-24 text-right text-sm font-medium">Do₄</div>
-              <div className="flex-1 h-8 rounded-full bg-violet-500/20 relative overflow-hidden">
+              <div className="flex-1 h-8 rounded-full bg-accent/20 relative overflow-hidden">
                 <div 
-                  className="absolute inset-y-0 left-0 bg-violet-500 rounded-full animate-pulse"
+                  className="absolute inset-y-0 left-0 bg-accent rounded-full animate-pulse"
                   style={{ width: '100%', animationDuration: '0.5s' }}
                 />
               </div>
@@ -177,7 +177,6 @@ const Module6 = () => {
         {/* Key concept */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="module-card">
-            <div className="text-4xl mb-3">🔁</div>
             <h4 className="font-semibold mb-2">L'<TermTooltip term="ottava">ottava</TermTooltip> "chiude" la scala</h4>
             <p className="text-sm text-muted-foreground">
               Dopo sette note (Do Re Mi Fa Sol La Si) si torna al Do,
@@ -186,7 +185,6 @@ const Module6 = () => {
           </div>
           
           <div className="module-card">
-            <div className="text-4xl mb-3">📐</div>
             <h4 className="font-semibold mb-2">Tutto è un rapporto</h4>
             <p className="text-sm text-muted-foreground">
               Non serve sapere la frequenza esatta: basta sapere che 

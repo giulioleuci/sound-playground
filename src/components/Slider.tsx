@@ -46,13 +46,13 @@ export const Slider = ({
           <SliderPrimitive.Range 
             className="absolute h-full rounded-full"
             style={{ 
-              background: `linear-gradient(90deg, ${color} 0%, ${color}dd 100%)`,
+              backgroundColor: color,
             }}
           />
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
           className={cn(
-            "block w-6 h-6 rounded-full shadow-lg transition-transform",
+            "block w-6 h-6 rounded-full transition-transform",
             "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent",
             "hover:scale-110 active:scale-95"
           )}

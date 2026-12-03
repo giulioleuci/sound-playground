@@ -9,34 +9,16 @@ interface InfoBoxProps {
 
 export const InfoBox = ({ type = 'info', title, children }: InfoBoxProps) => {
   const styles = {
-    tip: {
-      bg: 'bg-amber-50 dark:bg-amber-950/30',
-      border: 'border-amber-200 dark:border-amber-800',
-      icon: Lightbulb,
-      iconColor: 'text-amber-500',
-      titleColor: 'text-amber-700 dark:text-amber-400',
-    },
-    info: {
-      bg: 'bg-blue-50 dark:bg-blue-950/30',
-      border: 'border-blue-200 dark:border-blue-800',
-      icon: Info,
-      iconColor: 'text-blue-500',
-      titleColor: 'text-blue-700 dark:text-blue-400',
-    },
-    warning: {
-      bg: 'bg-orange-50 dark:bg-orange-950/30',
-      border: 'border-orange-200 dark:border-orange-800',
-      icon: AlertCircle,
-      iconColor: 'text-orange-500',
-      titleColor: 'text-orange-700 dark:text-orange-400',
-    },
+    tip: { icon: Lightbulb, iconColor: 'text-wave-secondary', titleColor: 'text-foreground' },
+    info: { icon: Info, iconColor: 'text-accent', titleColor: 'text-foreground' },
+    warning: { icon: AlertCircle, iconColor: 'text-destructive', titleColor: 'text-foreground' },
   };
 
   const style = styles[type];
   const Icon = style.icon;
 
   return (
-    <div className={`rounded-xl p-4 border ${style.bg} ${style.border}`}>
+    <div className={`rounded-lg p-4 border border-border bg-muted/50`}>
       <div className="flex gap-3">
         <Icon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${style.iconColor}`} />
         <div>

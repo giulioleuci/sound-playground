@@ -75,7 +75,7 @@ const Module2 = () => {
             frequency={frequency}
             amplitude={60}
             isAnimating={isPlaying}
-            waveColor={frequency > 500 ? '#8b5cf6' : '#3b82f6'}
+            waveColor={frequency > 500 ? '#4a63a8' : '#0f8a9d'}
           />
 
           <div className="mt-6 space-y-6">
@@ -87,7 +87,7 @@ const Module2 = () => {
               step={1}
               label="Frequenza"
               unit=" Hz"
-              color={frequency > 500 ? '#8b5cf6' : '#3b82f6'}
+              color={frequency > 500 ? '#4a63a8' : '#0f8a9d'}
             />
 
             <div className="flex items-center justify-center gap-4">
@@ -115,7 +115,7 @@ const Module2 = () => {
               frequency={220}
               amplitude={50}
               isAnimating={isPlaying && frequency < 300}
-              waveColor="#3b82f6"
+              waveColor="#0f8a9d"
             />
             <p className="text-sm text-muted-foreground mt-3">
               Vibra 220 volte al secondo. L'onda è più "distesa".
@@ -123,12 +123,12 @@ const Module2 = () => {
           </div>
           
           <div className="module-card">
-            <h4 className="font-semibold mb-3 text-violet-600">Suono acuto (440 Hz)</h4>
+            <h4 className="font-semibold mb-3 text-accent">Suono acuto (440 Hz)</h4>
             <WaveVisualizer
               frequency={440}
               amplitude={50}
               isAnimating={isPlaying && frequency >= 300}
-              waveColor="#8b5cf6"
+              waveColor="#4a63a8"
             />
             <p className="text-sm text-muted-foreground mt-3">
               Vibra 440 volte al secondo – il doppio! L'onda è più "compressa".
@@ -143,9 +143,9 @@ const Module2 = () => {
         </InfoBox>
 
         {/* Key insight */}
-        <div className="module-card bg-gradient-to-br from-primary/5 to-accent/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-3">
-            🎵 Cosa significa Hz?
+            Cosa significa Hz?
           </h4>
           <p className="text-muted-foreground">
             <TermTooltip term="Hz"><strong>Hz</strong></TermTooltip> sta per Hertz, l'unità di misura della <TermTooltip term="frequenza">frequenza</TermTooltip>.

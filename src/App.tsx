@@ -29,9 +29,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 // Loading fallback component
 function LoadingFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center">
-        <div className="inline-block w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="inline-block w-16 h-16 border-4 border-accent/40 border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-gray-700 dark:text-gray-300 font-semibold">Caricamento...</p>
       </div>
     </div>

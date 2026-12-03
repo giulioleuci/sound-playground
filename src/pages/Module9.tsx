@@ -129,7 +129,7 @@ const Module9 = () => {
         {/* String simulation */}
         <div className="module-card">
           <h3 className="font-display text-xl font-semibold mb-4">
-            🎸 La corda vibrante
+            La corda vibrante
           </h3>
           
           <div className="mb-6">
@@ -161,7 +161,7 @@ const Module9 = () => {
                 step={1}
                 label="Lunghezza della corda"
                 unit="%"
-                color="#22c55e"
+                color="#3f8a4f"
               />
             </div>
             <div className="flex items-center gap-4">
@@ -177,7 +177,7 @@ const Module9 = () => {
         {/* Pan Flute simulation */}
         <div className="module-card">
           <h3 className="font-display text-xl font-semibold mb-4">
-            🎵 Il flauto di Pan
+            Il flauto di Pan
           </h3>
           
           <div className="mb-6">
@@ -234,23 +234,23 @@ const Module9 = () => {
         </InfoBox>
 
         {/* Comparison */}
-        <div className="module-card bg-gradient-to-br from-green-500/5 to-blue-500/5">
+        <div className="module-card bg-muted/40">
           <h4 className="font-display text-lg font-semibold mb-4">
-            📐 Le frazioni della musica
+            Le frazioni della musica
           </h4>
           
           <div className="grid sm:grid-cols-3 gap-4">
-            <div className="text-center p-4 rounded-xl bg-background">
+            <div className="text-center p-4 rounded-lg bg-background">
               <div className="text-2xl font-bold text-accent mb-1">1/2</div>
               <div className="text-sm font-medium">Metà lunghezza</div>
               <div className="text-xs text-muted-foreground">= Ottava (×2)</div>
             </div>
-            <div className="text-center p-4 rounded-xl bg-background">
-              <div className="text-2xl font-bold text-violet-500 mb-1">2/3</div>
+            <div className="text-center p-4 rounded-lg bg-background">
+              <div className="text-2xl font-bold text-accent mb-1">2/3</div>
               <div className="text-sm font-medium">Due terzi</div>
               <div className="text-xs text-muted-foreground">= Quinta (×3/2)</div>
             </div>
-            <div className="text-center p-4 rounded-xl bg-background">
+            <div className="text-center p-4 rounded-lg bg-background">
               <div className="text-2xl font-bold text-blue-500 mb-1">3/4</div>
               <div className="text-sm font-medium">Tre quarti</div>
               <div className="text-xs text-muted-foreground">= Quarta (×4/3)</div>
@@ -261,7 +261,6 @@ const Module9 = () => {
         {/* Historical note */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="module-card">
-            <div className="text-3xl mb-3">🎻</div>
             <h4 className="font-semibold mb-2">Il monocordo di Pitagora</h4>
             <p className="text-sm text-muted-foreground">
               2500 anni fa, Pitagora scoprì queste relazioni usando una sola 
@@ -270,7 +269,6 @@ const Module9 = () => {
           </div>
           
           <div className="module-card">
-            <div className="text-3xl mb-3">🎶</div>
             <h4 className="font-semibold mb-2">Il flauto di Pan</h4>
             <p className="text-sm text-muted-foreground">
               Tagliando canne di bambù con le giuste proporzioni, puoi costruire 
