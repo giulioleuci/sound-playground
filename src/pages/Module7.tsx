@@ -305,7 +305,7 @@ const Module7 = () => {
               {calculationSteps.map((step, index) => (
                 <div
                   key={index}
-                  className="border-l-4 border-accent pl-4 py-2 bg-muted/30 rounded-r"
+                  className="border border-border px-4 py-3 bg-muted/30 rounded-md"
                 >
                   <div className="font-semibold text-lg mb-2">
                     {step.from} → {step.to}
