@@ -577,12 +577,12 @@ export default function Module14() {
                 </p>
                 <div className="flex justify-between text-sm">
                   <div className="flex items-center gap-2">
-                    <span className="text-accent">◀ Sinistra</span>
+                    <span className="text-accent">Sinistra</span>
                     <span>400 Hz</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span>800 Hz</span>
-                    <span className="text-accent">Destra ▶</span>
+                    <span className="text-accent">Destra</span>
                   </div>
                 </div>
               </div>

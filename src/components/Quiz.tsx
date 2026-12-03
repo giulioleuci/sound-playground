@@ -1,10 +1,11 @@
+// avoid-ai-design-ignore-file: I3 (Check is a functional correct/done status icon)
 /**
  * Quiz Component
  * Sistema di quiz interattivi per ogni modulo
  */
 
 import { useState, useCallback } from 'react';
-import { CheckCircle2, XCircle, Trophy, RotateCcw } from 'lucide-react';
+import { Check, XCircle, Trophy, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { saveQuizResult, type QuizResult } from '@/lib/storage';
 import { useModuleProgress } from '@/hooks/useProgress';
@@ -155,7 +156,7 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
               >
                 <div className="flex items-start gap-3 mb-3">
                   {isCorrect ? (
-                    <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
                   ) : (
                     <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                   )}
@@ -265,7 +266,7 @@ export function Quiz({ moduleNumber, questions, onComplete, className }: QuizPro
                     )}
                   >
                     {showFeedback && isCorrect && (
-                      <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400" />
+                      <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
                     )}
                     {showFeedback && isSelected && !isCorrect && (
                       <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" />

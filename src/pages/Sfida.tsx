@@ -5,7 +5,7 @@
 
 import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Trophy, Home, Volume2, Star } from 'lucide-react';
+import { Trophy, Home, Volume2, Target } from 'lucide-react';
 import { Quiz, type QuizQuestion } from '@/components/Quiz';
 import { playNote, midiToFrequency } from '@/lib/audioUtils';
 
@@ -54,7 +54,7 @@ const CHALLENGES = {
   frequencies: {
     title: 'Indovina la Frequenza',
     description: 'Stima la frequenza di una nota',
-    icon: <Star className="w-6 h-6" />,
+    icon: <Target className="w-6 h-6" />,
     generateQuestions: (): QuizQuestion[] => {
       const frequencies = [220, 261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25];
       const noteNames = ['A3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];

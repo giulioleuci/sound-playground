@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { ProgressBadge } from '@/components/ProgressBar';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 
@@ -52,7 +52,7 @@ export const ModuleLayout = ({
                   to={prevModule.path}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  <ArrowLeft size={16} />
+                  <ChevronLeft size={16} />
                   <span className="hidden sm:inline">{prevModule.title}</span>
                 </Link>
               )}
@@ -63,7 +63,7 @@ export const ModuleLayout = ({
                   className="text-sm text-accent hover:text-accent/80 transition-colors flex items-center gap-1"
                 >
                   <span className="hidden sm:inline">{nextModule.title}</span>
-                  <ArrowRight size={16} />
+                  <ChevronRight size={16} />
                 </Link>
               )}
             </div>

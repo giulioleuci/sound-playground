@@ -1,10 +1,11 @@
+// avoid-ai-design-ignore-file: I3 (Check is a functional correct/done status icon)
 /**
  * ProgressBar Component
  * Mostra progresso completamento moduli con dettagli
  */
 
 import { useModuleProgress } from '@/hooks/useProgress';
-import { CheckCircle2, Circle, Trophy } from 'lucide-react';
+import { Check, Circle, Trophy } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 
@@ -80,7 +81,7 @@ export function ProgressBar({ className, showDetails = false, compact = false }:
                 )}
               >
                 {isCompleted ? (
-                  <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
+                  <Check className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
                 ) : (
                   <Circle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                 )}

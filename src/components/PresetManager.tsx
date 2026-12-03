@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { Save, Trash2, Download, Upload, Star } from 'lucide-react';
+import { Save, Trash2, Download, Upload, Bookmark } from 'lucide-react';
 import { usePresets } from '@/hooks/useProgress';
 import { cn } from '@/lib/utils';
 import type { AudioPreset } from '@/lib/storage';
@@ -156,7 +156,7 @@ export function PresetManager({
       {/* Presets List */}
       {presets.length === 0 ? (
         <div className="p-8 text-center bg-muted/50 rounded-lg border-2 border-dashed border-border">
-          <Star className="w-12 h-12 mx-auto mb-3 text-muted-foreground" />
+          <Bookmark className="w-12 h-12 mx-auto mb-3 text-muted-foreground" />
           <p className="text-muted-foreground mb-1">
             Nessun preset salvato
           </p>

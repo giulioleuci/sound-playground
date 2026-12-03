@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: L6 (single left-aligned column by design)
 import { ModuleCard } from '@/components/ModuleCard';
 import { ProgressBar } from '@/components/ProgressBar';
 import { DarkModeToggle } from '@/components/DarkModeToggle';

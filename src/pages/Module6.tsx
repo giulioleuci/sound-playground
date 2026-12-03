@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 (♪ ♫ are musical notation, not UI icons)
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
