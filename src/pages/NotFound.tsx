@@ -1,24 +1,16 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
+import { RunningHead } from '@/components/ModuleLayout';
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div>
-  );
-};
+const NotFound = () => (
+  <div className="min-h-screen bg-background">
+    <RunningHead />
+    <main className="mx-auto max-w-[66rem] px-5 pt-20">
+      <h1 className="font-display text-3xl font-semibold">Pagina non trovata</h1>
+      <p className="mt-4 font-display text-lg text-muted-foreground">
+        Questo indirizzo non corrisponde a nessun modulo. Torna all’<Link to="/" className="text-accent underline underline-offset-2">indice</Link>.
+      </p>
+    </main>
+  </div>
+);
 
 export default NotFound;

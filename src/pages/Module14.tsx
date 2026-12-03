@@ -5,11 +5,10 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { PlayButton } from '@/components/PlayButton';
 import { getAudioContext, stopOscillator, type OscillatorNodes } from '@/lib/audioUtils';
 import { TermTooltip } from '@/components/TermTooltip';
-import { Brain, Volume2, VolumeX, TrendingUp, Headphones, Layers, Music } from 'lucide-react';
 import { Spectrogram } from '@/components/Spectrogram';
 
 export default function Module14() {
@@ -356,326 +355,109 @@ export default function Module14() {
   return (
     <ModuleLayout
       moduleNumber={14}
-      title="Psicoacustica"
-      description="Illusioni audio e percezione del suono"
-      prevModule={{ path: '/modulo-13', title: 'Inviluppo ADSR' }}
+      description="L’orecchio e il cervello non registrano il suono come un microfono: lo interpretano. Le illusioni uditive mostrano dove interpretazione e fisica si separano."
     >
-      <div className="space-y-8">
-        <InfoBox type="info">
-          <p>
-            La <TermTooltip term="psicoacustica" definition="Studio di come il cervello percepisce e interpreta i suoni">
-              psicoacustica
-            </TermTooltip>{' '}
-            studia come percepiamo i suoni. Il nostro cervello non sente "oggettivamente" - interpreta,
-            ricostruisce e a volte crea suoni che fisicamente non esistono!
-          </p>
-        </InfoBox>
+      <p>
+        La <TermTooltip term="psicoacustica" definition="Studio di come il cervello percepisce e interpreta i suoni">psicoacustica</TermTooltip>{' '}
+        studia la percezione del suono. Gli esempi di questo modulo producono segnali semplici e noti;
+        quello che si sente, però, non coincide sempre con quello che viene suonato. Per l’ascolto
+        dicotico servono le cuffie.
+      </p>
 
-        {/* Shepard Tone */}
-        <div className="p-6 bg-accent/10 rounded-lg border-2 border-accent/40">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-accent rounded-lg">
-              <TrendingUp className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Shepard Tone - La Scala Infinita
-              </h3>
-              <p className="text-foreground mb-4">
-                Un'illusione auditiva che sembra salire (o scendere) all'infinito senza mai
-                fermarsi. Usata in film come "Dunkirk" e "The Dark Knight" per creare tensione.
-              </p>
-
-              <div className="p-4 bg-card rounded-lg mb-4">
-                <p className="text-sm text-foreground mb-2">
-                  <strong>Come funziona:</strong>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Suonano simultaneamente 5 ottave della stessa nota. Mentre le frequenze salgono,
-                  le ottave più basse svaniscono gradualmente (fade out) e quelle più alte emergono
-                  (fade in). Il cervello percepisce solo la direzione del movimento, non il "ciclo"!
-                </p>
-              </div>
-
-              <div className="flex justify-center">
-                <PlayButton
-                  isPlaying={shepardPlaying}
-                  onToggle={handleShepardTone}
-                  size="lg"
-                />
-              </div>
-
-              {/* Spectrogram for Shepard Tone */}
-              {shepardPlaying && shepardMasterGainRef.current && (
-                <div className="mt-6">
-                  <h4 className="text-md font-semibold text-foreground mb-3">
-                    Spettro delle ottave sovrapposte
-                  </h4>
-                  <Spectrogram
-                    audioSource={shepardMasterGainRef.current as any}
-                    fftSize={2048}
-                    colorScheme="blue"
-                  />
-                  <p className="text-sm text-muted-foreground mt-3">
-                    Lo spettrogramma mostra le 5 ottave che suonano simultaneamente.
-                    Osserva come le frequenze si spostano verso l'alto mentre
-                    l'ampiezza si distribuisce con una curva gaussiana.
-                  </p>
-                </div>
-              )}
-            </div>
+      <h2>La scala infinita di Shepard</h2>
+      <p>
+        Cinque ottave della stessa nota suonano insieme e salgono di un semitono ogni mezzo secondo.
+        Le ottave centrali sono più forti, quelle agli estremi più deboli (la distribuzione è una
+        gaussiana): così, mentre tutto sale, nessuna componente esce dal suono in modo udibile.
+        Il cervello segue la direzione del movimento e non si accorge del ciclo, e la scala sembra
+        salire senza fine.
+      </p>
+      <Figure n="14.1" caption="Tono di Shepard: cinque ottave sovrapposte a partire da 220 Hz, un semitono ogni 0,5 s.">
+        <PlayButton isPlaying={shepardPlaying} onToggle={handleShepardTone} />
+        {shepardPlaying && shepardMasterGainRef.current && (
+          <div className="mt-5">
+            <p className="mb-2 text-sm text-muted-foreground">Spettro: cinque picchi a distanza d’ottava che si spostano verso l’alto.</p>
+            <Spectrogram audioSource={shepardMasterGainRef.current as any} fftSize={2048} colorScheme="blue" />
           </div>
-        </div>
+        )}
+      </Figure>
+      <Note>Il tono di Shepard è stato usato nelle colonne sonore di «Dunkirk» e «Il cavaliere oscuro» per creare tensione.</Note>
 
-        {/* Missing Fundamental */}
-        <div className="p-6 bg-muted/40 rounded-lg border border-border">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-blue-600 dark:bg-blue-700 rounded-lg">
-              <Brain className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Fondamentale Mancante
-              </h3>
-              <p className="text-foreground mb-4">
-                Il cervello "sente" una nota anche se la sua{' '}
-                <TermTooltip term="fondamentale">frequenza fondamentale</TermTooltip>{' '}
-                non è fisicamente presente! Questo permette agli altoparlanti piccoli di
-                riprodurre bassi che non possono fisicamente generare.
-              </p>
-
-              <div className="p-4 bg-card rounded-lg mb-4">
-                <p className="text-sm text-foreground mb-2">
-                  <strong>L'esperimento:</strong>
-                </p>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Suoniamo solo gli <TermTooltip term="armonici">armonici</TermTooltip> 2°, 3°, 4°, 5° e 6°
-                  di una nota a 200 Hz (cioè: 400, 600, 800, 1000, 1200 Hz).
-                  La fondamentale di 200 Hz <strong>non viene suonata</strong>, eppure il cervello
-                  la percepisce chiaramente!
-                </p>
-                <div className="flex items-center gap-2 text-sm">
-                  <VolumeX className="w-4 h-4 text-red-600 dark:text-red-400" />
-                  <span className="text-red-700 dark:text-red-300 font-semibold">
-                    200 Hz (fondamentale) - ASSENTE
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-sm mt-1">
-                  <Volume2 className="w-4 h-4 text-green-600 dark:text-green-400" />
-                  <span className="text-green-700 dark:text-green-300">
-                    400, 600, 800, 1000, 1200 Hz - PRESENTI
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex justify-center">
-                <PlayButton
-                  isPlaying={missingFundPlaying}
-                  onToggle={handleMissingFundamental}
-                  size="lg"
-                />
-              </div>
-
-              {/* Spectrogram for Missing Fundamental */}
-              {missingFundPlaying && missingFundMasterGainRef.current && (
-                <div className="mt-6">
-                  <h4 className="text-md font-semibold text-foreground mb-3">
-                    Spettro degli armonici senza fondamentale
-                  </h4>
-                  <Spectrogram
-                    audioSource={missingFundMasterGainRef.current as any}
-                    fftSize={2048}
-                    colorScheme="green"
-                  />
-                  <p className="text-sm text-muted-foreground mt-3">
-                    Lo spettrogramma mostra solo gli armonici 2°, 3°, 4°, 5° e 6° (400, 600, 800, 1000, 1200 Hz).
-                    La fondamentale a 200 Hz è completamente assente, ma il cervello la percepisce comunque!
-                  </p>
-                </div>
-              )}
-            </div>
+      <h2>La fondamentale mancante</h2>
+      <p>
+        Qui suonano solo gli <TermTooltip term="armonico">armonici</TermTooltip> dal 2° al 6° di una nota
+        a 200 Hz. La <TermTooltip term="fondamentale">fondamentale</TermTooltip> non c’è, eppure l’altezza
+        che si percepisce è quella di 200 Hz: il cervello la ricostruisce dalla distanza costante tra gli armonici.
+      </p>
+      <Figure n="14.2" caption="Armonici senza fondamentale.">
+        <table className="tbl mb-5">
+          <tbody>
+            <tr><td>Fondamentale</td><td>200 Hz</td><td className="text-muted-foreground">assente</td></tr>
+            <tr><td>Armonici 2°–6°</td><td>400, 600, 800, 1000, 1200 Hz</td><td>presenti</td></tr>
+          </tbody>
+        </table>
+        <PlayButton isPlaying={missingFundPlaying} onToggle={handleMissingFundamental} />
+        {missingFundPlaying && missingFundMasterGainRef.current && (
+          <div className="mt-5">
+            <p className="mb-2 text-sm text-muted-foreground">Spettro: nessun picco a 200 Hz.</p>
+            <Spectrogram audioSource={missingFundMasterGainRef.current as any} fftSize={2048} colorScheme="green" />
           </div>
-        </div>
+        )}
+      </Figure>
+      <Note>Per lo stesso motivo un altoparlante piccolo, che non riproduce i bassi, lascia comunque riconoscere la nota grave.</Note>
 
-        {/* Mascheramento (Masking) */}
-        <div className="p-6 bg-muted/40 rounded-lg border-2 border-orange-200 dark:border-orange-800">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-orange-600 dark:bg-orange-700 rounded-lg">
-              <Layers className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Mascheramento Uditivo
-              </h3>
-              <p className="text-foreground mb-4">
-                Un suono forte "nasconde" suoni più deboli a frequenze vicine.
-                Questo fenomeno è sfruttato nella compressione audio (MP3, AAC) per
-                rimuovere frequenze che non percepiremmo comunque!
-              </p>
+      <h2>Il mascheramento</h2>
+      <p>
+        Un suono forte copre i suoni deboli di frequenza vicina. Nell’esempio un tono forte a 1000 Hz
+        suona insieme a due toni deboli: quello a 1050 Hz è vicino e quasi non si sente, quello a 1500 Hz
+        è lontano e resta udibile.
+      </p>
+      <Figure n="14.3" caption="Mascheramento: un tono forte e due deboli.">
+        <table className="tbl mb-5">
+          <tbody>
+            <tr><td>1000 Hz</td><td>forte</td><td>maschera</td></tr>
+            <tr><td>1050 Hz</td><td>debole</td><td>mascherato, difficile da sentire</td></tr>
+            <tr><td>1500 Hz</td><td>debole</td><td>non mascherato, udibile</td></tr>
+          </tbody>
+        </table>
+        <PlayButton isPlaying={maskingPlaying} onToggle={handleMasking} />
+      </Figure>
+      <Note>I formati MP3 e AAC sfruttano il mascheramento: eliminano le componenti che non si sentirebbero comunque.</Note>
 
-              <div className="p-4 bg-card rounded-lg mb-4">
-                <p className="text-sm text-foreground mb-2">
-                  <strong>L'esperimento:</strong>
-                </p>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Suoniamo tre frequenze: un tono forte a 1000 Hz, uno debole a 1050 Hz (mascherato),
-                  e uno debole a 1500 Hz (non mascherato). Riesci a sentire tutti e tre?
-                </p>
-                <div className="space-y-1 text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-orange-500" />
-                    <span>1000 Hz - <strong>Forte</strong> (mascherante)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-300" />
-                    <span>1050 Hz - <em>Debole</em> (mascherato - difficile da sentire!)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-                    <span>1500 Hz - <em>Debole</em> (udibile - non mascherato)</span>
-                  </div>
-                </div>
-              </div>
+      <h2>Ascolto dicotico</h2>
+      <p>
+        Con le cuffie, 400 Hz arrivano solo all’orecchio sinistro e 800 Hz solo al destro. Le due note
+        non si mescolano nell’aria ma nel cervello, e quello che si sente varia da persona a persona:
+        molti percepiscono un unico suono collocato al centro della testa.
+      </p>
+      <Figure n="14.4" caption="Ascolto dicotico: 400 Hz a sinistra, 800 Hz a destra. Servono le cuffie.">
+        <PlayButton isPlaying={phantomPlaying} onToggle={handlePhantomOctave} />
+      </Figure>
 
-              <div className="flex justify-center">
-                <PlayButton
-                  isPlaying={maskingPlaying}
-                  onToggle={handleMasking}
-                  size="lg"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      <h2>Il paradosso del tritono</h2>
+      <p>
+        Due toni di Shepard separati da un tritono (sei semitoni) sono ambigui per costruzione: la seconda
+        nota è tanto sopra quanto sotto la prima. Alcuni ascoltatori sentono la coppia salire, altri
+        scendere. Secondo le ricerche di Diana Deutsch la risposta varia con la lingua o il dialetto di
+        chi ascolta. Non esiste una risposta giusta.
+      </p>
+      <Figure n="14.5" caption="Coppie di toni di Shepard a distanza di tritono, una ogni 1,5 s.">
+        <PlayButton isPlaying={tritonePlaying} onToggle={handleTritoneParadox} />
+      </Figure>
 
-        {/* Ottava Phantom (Dichotic) */}
-        <div className="p-6 bg-accent/10 rounded-lg border-2 border-accent/40">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-accent rounded-lg">
-              <Headphones className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Ottava Phantom (Ascolto Dicotico)
-              </h3>
-              <p className="text-foreground mb-4">
-                Quando frequenze diverse arrivano ai due orecchi separatamente, il cervello
-                può percepire una terza frequenza "fantasma" nel mezzo!
-              </p>
+      <h2>L’effetto McGurk</h2>
+      <p>
+        Non tutto passa dall’orecchio. Se si vedono labbra che pronunciano «ga» mentre si ascolta «ba»,
+        si percepisce «da»: vista e udito si combinano. L’effetto richiede un video; cercando «McGurk effect»
+        se ne trovano molti esempi.
+      </p>
 
-              <div className="p-4 bg-card rounded-lg mb-4">
-                <p className="text-sm text-foreground mb-2">
-                  <strong>Usa le cuffie stereo!</strong>
-                </p>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Inviamo 400 Hz all'orecchio sinistro e 800 Hz al destro. Alcuni percepiscono
-                  una frequenza intermedia (~600 Hz) che sembra provenire dal centro della testa!
-                </p>
-                <div className="flex justify-between text-sm">
-                  <div className="flex items-center gap-2">
-                    <span className="text-accent">Sinistra</span>
-                    <span>400 Hz</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span>800 Hz</span>
-                    <span className="text-accent">Destra</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-center">
-                <PlayButton
-                  isPlaying={phantomPlaying}
-                  onToggle={handlePhantomOctave}
-                  size="lg"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Paradosso del Tritono */}
-        <div className="p-6 bg-muted/40 rounded-lg border-2 border-green-200 dark:border-green-800">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="p-3 bg-teal-600 dark:bg-teal-700 rounded-lg">
-              <Music className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Paradosso del Tritono (Deutsch)
-              </h3>
-              <p className="text-foreground mb-4">
-                Due note separate da un tritono (6 semitoni) usando Shepard tones:
-                alcune persone le percepiscono come ascendenti, altre come discendenti!
-                La percezione dipende dalla lingua madre e dal contesto culturale.
-              </p>
-
-              <div className="p-4 bg-card rounded-lg mb-4">
-                <p className="text-sm text-foreground mb-2">
-                  <strong>L'esperimento:</strong>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Ascolterai coppie di note (Shepard tones) separate da un tritono.
-                  Senti la seconda nota come più alta o più bassa della prima?
-                  Non c'è risposta "giusta" - è un'illusione auditiva!
-                </p>
-              </div>
-
-              <div className="flex justify-center">
-                <PlayButton
-                  isPlaying={tritonePlaying}
-                  onToggle={handleTritoneParadox}
-                  size="lg"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* McGurk Effect - Text Only (requires video) */}
-        <div className="p-6 bg-muted/40 rounded-lg border-2 border-border">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-primary rounded-lg">
-              <Brain className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                Effetto McGurk
-              </h3>
-              <p className="text-foreground">
-                Vedere il movimento labiale "ga" mentre si ascolta "ba" fa percepire "da".
-                La vista e l'udito si integrano nel cervello! Questo effetto richiede video,
-                cerca "McGurk effect" su YouTube per sperimentarlo.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Why It Matters */}
-        <InfoBox type="tip">
-          <p className="mb-2"><strong>Perché è importante:</strong></p>
-          <ul className="list-disc list-inside space-y-1 text-sm">
-            <li>
-              <strong>Compressione audio:</strong> MP3/AAC rimuovono frequenze che il cervello
-              non percepirebbe (mascheramento)
-            </li>
-            <li>
-              <strong>Sound design:</strong> Creare effetti impossibili fisicamente ma percettivamente
-              reali
-            </li>
-            <li>
-              <strong>Acustica architettonica:</strong> Progettare spazi considerando come
-              percepiamo i suoni
-            </li>
-            <li>
-              <strong>Sintesi audio:</strong> Speaker piccoli possono "simulare" bassi che non
-              producono (fondamentale mancante)
-            </li>
-          </ul>
-        </InfoBox>
-
-
-      </div>
+      <h2>Applicazioni</h2>
+      <p>
+        Questi fenomeni hanno usi concreti: la compressione audio sfrutta il mascheramento, gli altoparlanti
+        piccoli la fondamentale mancante, il sound design crea effetti impossibili in fisica ma reali per
+        chi ascolta, e l’acustica architettonica progetta gli spazi tenendo conto di come si percepisce il suono.
+      </p>
     </ModuleLayout>
   );
 }

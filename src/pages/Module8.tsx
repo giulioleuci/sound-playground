@@ -1,9 +1,8 @@
-// avoid-ai-design-ignore-file: I2 (♪ ♫ are musical notation, not UI icons)
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
-import { Play, Pause } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 const Module8 = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -100,159 +99,61 @@ const Module8 = () => {
   return (
     <ModuleLayout
       moduleNumber={8}
-      title="La dominante"
-      description="La quinta nota della scala crea tensione e voglia di tornare a casa. Scopri perché è così importante in tutta la musica!"
-      prevModule={{ path: '/modulo-7', title: 'Scale' }}
-      nextModule={{ path: '/modulo-9', title: 'Corde' }}
+      description="Il quinto grado della scala, la dominante, crea una tensione che si scioglie tornando alla tonica."
     >
-      <div className="space-y-8">
-        {/* Main demonstration */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Tonica e Dominante
-          </h3>
-          
-          <div className="grid sm:grid-cols-2 gap-6 mb-8">
-            {/* Tonic */}
-            <div className="text-center">
-              <button
-                onClick={playTonicAlone}
-                className="w-32 h-32 rounded-full bg-primary text-primary-foreground flex flex-col items-center justify-center mx-auto mb-4 transition-transform"
-              >
-                <span className="text-3xl font-bold">Do</span>
-                <span className="text-sm opacity-70">Tonica</span>
-              </button>
-              <p className="text-sm text-muted-foreground">
-                La "casa", il punto di riposo
-              </p>
-            </div>
-            
-            {/* Dominant */}
-            <div className="text-center">
-              <button
-                onClick={playDominantAlone}
-                className="w-32 h-32 rounded-full bg-accent text-accent-foreground flex flex-col items-center justify-center mx-auto mb-4 transition-transform"
-              >
-                <span className="text-3xl font-bold">Sol</span>
-                <span className="text-sm opacity-70">Dominante</span>
-              </button>
-              <p className="text-sm text-muted-foreground">
-                Crea tensione, vuole "risolvere"
-              </p>
-            </div>
-          </div>
+      <p>
+        Nella scala di Do maggiore la prima nota, Do, è la <em>tonica</em>: il punto di riposo.
+        La quinta nota, Sol, è la <em>dominante</em>. Tra le due c’è un rapporto di frequenze 3/2,
+        lo stesso usato nel modulo 7 per costruire la scala.
+      </p>
 
-          <div className="flex flex-wrap justify-center gap-4">
-            <button onClick={playTension} className="btn-play">
-              <Play size={20} />
-              Do → Sol → Do
-            </button>
-            <button 
-              onClick={playTogether}
-              className="px-6 py-3 rounded-full border-2 border-accent text-accent font-semibold hover:bg-accent/10 transition-colors"
-            >
-              Insieme ♫
-            </button>
-          </div>
+      <Figure n="8.1" caption="Tonica (Do, 262 Hz) e dominante (Sol, 392 Hz), da sole, in sequenza o insieme.">
+        <div className="flex flex-wrap gap-3">
+          <button onClick={playTonicAlone} className="min-w-[8rem] rounded-md border border-border px-4 py-3 text-left hover:bg-muted">
+            <span className="block font-display text-lg font-semibold">Do</span>
+            <span className="block text-xs text-muted-foreground">tonica</span>
+          </button>
+          <button onClick={playDominantAlone} className="min-w-[8rem] rounded-md border border-border px-4 py-3 text-left hover:bg-muted">
+            <span className="block font-display text-lg font-semibold">Sol</span>
+            <span className="block text-xs text-muted-foreground">dominante</span>
+          </button>
         </div>
-
-        <InfoBox type="tip" title="Senti la tensione?">
-          Quando ascolti Sol dopo Do, senti che "manca qualcosa"? Quella 
-          sensazione di incompletezza è ciò che i musicisti chiamano "tensione". 
-          Tornare al Do dà una sensazione di "risoluzione" e riposo.
-        </InfoBox>
-
-        {/* Why it works */}
-        <div className="module-card bg-muted/40">
-          <h4 className="font-display text-lg font-semibold mb-4">
-            Perché funziona?
-          </h4>
-          
-          <div className="space-y-4">
-            <div className="flex items-start gap-4">
-              <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                <span className="font-bold text-accent">1</span>
-              </div>
-              <div>
-                <h5 className="font-medium mb-1">È il rapporto più semplice</h5>
-                <p className="text-sm text-muted-foreground">
-                  3/2 è il rapporto più semplice dopo 2/1 (l'<TermTooltip term="ottava">ottava</TermTooltip>).
-                  Le onde si "incastrano" quasi perfettamente con <TermTooltip term="consonanza">consonanza</TermTooltip>.
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-4">
-              <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                <span className="font-bold text-accent">2</span>
-              </div>
-              <div>
-                <h5 className="font-medium mb-1">È il primo armonico diverso</h5>
-                <p className="text-sm text-muted-foreground">
-                  Ricordi gli armonici? Il terzo armonico (3×f) diviso per 2 
-                  dà esattamente la dominante (3/2×f)!
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-4">
-              <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                <span className="font-bold text-accent">3</span>
-              </div>
-              <div>
-                <h5 className="font-medium mb-1">Il nostro cervello la riconosce</h5>
-                <p className="text-sm text-muted-foreground">
-                  Millenni di evoluzione hanno reso il nostro orecchio 
-                  particolarmente sensibile a questo rapporto.
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button onClick={playTension} className="btn"><Play size={14} fill="currentColor" /> Do, Sol, Do</button>
+          <button onClick={playTogether} className="btn-quiet">Do e Sol insieme</button>
         </div>
+      </Figure>
 
-        {/* Harmonic connection */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="module-card">
-            <h4 className="font-semibold mb-3">Il collegamento con gli armonici</h4>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between items-center p-2 rounded bg-muted/50">
-                <span>Fondamentale (1°)</span>
-                <span className="font-mono">262 Hz</span>
-              </div>
-              <div className="flex justify-between items-center p-2 rounded bg-muted/50">
-                <span>2° armonico</span>
-                <span className="font-mono">524 Hz</span>
-              </div>
-              <div className="flex justify-between items-center p-2 rounded bg-accent/20 border border-accent/30">
-                <span className="font-medium">3° armonico ÷ 2</span>
-                <span className="font-mono font-bold">393 Hz = Sol!</span>
-              </div>
-            </div>
-          </div>
-          
-          <div className="module-card">
-            <h4 className="font-semibold mb-3">Nella musica reale</h4>
-            <p className="text-sm text-muted-foreground mb-3">
-              Quasi ogni canzone usa il movimento Dominante → Tonica:
-            </p>
-            <ul className="text-sm space-y-2">
-              <li className="flex items-center gap-2">
-                <span className="text-accent">♪ </span>
-                Il finale di "Tanti auguri a te"
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-accent">♪ </span>
-                L'accordo finale di una sinfonia
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-accent">♪ </span>
-                Il ritornello di quasi ogni canzone pop
-              </li>
-            </ul>
-          </div>
-        </div>
+      <p>
+        Ascoltando Do e poi Sol si ha l’impressione che il discorso non sia finito. I musicisti chiamano
+        questa sensazione <em>tensione</em>; il ritorno al Do la scioglie, ed è detto <em>risoluzione</em>.
+      </p>
 
-      </div>
+      <h2>Perché proprio la quinta</h2>
+      <p>
+        Dopo 2/1, l’<TermTooltip term="ottava">ottava</TermTooltip>, il rapporto 3/2 è il più semplice
+        possibile. Le due onde coincidono ogni tre cicli della più acuta e due della più grave, e l’intervallo
+        risulta molto <TermTooltip term="consonanza">consonante</TermTooltip>.
+      </p>
+      <p>
+        La quinta compare anche negli armonici. Il terzo armonico di una nota è il primo che non è
+        un’ottava della fondamentale; diviso per 2, cioè abbassato di un’ottava, dà esattamente la dominante.
+      </p>
+
+      <table className="tbl">
+        <thead><tr><th>Componente</th><th>Calcolo</th><th>Frequenza</th></tr></thead>
+        <tbody>
+          <tr><td>Fondamentale</td><td>f</td><td>262 Hz (Do)</td></tr>
+          <tr><td>2° armonico</td><td>2f</td><td>524 Hz (Do)</td></tr>
+          <tr><td>3° armonico</td><td>3f</td><td>785 Hz</td></tr>
+          <tr><td>3° armonico ÷ 2</td><td>3/2 × f</td><td><strong>393 Hz (Sol)</strong></td></tr>
+        </tbody>
+      </table>
+
+      <Note>
+        Il passaggio dalla dominante alla tonica chiude moltissimi brani: per esempio il finale di
+        «Tanti auguri a te» o l’accordo conclusivo di una sinfonia.
+      </Note>
     </ModuleLayout>
   );
 };

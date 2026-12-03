@@ -1,7 +1,7 @@
-// avoid-ai-design-ignore-file: I2 (♪ ♫ are musical notation, not UI icons)
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
+import { WaveVisualizer } from '@/components/WaveVisualizer';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Play } from 'lucide-react';
 
@@ -77,128 +77,65 @@ const Module6 = () => {
   return (
     <ModuleLayout
       moduleNumber={6}
-      title="Ottava e rapporti"
-      description="Il rapporto 2:1 è il più speciale nella musica. Quando raddoppi la frequenza, ottieni la stessa nota... ma più acuta!"
-      prevModule={{ path: '/modulo-5', title: 'Armonici' }}
-      nextModule={{ path: '/modulo-7', title: 'Scale' }}
+      description="Raddoppiando la frequenza si ottiene la stessa nota, più acuta. L’intervallo tra le due si chiama ottava."
     >
-      <div className="space-y-8">
-        {/* Main demonstration */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Il salto di ottava
-          </h3>
-          
-          <div className="flex justify-center gap-4 mb-8">
-            {notes.map((note, i) => (
-              <button
-                key={note.name}
-                onClick={() => playNote(note.frequency, i)}
-                className={`relative p-6 rounded-lg transition-all ${
-                  activeNote === i 
-                    ? 'bg-accent text-accent-foreground scale-110' 
-                    : 'bg-muted hover:bg-muted/80'
-                }`}
-                style={{
-                  width: 100 - i * 15,
-                  height: 120 - i * 10,
-                }}
-              >
-                <div className="absolute top-2 right-2 text-xs opacity-70">
-                  ×{note.ratio}
-                </div>
-                <div className="font-display font-bold text-lg mb-1">
-                  {note.name}
-                </div>
-                <div className="text-xs opacity-70">
-                  {note.frequency.toFixed(0)} Hz
-                </div>
-                <Play 
-                  className="absolute bottom-2 right-2 opacity-50" 
-                  size={16} 
-                />
-              </button>
-            ))}
-          </div>
+      <p>
+        Do₃ vibra a circa 262 Hz, Do₄ a 523 Hz, Do₅ a 1046 Hz. Ogni nota ha frequenza doppia della
+        precedente, e tutte e tre si chiamano Do. L’intervallo tra una nota e quella di frequenza doppia
+        è l’<TermTooltip term="ottava">ottava</TermTooltip>.
+      </p>
 
-          <div className="flex justify-center gap-4">
-            <button onClick={playOctaveSequence} className="btn-play">
-              Scala di ottave ▶
-            </button>
-            <button 
-              onClick={playSimultaneous}
-              className="px-6 py-3 rounded-full border-2 border-accent text-accent font-semibold hover:bg-accent/10 transition-colors"
+      <Figure n="6.1" caption="Tre Do a distanza di un’ottava. Ogni pulsante suona una nota; sotto, le tre in sequenza o Do₃ e Do₄ insieme.">
+        <div className="flex flex-wrap gap-3">
+          {notes.map((note, i) => (
+            <button
+              key={note.name}
+              onClick={() => playNote(note.frequency, i)}
+              className={`min-w-[6.5rem] rounded-md border px-4 py-3 text-left transition-colors ${activeNote === i ? 'border-accent bg-accent text-accent-foreground' : 'border-border hover:bg-muted'}`}
             >
-              Insieme ♫
+              <span className="block font-display text-lg font-semibold">{note.name}</span>
+              <span className="block text-xs tabular-nums opacity-75">{note.frequency.toFixed(0)} Hz, ×{note.ratio}</span>
             </button>
-          </div>
+          ))}
         </div>
-
-        <InfoBox type="tip" title="Perché suonano 'uguali'?">
-          Quando senti Do₃ e Do₄ insieme, non stridono mai! Questo perché il Do₄
-          vibra esattamente il doppio del Do₃. Le loro onde si "incastrano" perfettamente.
-          Per questo suonano in <TermTooltip term="consonanza">consonanza</TermTooltip> e le chiamiamo con lo stesso nome.
-        </InfoBox>
-
-        {/* Visual ratio explanation */}
-        <div className="module-card">
-          <h4 className="font-semibold mb-4">Il rapporto 2:1 in azione</h4>
-          
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-24 text-right text-sm font-medium">Do₃</div>
-              <div className="flex-1 h-8 rounded-full bg-muted/600/20 relative overflow-hidden">
-                <div 
-                  className="absolute inset-y-0 left-0 bg-muted/600 rounded-full animate-pulse"
-                  style={{ width: '50%' }}
-                />
-              </div>
-              <div className="w-16 text-sm text-muted-foreground">262 Hz</div>
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <div className="w-24 text-right text-sm font-medium">Do₄</div>
-              <div className="flex-1 h-8 rounded-full bg-accent/20 relative overflow-hidden">
-                <div 
-                  className="absolute inset-y-0 left-0 bg-accent rounded-full animate-pulse"
-                  style={{ width: '100%', animationDuration: '0.5s' }}
-                />
-              </div>
-              <div className="w-16 text-sm text-muted-foreground">524 Hz</div>
-            </div>
-          </div>
-          
-          <p className="text-sm text-muted-foreground mt-4 text-center">
-            Il Do₄ completa due vibrazioni nel tempo in cui il Do₃ ne completa una
-          </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button onClick={playOctaveSequence} className="btn"><Play size={14} fill="currentColor" /> In sequenza</button>
+          <button onClick={playSimultaneous} className="btn-quiet">Do₃ e Do₄ insieme</button>
         </div>
+      </Figure>
 
-        {/* Key concept */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">L'<TermTooltip term="ottava">ottava</TermTooltip> "chiude" la scala</h4>
-            <p className="text-sm text-muted-foreground">
-              Dopo sette note (Do Re Mi Fa Sol La Si) si torna al Do,
-              ma un'ottava sopra. La musica si ripete!
-            </p>
-          </div>
-          
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">Tutto è un rapporto</h4>
-            <p className="text-sm text-muted-foreground">
-              Non serve sapere la frequenza esatta: basta sapere che 
-              il rapporto è 2:1. Funziona per qualsiasi nota!
-            </p>
-          </div>
+      <p>
+        Suonati insieme, Do₃ e Do₄ non stridono. Do₄ completa esattamente due vibrazioni mentre Do₃
+        ne completa una, quindi le due onde coincidono a ogni ciclo della più grave. Si percepiscono
+        come <TermTooltip term="consonanza">consonanti</TermTooltip>, al punto da avere lo stesso nome.
+      </p>
+
+      <Figure n="6.2" caption="Do₃ (sopra) e Do₄ (sotto) nello stesso intervallo di tempo: due cicli contro uno.">
+        <div className="space-y-3">
+          <WaveVisualizer frequency={262} amplitude={50} isAnimating={false} showGrid={false} waveColor="#0f8a9d" />
+          <WaveVisualizer frequency={524} amplitude={50} isAnimating={false} showGrid={false} waveColor="#4a63a8" />
         </div>
+      </Figure>
 
-        <InfoBox type="info" title="La matematica dietro l'ottava">
-          Se parti da una frequenza f, l'ottava sopra è sempre 2×f.
-          Due ottave sopra? 2×2×f = 4×f. Tre ottave? 8×f.
-          Ogni ottava moltiplica per 2!
-        </InfoBox>
-
-      </div>
+      <h2>Contare per ottave</h2>
+      <p>
+        Partendo da una frequenza <em>f</em>, l’ottava sopra è 2<em>f</em>, due ottave sopra 4<em>f</em>,
+        tre ottave sopra 8<em>f</em>. Ogni ottava moltiplica per 2, qualunque sia la nota di partenza:
+        conta il rapporto, non la frequenza.
+      </p>
+      <Note>
+        Dopo le sette note Do Re Mi Fa Sol La Si la scala ricomincia dal Do, un’ottava sopra.
+        Il modulo 7 costruisce queste sette note.
+      </Note>
+      <table className="tbl">
+        <thead><tr><th>Ottave sopra</th><th>Frequenza</th><th>Da Do₃</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td><em>f</em></td><td>262 Hz</td></tr>
+          <tr><td>1</td><td>2<em>f</em></td><td>523 Hz</td></tr>
+          <tr><td>2</td><td>4<em>f</em></td><td>1046 Hz</td></tr>
+          <tr><td>3</td><td>8<em>f</em></td><td>2093 Hz</td></tr>
+        </tbody>
+      </table>
     </ModuleLayout>
   );
 };

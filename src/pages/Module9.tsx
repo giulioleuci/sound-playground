@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Slider } from '@/components/Slider';
 import { PlayButton } from '@/components/PlayButton';
@@ -118,164 +118,76 @@ const Module9 = () => {
   return (
     <ModuleLayout
       moduleNumber={9}
-      title="Corde e colonne d'aria"
-      description="Dalle corde della chitarra alle canne del flauto di Pan: la stessa matematica governa strumenti completamente diversi!"
-      prevModule={{ path: '/modulo-8', title: 'Dominante' }}
-      nextModule={{ path: '/modulo-10', title: 'Battimenti' }}
+      description="Una corda di chitarra e una canna di flauto seguono la stessa regola: più sono corte, più il suono è acuto."
     >
-      <div className="space-y-8">
-        {/* String simulation */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            La corda vibrante
-          </h3>
-          
-          <div className="mb-6">
-            {/* String visualization */}
-            <div className="relative h-24 flex items-center">
-              <div className="absolute left-0 w-4 h-16 bg-primary rounded" />
-              <div 
-                className="h-1 bg-accent transition-all duration-300"
-                style={{ 
-                  width: `${stringLength}%`,
-                  marginLeft: '16px',
-                  boxShadow: isPlayingString ? '0 0 10px hsl(var(--accent))' : 'none',
-                }}
-              />
-              <div 
-                className="absolute w-4 h-16 bg-primary rounded transition-all duration-300"
-                style={{ left: `calc(${stringLength}% + 8px)` }}
-              />
-            </div>
-          </div>
+      <p>
+        Accorciando una corda tesa la sua frequenza aumenta. La relazione è di proporzionalità inversa:
+        a metà lunghezza la frequenza raddoppia e il suono sale di un’<TermTooltip term="ottava">ottava</TermTooltip>.
+      </p>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div>
-              <Slider
-                value={stringLength}
-                onChange={setStringLength}
-                min={50}
-                max={100}
-                step={1}
-                label="Lunghezza della corda"
-                unit="%"
-                color="#3f8a4f"
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <PlayButton isPlaying={isPlayingString} onToggle={playString} />
-              <div className="text-sm">
-                <div>Rapporto: <span className="font-bold text-accent">{stringRatio}</span></div>
-                <div>Frequenza: <span className="font-mono">{stringFreq} Hz</span></div>
-              </div>
-            </div>
+      <Figure n="9.1" caption={<>Una corda tra due ponticelli. Al 100% della lunghezza suona a 220 Hz; ora è al {stringLength}%, con rapporto {stringRatio} e frequenza {stringFreq} Hz.</>}>
+        <div className="relative flex h-16 items-center" aria-hidden>
+          <div className="absolute left-0 h-12 w-2 rounded-sm bg-primary" />
+          <div className="ml-2 h-0.5 bg-accent transition-all duration-300" style={{ width: `calc(${stringLength}% - 1rem)` }} />
+          <div className="absolute h-12 w-2 rounded-sm bg-primary transition-all duration-300" style={{ left: `calc(${stringLength}% - 0.5rem)` }} />
+        </div>
+        <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end">
+          <PlayButton isPlaying={isPlayingString} onToggle={playString} />
+          <div className="flex-1">
+            <Slider value={stringLength} onChange={setStringLength} min={50} max={100} step={1} label="Lunghezza della corda" unit="%" color="#3f8a4f" />
           </div>
         </div>
+      </Figure>
 
-        {/* Pan Flute simulation */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Il flauto di Pan
-          </h3>
-          
-          <div className="mb-6">
-            {/* Pan flute visualization */}
-            <div className="flex items-end gap-2 h-40 justify-center">
-              {panFluteNotes.map((note, i) => (
-                <button
-                  key={i}
-                  onClick={() => playPipe(i)}
-                  className={`relative rounded-t-lg transition-all duration-200 hover:opacity-90 ${
-                    playingPipeIndex === i 
-                      ? 'ring-2 ring-accent ring-offset-2' 
-                      : ''
-                  }`}
-                  style={{ 
-                    width: '36px',
-                    height: `${note.lengthPercent}%`,
-                    backgroundColor: selectedPipe === i ? 'hsl(var(--accent))' : 'hsl(var(--primary) / 0.7)',
-                  }}
-                >
-                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium whitespace-nowrap">
-                    {note.name}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <p className="text-center text-sm text-muted-foreground mt-8">
-              Clicca su una canna per ascoltarla
-            </p>
-          </div>
+      <p>
+        Con il suono acceso, portando il cursore da 100 a 50 si sente la nota salire fino all’ottava.
+        Nelle colonne d’aria vale la stessa legge: una canna più corta suona più acuta. Il flauto di Pan
+        è una fila di canne tagliate secondo i rapporti della scala.
+      </p>
 
-          <div className="flex justify-center gap-4">
+      <Figure n="9.2" caption={selectedPipe !== null
+        ? <>Flauto di Pan. {panFluteNotes[selectedPipe].name}: lunghezza {panFluteNotes[selectedPipe].lengthPercent.toFixed(1)}%, rapporto di frequenza {panFluteNotes[selectedPipe].ratio.toFixed(3)}.</>
+        : 'Flauto di Pan con le otto note della scala pitagorica di Do. L’altezza di ogni canna è proporzionale alla sua lunghezza; si può fare clic per ascoltarla.'}>
+        <div className="flex h-40 items-end justify-center gap-2">
+          {panFluteNotes.map((note, i) => (
             <button
-              onClick={playPanFluteScale}
-              className="btn-play"
-            >
-              Suona la scala
-            </button>
-          </div>
-
-          {selectedPipe !== null && (
-            <div className="mt-4 text-center text-sm text-muted-foreground">
-              <strong>{panFluteNotes[selectedPipe].name}</strong>: 
-              lunghezza {panFluteNotes[selectedPipe].lengthPercent.toFixed(1)}%, 
-              rapporto frequenza {panFluteNotes[selectedPipe].ratio.toFixed(3)}
-            </div>
-          )}
+              key={i}
+              onClick={() => playPipe(i)}
+              aria-label={`Canna ${note.name}`}
+              className={`w-9 rounded-t-sm transition-colors ${playingPipeIndex === i || selectedPipe === i ? 'bg-accent' : 'bg-primary/70 hover:bg-primary'}`}
+              style={{ height: `${note.lengthPercent}%` }}
+            />
+          ))}
         </div>
-
-        <InfoBox type="tip" title="La stessa legge!">
-          Sia per le corde che per le colonne d'aria vale la stessa regola:
-          <strong> la frequenza è inversamente proporzionale alla lunghezza</strong>.
-          Metà lunghezza = doppia frequenza (un'<TermTooltip term="ottava">ottava</TermTooltip> sopra). È un esempio di <TermTooltip term="risonanza">risonanza</TermTooltip>!
-        </InfoBox>
-
-        {/* Comparison */}
-        <div className="module-card bg-muted/40">
-          <h4 className="font-display text-lg font-semibold mb-4">
-            Le frazioni della musica
-          </h4>
-          
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div className="text-center p-4 rounded-lg bg-background">
-              <div className="text-2xl font-bold text-accent mb-1">1/2</div>
-              <div className="text-sm font-medium">Metà lunghezza</div>
-              <div className="text-xs text-muted-foreground">= Ottava (×2)</div>
-            </div>
-            <div className="text-center p-4 rounded-lg bg-background">
-              <div className="text-2xl font-bold text-accent mb-1">2/3</div>
-              <div className="text-sm font-medium">Due terzi</div>
-              <div className="text-xs text-muted-foreground">= Quinta (×3/2)</div>
-            </div>
-            <div className="text-center p-4 rounded-lg bg-background">
-              <div className="text-2xl font-bold text-blue-500 mb-1">3/4</div>
-              <div className="text-sm font-medium">Tre quarti</div>
-              <div className="text-xs text-muted-foreground">= Quarta (×4/3)</div>
-            </div>
-          </div>
+        <div className="mt-1 flex justify-center gap-2 text-xs">
+          {panFluteNotes.map((note, i) => <span key={i} className="w-9 text-center">{note.name}</span>)}
         </div>
-
-        {/* Historical note */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">Il monocordo di Pitagora</h4>
-            <p className="text-sm text-muted-foreground">
-              2500 anni fa, Pitagora scoprì queste relazioni usando una sola 
-              corda tesa. Premendo a metà, 2/3, 3/4... ottenne tutte le note!
-            </p>
-          </div>
-          
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">Il flauto di Pan</h4>
-            <p className="text-sm text-muted-foreground">
-              Tagliando canne di bambù con le giuste proporzioni, puoi costruire 
-              una scala musicale completa. Le stesse frazioni funzionano!
-            </p>
-          </div>
+        <div className="mt-4">
+          <button onClick={playPanFluteScale} className="btn">Suona la scala</button>
         </div>
+      </Figure>
 
-      </div>
+      <h2>Le frazioni della musica</h2>
+      <p>
+        Siccome frequenza e lunghezza sono inversamente proporzionali, ogni intervallo corrisponde
+        a una frazione della corda.
+      </p>
+      <table className="tbl">
+        <thead><tr><th>Lunghezza</th><th>Frequenza</th><th>Intervallo</th></tr></thead>
+        <tbody>
+          <tr><td>1/2</td><td>× 2</td><td>ottava</td></tr>
+          <tr><td>2/3</td><td>× 3/2</td><td>quinta</td></tr>
+          <tr><td>3/4</td><td>× 4/3</td><td>quarta</td></tr>
+        </tbody>
+      </table>
+      <Note>
+        La tradizione attribuisce a Pitagora, circa 2500 anni fa, la scoperta di questi rapporti con il
+        monocordo: una sola corda tesa, premuta a metà, a 2/3, a 3/4.
+      </Note>
+      <p>
+        Sia la corda sia la canna vibrano per <TermTooltip term="risonanza">risonanza</TermTooltip>,
+        e le stesse frazioni producono le stesse note in strumenti molto diversi.
+      </p>
     </ModuleLayout>
   );
 };

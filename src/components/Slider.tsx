@@ -25,11 +25,11 @@ export const Slider = ({
   color = 'hsl(var(--accent))',
 }: SliderProps) => {
   return (
-    <div className="space-y-3">
-      <div className="flex justify-between items-center">
-        <label className="text-sm font-medium text-foreground">{label}</label>
+    <div className="space-y-2">
+      <div className="flex justify-between items-baseline text-sm">
+        <span className="text-foreground">{label}</span>
         {showValue && (
-          <span className="text-sm font-semibold text-accent">
+          <span className="font-semibold tabular-nums">
             {value.toFixed(step < 1 ? 1 : 0)}{unit}
           </span>
         )}
@@ -41,25 +41,18 @@ export const Slider = ({
         min={min}
         max={max}
         step={step}
+        aria-label={label}
       >
-        <SliderPrimitive.Track className="bg-muted relative grow rounded-full h-3 overflow-hidden">
-          <SliderPrimitive.Range 
-            className="absolute h-full rounded-full"
-            style={{ 
-              backgroundColor: color,
-            }}
-          />
+        <SliderPrimitive.Track className="bg-border relative grow rounded-full h-1">
+          <SliderPrimitive.Range className="absolute h-full rounded-full" style={{ backgroundColor: color }} />
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
+          aria-label={label}
           className={cn(
-            "block w-6 h-6 rounded-full transition-transform",
-            "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent",
-            "hover:scale-110 active:scale-95"
+            "block w-4 h-4 rounded-full border-2 border-background",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
           )}
-          style={{ 
-            backgroundColor: color,
-            boxShadow: `0 0 15px ${color}50`,
-          }}
+          style={{ backgroundColor: color }}
         />
       </SliderPrimitive.Root>
     </div>

@@ -184,11 +184,11 @@ export function Spectrogram({
     <div className={cn('relative', className)}>
       <canvas
         ref={canvasRef}
-        className="w-full h-full rounded-lg bg-slate-900"
+        className="w-full h-full rounded bg-slate-900"
         style={{ minHeight: '200px' }}
       />
       {!isActive && (
-        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded-lg">
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded">
           <p className="text-sm text-white">
             Riproduci un suono per vedere lo spettro
           </p>
@@ -265,8 +265,6 @@ export function Oscilloscope({
     // Draw waveform
     ctx.strokeStyle = '#4a63a8';
     ctx.lineWidth = 2;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = '#4a63a8';
 
     ctx.beginPath();
 
@@ -292,7 +290,6 @@ export function Oscilloscope({
     // Center line
     ctx.strokeStyle = 'rgba(100, 100, 100, 0.3)';
     ctx.lineWidth = 1;
-    ctx.shadowBlur = 0;
     ctx.beginPath();
     ctx.moveTo(0, height / 2);
     ctx.lineTo(width, height / 2);
@@ -321,11 +318,11 @@ export function Oscilloscope({
     <div className={cn('relative', className)}>
       <canvas
         ref={canvasRef}
-        className="w-full h-full rounded-lg bg-slate-900"
+        className="w-full h-full rounded bg-slate-900"
         style={{ minHeight: '150px' }}
       />
       {!isActive && (
-        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded-lg">
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50 rounded">
           <p className="text-sm text-white">
             Riproduci un suono per vedere la forma d'onda
           </p>

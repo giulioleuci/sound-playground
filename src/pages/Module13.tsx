@@ -5,14 +5,14 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { Slider } from '@/components/Slider';
 import { getAudioContext } from '@/lib/audioUtils';
 import { useCanvas } from '@/hooks/useCanvas';
 import { clearCanvas } from '@/lib/canvasUtils';
 import { PresetManager } from '@/components/PresetManager';
 import { TermTooltip } from '@/components/TermTooltip';
-import { Music, Piano, Guitar, Drum } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { Oscilloscope } from '@/components/Spectrogram';
 
 interface ADSRParams {
@@ -29,6 +29,15 @@ const PRESETS: Record<string, ADSRParams> = {
   pluck: { attack: 0.001, decay: 0.3, sustain: 0.0, release: 0.1 },
   pad: { attack: 1.0, decay: 0.5, sustain: 0.8, release: 2.0 },
   brass: { attack: 0.1, decay: 0.1, sustain: 0.9, release: 0.3 },
+};
+
+const PRESET_NAMES: Record<string, string> = {
+  piano: 'Pianoforte',
+  organ: 'Organo',
+  strings: 'Archi',
+  pluck: 'Pizzicato',
+  pad: 'Pad',
+  brass: 'Ottoni',
 };
 
 export default function Module13() {
@@ -85,8 +94,6 @@ export default function Module13() {
       ctx.strokeStyle = '#4a63a8';
       ctx.fillStyle = 'rgba(15, 138, 157, 0.1)';
       ctx.lineWidth = 3;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = '#4a63a8';
 
       ctx.beginPath();
       ctx.moveTo(padding, baseline);
@@ -106,7 +113,6 @@ export default function Module13() {
       ctx.stroke();
 
       // Fill area
-      ctx.shadowBlur = 0;
       ctx.lineTo(releaseEnd, baseline);
       ctx.lineTo(padding, baseline);
       ctx.closePath();
@@ -212,204 +218,69 @@ export default function Module13() {
   return (
     <ModuleLayout
       moduleNumber={13}
-      title="Inviluppo ADSR"
-      description="Controlla la dinamica temporale del suono"
-      nextModule={{ path: '/modulo-14', title: 'Psicoacustica' }}
-      prevModule={{ path: '/modulo-12', title: 'Sintesi Additiva' }}
+      description="Una nota non ha un volume fisso: cresce, cala, si stabilizza e si spegne. Questo andamento si descrive con quattro parametri, ADSR."
     >
-      <div className="space-y-8">
-        <InfoBox type="info">
-          <p>
-            L'<TermTooltip term="ADSR">inviluppo ADSR</TermTooltip> controlla come l'
-            <TermTooltip term="ampiezza">ampiezza</TermTooltip> di un suono varia nel tempo:
-          </p>
-          <ul className="list-disc list-inside mt-2 space-y-1">
-            <li><strong>Attack (A):</strong> tempo per raggiungere il volume massimo</li>
-            <li><strong>Decay (D):</strong> tempo per scendere al livello di sustain</li>
-            <li><strong>Sustain (S):</strong> livello mantenuto mentre la nota è premuta</li>
-            <li><strong>Release (R):</strong> tempo per tornare a silenzio dopo il rilascio</li>
-          </ul>
-        </InfoBox>
+      <p>
+        L’<TermTooltip term="ADSR">inviluppo ADSR</TermTooltip> descrive come l’
+        <TermTooltip term="ampiezza">ampiezza</TermTooltip> di un suono cambia nel tempo, in quattro fasi:
+      </p>
+      <ul>
+        <li><strong>Attack</strong>: il tempo per arrivare al volume massimo;</li>
+        <li><strong>Decay</strong>: il tempo per scendere al livello di sustain;</li>
+        <li><strong>Sustain</strong>: il livello che resta finché la nota è tenuta;</li>
+        <li><strong>Release</strong>: il tempo per tornare al silenzio dopo il rilascio.</li>
+      </ul>
 
-        {/* ADSR Visualization */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Grafico Inviluppo ADSR
-          </h3>
-          <canvas
-            ref={canvasRef}
-            className="w-full h-64 rounded-lg bg-muted"
-          />
+      <Figure n="13.1" caption="L’inviluppo come grafico ampiezza–tempo. Nel suono di prova la fase di sustain dura un secondo.">
+        <canvas ref={canvasRef} className="h-64 w-full rounded bg-muted/40" />
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <Slider value={attack} onChange={setAttack} min={0.001} max={2} step={0.001} label={`Attack: ${attack.toFixed(3)} s`} showValue={false} />
+          <Slider value={decay} onChange={setDecay} min={0} max={2} step={0.01} label={`Decay: ${decay.toFixed(2)} s`} showValue={false} />
+          <Slider value={sustain} onChange={setSustain} min={0} max={1} step={0.01} label={`Sustain: ${(sustain * 100).toFixed(0)}%`} showValue={false} />
+          <Slider value={release} onChange={setRelease} min={0.01} max={3} step={0.01} label={`Release: ${release.toFixed(2)} s`} showValue={false} />
         </div>
-
-        {/* Oscilloscope visualization */}
+        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end">
+          <button onClick={handlePlayNote} disabled={isPlaying} className="btn min-w-[7.5rem]">
+            <Play size={14} fill="currentColor" /> {isPlaying ? 'In corso…' : 'Suona la nota'}
+          </button>
+          <div className="flex-1">
+            <Slider value={frequency} onChange={setFrequency} min={130.81} max={1046.5} step={0.1} label="Frequenza" unit=" Hz" />
+          </div>
+        </div>
         {isPlaying && activeGainRef.current && (
-          <div className="p-6 bg-card rounded-lg">
-            <h3 className="text-lg font-semibold text-foreground mb-4">
-              Inviluppo in tempo reale
-            </h3>
-            <Oscilloscope
-              audioSource={activeGainRef.current as any}
-              fftSize={2048}
-            />
-            <p className="text-sm text-muted-foreground mt-3">
-              L'oscilloscopio mostra l'inviluppo ADSR in tempo reale.
-              Osserva come l'ampiezza segue le fasi Attack, Decay, Sustain e Release.
-            </p>
+          <div className="mt-5">
+            <p className="mb-2 text-sm text-muted-foreground">Oscilloscopio: l’ampiezza segue le fasi A, D, S, R.</p>
+            <Oscilloscope audioSource={activeGainRef.current as any} fftSize={2048} />
           </div>
         )}
+      </Figure>
 
-        {/* Preset Buttons */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Preset Strumenti
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {Object.entries(PRESETS).map(([name, preset]) => (
-              <button
-                key={name}
-                onClick={() => loadPreset(name)}
-                className="p-4 bg-accent/10 hover:bg-accent/10 rounded-lg border-2 border-accent/40 transition-colors"
-              >
-                <div className="flex flex-col items-center gap-2">
-                  {name === 'piano' && <Piano className="w-6 h-6 text-accent" />}
-                  {name === 'organ' && <Music className="w-6 h-6 text-accent" />}
-                  {name === 'strings' && <Music className="w-6 h-6 text-accent" />}
-                  {name === 'pluck' && <Guitar className="w-6 h-6 text-accent" />}
-                  {name === 'pad' && <Music className="w-6 h-6 text-accent" />}
-                  {name === 'brass' && <Music className="w-6 h-6 text-accent" />}
-                  <span className="text-sm font-semibold text-foreground capitalize">
-                    {name}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+      <h2>Inviluppi tipici</h2>
+      <p>
+        Ogni strumento ha un inviluppo caratteristico. Un pianoforte attacca subito e poi cala; un organo
+        resta pieno finché il tasto è premuto; gli archi crescono lentamente. I valori qui sotto sono
+        approssimazioni; facendo clic su una riga si caricano nella figura 13.1.
+      </p>
+      <table className="tbl w-full">
+        <thead><tr><th>Suono</th><th>Attack</th><th>Decay</th><th>Sustain</th><th>Release</th></tr></thead>
+        <tbody>
+          {Object.entries(PRESETS).map(([name, p]) => (
+            <tr key={name} onClick={() => loadPreset(name)} className="cursor-pointer hover:bg-muted/50">
+              <td><button className="text-accent underline-offset-2 hover:underline">{PRESET_NAMES[name]}</button></td>
+              <td>{p.attack} s</td>
+              <td>{p.decay} s</td>
+              <td>{Math.round(p.sustain * 100)}%</td>
+              <td>{p.release} s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Note>
+        «Pad» è un termine dei sintetizzatori: un suono di sottofondo con attacco e rilascio molto lenti.
+      </Note>
 
-        {/* ADSR Controls */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-6 bg-card rounded-lg space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Attack
-            </h3>
-            <Slider
-              value={attack}
-              onChange={setAttack}
-              min={0.001}
-              max={2}
-              step={0.001}
-              unit="s"
-              label={`${attack.toFixed(3)} s`}
-            />
-            <p className="text-sm text-muted-foreground">
-              Tempo per raggiungere il volume massimo
-            </p>
-          </div>
-
-          <div className="p-6 bg-card rounded-lg space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Decay
-            </h3>
-            <Slider
-              value={decay}
-              onChange={setDecay}
-              min={0}
-              max={2}
-              step={0.01}
-              unit="s"
-              label={`${decay.toFixed(2)} s`}
-            />
-            <p className="text-sm text-muted-foreground">
-              Tempo per scendere al livello di sustain
-            </p>
-          </div>
-
-          <div className="p-6 bg-card rounded-lg space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Sustain
-            </h3>
-            <Slider
-              value={sustain}
-              onChange={setSustain}
-              min={0}
-              max={1}
-              step={0.01}
-              unit=""
-              label={`${(sustain * 100).toFixed(0)}%`}
-            />
-            <p className="text-sm text-muted-foreground">
-              Livello mantenuto (0-100%)
-            </p>
-          </div>
-
-          <div className="p-6 bg-card rounded-lg space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Release
-            </h3>
-            <Slider
-              value={release}
-              onChange={setRelease}
-              min={0.01}
-              max={3}
-              step={0.01}
-              unit="s"
-              label={`${release.toFixed(2)} s`}
-            />
-            <p className="text-sm text-muted-foreground">
-              Tempo per tornare a silenzio
-            </p>
-          </div>
-        </div>
-
-        {/* Frequency Control */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Frequenza Nota
-          </h3>
-          <Slider
-            value={frequency}
-            onChange={setFrequency}
-            min={130.81}
-            max={1046.5}
-            step={0.01}
-            unit="Hz"
-            label={`${frequency.toFixed(2)} Hz`}
-          />
-        </div>
-
-        {/* Play Button */}
-        <div className="flex justify-center">
-          <button
-            onClick={handlePlayNote}
-            disabled={isPlaying}
-            className="px-8 py-4 bg-accent text-accent-foreground rounded-lg font-bold text-lg hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            {isPlaying ? 'Riproduzione...' : 'Riproduci Nota'}
-          </button>
-        </div>
-
-        {/* Preset Manager */}
-        <PresetManager
-          moduleNumber={13}
-          currentParameters={{ attack, decay, sustain, release, frequency }}
-          onLoadPreset={handleLoadCustomPreset}
-        />
-
-        {/* Educational Tips */}
-        <InfoBox type="tip">
-          <p className="mb-2"><strong>Caratteristiche tipiche degli strumenti:</strong></p>
-          <ul className="list-disc list-inside space-y-1 text-sm">
-            <li><strong>Piano:</strong> Attack veloce, decay medio, sustain basso, release breve</li>
-            <li><strong>Organo:</strong> Attack medio, no decay, sustain pieno, release breve</li>
-            <li><strong>Archi:</strong> Attack lento, decay breve, sustain alto, release lungo</li>
-            <li><strong>Percussioni:</strong> Attack istantaneo, decay veloce, no sustain</li>
-            <li><strong>Pad:</strong> Attack molto lento, sustain alto, release molto lungo</li>
-          </ul>
-        </InfoBox>
-
-
-      </div>
+      <h2>Configurazioni salvate</h2>
+      <PresetManager moduleNumber={13} currentParameters={{ attack, decay, sustain, release, frequency }} onLoadPreset={handleLoadCustomPreset} />
     </ModuleLayout>
   );
 }

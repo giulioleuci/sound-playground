@@ -4,8 +4,8 @@
  */
 
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, BookOpen, Home, Volume2 } from 'lucide-react';
+import { Search, Volume2 } from 'lucide-react';
+import { RunningHead } from '@/components/ModuleLayout';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { playNote } from '@/lib/audioUtils';
@@ -95,7 +95,7 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'Temperamento Pitagorico',
     definition:
-      'Sistema di accordatura basato su quinte pure (rapporto 3:2). Genera scale matematicamente perfette ma con il "comma pitagorico" - una piccola discrepanza dopo 12 quinte.',
+      'Sistema di accordatura basato su quinte pure (rapporto 3:2). Gli intervalli sono semplici, ma dopo 12 quinte resta una piccola differenza, la virgola pitagorica.',
     category: 'tecnico',
     relatedTerms: ['Temperamento', 'Quinta', 'Comma pitagorico'],
     example: 'Usato nella musica medievale e rinascimentale',
@@ -147,7 +147,7 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'ADSR',
     definition:
-      'Attack, Decay, Sustain, Release - I quattro parametri che descrivono l\'inviluppo di ampiezza di un suono nel tempo. Fondamentali nella sintesi sonora per creare suoni realistici.',
+      'Attack, Decay, Sustain, Release: i quattro parametri che descrivono l\'inviluppo di ampiezza di un suono nel tempo. Si usano nei sintetizzatori per imitare il comportamento degli strumenti.',
     category: 'tecnico',
     relatedTerms: ['Inviluppo', 'Sintesi'],
     example: 'Piano: attacco veloce, decay rapido. Organo: attacco lento, sustain lungo',
@@ -206,14 +206,14 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'FFT',
     definition:
-      'Fast Fourier Transform - Algoritmo matematico che scompone un segnale audio nelle sue componenti frequenziali. Usato per analisi spettrale in tempo reale.',
+      'Fast Fourier Transform: algoritmo matematico che scompone un segnale audio nelle sue componenti frequenziali. Usato per analisi spettrale in tempo reale.',
     category: 'tecnico',
     relatedTerms: ['Spettro', 'Fourier'],
   },
   {
     term: 'Decibel (dB)',
     definition:
-      'Unità logaritmica per misurare l\'intensità del suono. 0 dB è la soglia dell\'udibile, 120 dB è la soglia del dolore. Ogni +10 dB raddoppia la loudness percepita.',
+      'Unità logaritmica per misurare l\'intensità del suono. 0 dB è la soglia dell\'udibile, 120 dB è la soglia del dolore. Ogni 10 dB in più corrispondono, in modo approssimato, a un raddoppio del volume percepito.',
     category: 'fisica',
     relatedTerms: ['Ampiezza', 'Intensità'],
   },
@@ -229,6 +229,7 @@ const CATEGORIES = {
 export default function Glossario() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
 
   const filteredTerms = useMemo(() => {
     let filtered = GLOSSARY_TERMS;
@@ -252,157 +253,75 @@ export default function Glossario() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-10 bg-background border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <BookOpen className="w-8 h-8 text-accent" />
-              <h1 className="text-2xl font-bold text-foreground">
-                Glossario Musicale
-              </h1>
-            </div>
-            <Link
-              to="/"
-              className="flex items-center gap-2 px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors"
-            >
-              <Home className="w-5 h-5" />
-              <span className="hidden sm:inline">Home</span>
-            </Link>
-          </div>
+      <RunningHead>Glossario</RunningHead>
 
-          {/* Search and Filters */}
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Cerca termini..."
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setSelectedCategory(null)}
-                className={cn(
-                  'px-4 py-2 rounded-lg font-medium transition-colors',
-                  selectedCategory === null
-                    ? 'bg-accent text-accent-foreground'
-                    : 'bg-muted text-foreground hover:bg-muted'
-                )}
-              >
-                Tutti
-              </button>
-              {Object.entries(CATEGORIES).map(([key, { label, color }]) => (
+      <main className="mx-auto max-w-[66rem] px-5 pb-20 pt-10 sm:pt-14">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Glossario</h1>
+          <p className="mt-3 font-display text-lg text-muted-foreground">
+            I termini usati nei moduli, in ordine alfabetico. Le voci con «ascolta» hanno un esempio sonoro.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label className="relative flex-1">
+              <span className="sr-only">Cerca un termine</span>
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input type="search" placeholder="Cerca un termine" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
+            </label>
+            <div className="flex flex-wrap gap-1 text-sm" role="group" aria-label="Categoria">
+              {[[null, 'Tutti'] as const, ...Object.entries(CATEGORIES).map(([k, v]) => [k, v.label] as const)].map(([key, label]) => (
                 <button
-                  key={key}
+                  key={label}
                   onClick={() => setSelectedCategory(key)}
-                  className={cn(
-                    'px-4 py-2 rounded-lg font-medium transition-colors',
-                    selectedCategory === key
-                      ? `bg-accent text-accent-foreground`
-                      : 'bg-muted text-foreground hover:bg-muted'
-                  )}
+                  aria-pressed={selectedCategory === key}
+                  className={cn('rounded px-2.5 py-1', selectedCategory === key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
                 >
                   {label}
                 </button>
               ))}
             </div>
           </div>
-        </div>
-      </header>
 
-      {/* Content */}
-      <main className="max-w-6xl mx-auto px-6 py-8">
-        <p className="text-muted-foreground mb-6">
-          {filteredTerms.length} {filteredTerms.length === 1 ? 'termine trovato' : 'termini trovati'}
-        </p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            {filteredTerms.length} {filteredTerms.length === 1 ? 'voce' : 'voci'}
+          </p>
 
-        <div className="grid gap-4">
-          {filteredTerms.map(term => (
-            <div
-              key={term.term}
-              className="p-6 bg-card rounded-lg border border-border hover:shadow-md transition-shadow"
-            >
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <h2 className="text-xl font-bold text-foreground">
-                  {term.term}
-                </h2>
-                <div className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'px-3 py-1 rounded-full text-xs font-semibold',
-                      term.category === 'fisica' && 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
-                      term.category === 'musicale' &&
-                        'bg-accent/10 text-accent',
-                      term.category === 'tecnico' &&
-                        'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300',
-                      term.category === 'matematico' &&
-                        'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300'
-                    )}
-                  >
-                    {CATEGORIES[term.category].label}
-                  </span>
+          <dl className="mt-2 border-t border-border">
+            {filteredTerms.map(term => (
+              <div key={term.term} className="border-b border-border py-5">
+                <dt className="flex items-baseline gap-3">
+                  <span className="font-display text-xl font-semibold">{term.term}</span>
+                  <span className="text-xs text-muted-foreground">{CATEGORIES[term.category].label.toLowerCase()}</span>
                   {term.audioDemo && (
-                    <button
-                      onClick={term.audioDemo}
-                      className="p-2 bg-accent/10 text-accent rounded-lg hover:bg-accent/20 transition-colors"
-                      title="Ascolta esempio"
-                    >
-                      <Volume2 className="w-4 h-4" />
+                    <button onClick={term.audioDemo} className="ml-auto inline-flex items-center gap-1 text-sm text-accent hover:underline">
+                      <Volume2 className="h-4 w-4" /> ascolta
                     </button>
                   )}
-                </div>
+                </dt>
+                <dd className="mt-2 font-display leading-relaxed">{term.definition}</dd>
+                {term.example && <dd className="mt-2 font-display italic text-muted-foreground">{term.example}</dd>}
+                {term.relatedTerms && term.relatedTerms.length > 0 && (
+                  <dd className="mt-2 text-sm text-muted-foreground">
+                    Vedi anche:{' '}
+                    {term.relatedTerms.map((r, i) => (
+                      <span key={r}>
+                        {i > 0 && ', '}
+                        <button onClick={() => setSearchTerm(r)} className="text-accent hover:underline">{r}</button>
+                      </span>
+                    ))}
+                  </dd>
+                )}
               </div>
+            ))}
+          </dl>
 
-              <p className="text-foreground mb-3 leading-relaxed">
-                {term.definition}
-              </p>
-
-              {term.example && (
-                <div className="p-3 bg-muted/60 rounded-lg mb-3">
-                  <p className="text-sm text-blue-900 dark:text-blue-100">
-                    <span className="font-semibold">Esempio:</span> {term.example}
-                  </p>
-                </div>
-              )}
-
-              {term.relatedTerms && term.relatedTerms.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  <span className="text-sm text-muted-foreground">
-                    Termini correlati:
-                  </span>
-                  {term.relatedTerms.map(relatedTerm => (
-                    <button
-                      key={relatedTerm}
-                      onClick={() => setSearchTerm(relatedTerm)}
-                      className="text-sm px-2 py-1 bg-muted text-foreground rounded hover:bg-muted dark:hover:bg-gray-600 transition-colors"
-                    >
-                      {relatedTerm}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {filteredTerms.length === 0 && (
-          <div className="text-center py-12">
-            <BookOpen className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-            <p className="text-muted-foreground text-lg">
-              Nessun termine trovato per "{searchTerm}"
+          {filteredTerms.length === 0 && (
+            <p className="mt-6 font-display text-lg">
+              Nessuna voce per «{searchTerm}».{' '}
+              <button onClick={() => setSearchTerm('')} className="text-accent underline underline-offset-2">Azzera la ricerca</button>
             </p>
-            <button
-              onClick={() => setSearchTerm('')}
-              className="mt-4 text-accent hover:underline"
-            >
-              Cancella ricerca
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </main>
     </div>
   );

@@ -5,7 +5,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { PlayButton } from '@/components/PlayButton';
 import { Slider } from '@/components/Slider';
 import { getAudioContext, stopOscillator, type OscillatorNodes } from '@/lib/audioUtils';
@@ -57,8 +57,6 @@ export default function Module12() {
       // Draw composite waveform
       ctx.strokeStyle = '#4a63a8';
       ctx.lineWidth = 2;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = '#4a63a8';
 
       ctx.beginPath();
 
@@ -134,11 +132,7 @@ export default function Module12() {
   }, [isPlaying, harmonics, baseFrequency]);
 
   const handleHarmonicChange = useCallback((index: number, newLevel: number) => {
-    setHarmonics(prev => {
-      const updated = [...prev];
-      updated[index].level = newLevel;
-      return updated;
-    });
+    setHarmonics(prev => prev.map((h, i) => (i === index ? { ...h, level: newLevel } : h)));
   }, []);
 
   // Update oscillators in real-time when playing
@@ -198,138 +192,65 @@ export default function Module12() {
   return (
     <ModuleLayout
       moduleNumber={12}
-      title="Sintesi Additiva"
-      description="Crea timbri complessi sommando armonici puri"
-      nextModule={{ path: '/modulo-13', title: 'Inviluppo ADSR' }}
-      prevModule={{ path: '/modulo-11', title: 'Temperamenti' }}
+      description="La sintesi additiva costruisce un suono sommando sinusoidi. È lo stesso principio dell’organo Hammond e della serie di Fourier."
     >
-      <div className="space-y-8">
-        <InfoBox type="info">
-          <p>
-            La <TermTooltip term="sintesi">sintesi additiva</TermTooltip> crea suoni complessi
-            sommando onde sinusoidali pure. Ogni <TermTooltip term="armonici">armonico</TermTooltip>{' '}
-            contribuisce al <TermTooltip term="timbro">timbro</TermTooltip> finale.
-            Questo è il principio alla base degli organi Hammond e della serie di Fourier.
-          </p>
-        </InfoBox>
+      <p>
+        Nel modulo 5 gli armonici si potevano solo accendere o spegnere. Qui ognuno ha un volume
+        regolabile da 0 a 8, come le <em>drawbar</em> dell’organo Hammond: aste che si estraggono per
+        aggiungere un armonico al suono. Ogni <TermTooltip term="armonico">armonico</TermTooltip> pesa
+        sul <TermTooltip term="timbro">timbro</TermTooltip> finale in proporzione al suo livello.
+      </p>
+      <Note>
+        Le misure in piedi (16′, 8′, 4′…) vengono dalle canne d’organo: 8′ è la fondamentale,
+        4′ l’ottava sopra, 16′ l’ottava sotto.
+      </Note>
 
-        {/* Waveform Visualization */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Forma d'onda composita
-          </h3>
-          <canvas
-            ref={canvasRef}
-            className="w-full h-48 rounded-lg bg-slate-900"
-          />
+      <Figure n="12.1" caption="Sintesi additiva a otto drawbar. In alto la forma d’onda risultante; in basso il livello di ciascun armonico, con il multiplo della fondamentale.">
+        <canvas ref={canvasRef} className="h-48 w-full rounded bg-muted/40" />
+        <div className="mt-5 grid grid-cols-4 gap-4 sm:grid-cols-8">
+          {harmonics.map((harmonic, index) => (
+            <label key={index} className="flex flex-col items-center gap-2 text-center text-xs">
+              <span className="font-semibold">{harmonic.label}</span>
+              <input
+                type="range"
+                min={0}
+                max={8}
+                step={1}
+                value={harmonic.level}
+                onChange={e => handleHarmonicChange(index, parseInt(e.target.value))}
+                className="h-28 w-4"
+                style={{ writingMode: 'vertical-lr', direction: 'rtl' }}
+              />
+              <span className="text-sm font-semibold tabular-nums">{harmonic.level}</span>
+              <span className="text-muted-foreground">{harmonic.number}×</span>
+            </label>
+          ))}
         </div>
-
-        {/* Base Frequency Control */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Frequenza Base
-          </h3>
-          <Slider
-            value={baseFrequency}
-            onChange={setBaseFrequency}
-            min={130.81} // C3
-            max={523.25} // C5
-            step={0.01}
-            unit="Hz"
-            label={`${baseFrequency.toFixed(2)} Hz`}
-          />
-        </div>
-
-        {/* Hammond Drawbars */}
-        <div className="p-6 bg-card rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-4">
-            Drawbars (stile Organo Hammond)
-          </h3>
-          <p className="text-sm text-muted-foreground mb-6">
-            Regola l'intensità di ciascun armonico per creare timbri unici
-          </p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-            {harmonics.map((harmonic, index) => (
-              <div key={index} className="space-y-2">
-                <div className="text-center">
-                  <p className="text-xs font-semibold text-foreground">
-                    {harmonic.label}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {harmonic.number}×
-                  </p>
-                </div>
-
-                {/* Vertical slider */}
-                <div className="flex flex-col items-center">
-                  <input
-                    type="range"
-                    min={0}
-                    max={8}
-                    step={1}
-                    value={harmonic.level}
-                    onChange={e => handleHarmonicChange(index, parseInt(e.target.value))}
-                    className="h-32 slider-vertical"
-                    style={{
-                      writingMode: 'bt-lr',
-                      WebkitAppearance: 'slider-vertical',
-                      width: '8px',
-                    }}
-                  />
-                  <span className="mt-2 text-lg font-bold text-accent">
-                    {harmonic.level}
-                  </span>
-                </div>
-              </div>
-            ))}
+        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end">
+          <PlayButton isPlaying={isPlaying} onToggle={handleTogglePlay} />
+          <div className="flex-1">
+            <Slider value={baseFrequency} onChange={setBaseFrequency} min={130.81} max={523.25} step={0.1} label="Fondamentale (Do₂–Do₄)" unit=" Hz" />
           </div>
         </div>
-
-        {/* Play Control */}
-        <div className="flex justify-center">
-          <PlayButton isPlaying={isPlaying} onToggle={handleTogglePlay} size="lg" />
-        </div>
-
-        {/* Spectrogram visualization */}
         {isPlaying && masterGainRef.current && (
-          <div className="module-card">
-            <h3 className="font-display text-xl font-semibold mb-4">
-              Spettro degli armonici
-            </h3>
-            <Spectrogram
-              audioSource={masterGainRef.current as any}
-              fftSize={2048}
-              colorScheme="purple"
-            />
-            <p className="text-sm text-muted-foreground mt-3">
-              Lo spettrogramma visualizza lo spettro degli armonici attivi.
-              Ogni picco corrisponde a un drawbar attivo, mostrando come i diversi
-              armonici si combinano per creare il timbro finale.
-            </p>
+          <div className="mt-5">
+            <p className="mb-2 text-sm text-muted-foreground">Spettro: un picco per ogni drawbar attiva.</p>
+            <Spectrogram audioSource={masterGainRef.current as any} fftSize={2048} colorScheme="purple" />
           </div>
         )}
+      </Figure>
 
-        {/* Preset Manager */}
-        <PresetManager
-          moduleNumber={12}
-          currentParameters={{ baseFrequency, harmonics }}
-          onLoadPreset={handleLoadPreset}
-        />
+      <h2>Combinazioni da provare</h2>
+      <ul>
+        <li>Solo la fondamentale (8′) e il 2° armonico: un suono vicino al flauto.</li>
+        <li>Fondamentale con 3° e 5° armonico, cioè armonici dispari: un suono vicino al clarinetto.</li>
+        <li>Armonici pari e dispari bilanciati: un timbro simile agli archi.</li>
+        <li>La sub-ottava (16′) aggiunge corpo nel registro grave.</li>
+      </ul>
 
-        {/* Educational Notes */}
-        <InfoBox type="tip">
-          <p className="mb-2"><strong>Esperimenti da provare:</strong></p>
-          <ul className="list-disc list-inside space-y-1 text-sm">
-            <li>Attiva solo la fondamentale (8') e il 2° armonico per un suono simile al flauto</li>
-            <li>Aumenta gli armonici dispari (3°, 5°, 7°) per un suono simile al clarinetto</li>
-            <li>Bilancia armonici pari e dispari per timbri di archi</li>
-            <li>Aggiungi la sub-ottava (16') per un suono più corposo</li>
-          </ul>
-        </InfoBox>
-
-
-      </div>
+      <h2>Configurazioni salvate</h2>
+      <p>Una combinazione di drawbar e fondamentale si può salvare nel browser e ricaricare più tardi.</p>
+      <PresetManager moduleNumber={12} currentParameters={{ baseFrequency, harmonics }} onLoadPreset={handleLoadPreset} />
     </ModuleLayout>
   );
 }

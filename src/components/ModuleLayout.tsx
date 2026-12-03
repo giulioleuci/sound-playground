@@ -1,90 +1,60 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
+import { modules } from '@/modules';
+
+export const RunningHead = ({ children }: { children?: ReactNode }) => (
+  <header className="border-b border-border">
+    <div className="mx-auto flex max-w-[66rem] items-center gap-4 px-5 py-3 text-sm">
+      <Link to="/" className="font-semibold hover:text-accent">Sound Playground</Link>
+      <span className="hidden min-w-0 truncate text-muted-foreground sm:block">{children}</span>
+      <nav className="ml-auto flex items-center gap-4">
+        <Link to="/" className="text-muted-foreground hover:text-foreground">Indice</Link>
+        <Link to="/glossario" className="text-muted-foreground hover:text-foreground">Glossario</Link>
+        <DarkModeToggle />
+      </nav>
+    </div>
+  </header>
+);
 
 interface ModuleLayoutProps {
   moduleNumber: number;
-  title: string;
-  description: string;
+  description: ReactNode;
   children: ReactNode;
-  nextModule?: { path: string; title: string };
-  prevModule?: { path: string; title: string };
 }
 
-export const ModuleLayout = ({
-  moduleNumber,
-  title,
-  description,
-  children,
-  nextModule,
-  prevModule,
-}: ModuleLayoutProps) => {
+export const ModuleLayout = ({ moduleNumber, description, children }: ModuleLayoutProps) => {
+  const i = moduleNumber - 1;
+  const { title } = modules[i];
+  const prev = modules[i - 1];
+  const next = modules[i + 1];
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Home size={20} />
-              <span className="hidden sm:inline">Home</span>
-            </Link>
-            <span className="text-border">/</span>
-            <div className="flex items-center gap-2">
-              <span className="info-badge">Modulo {moduleNumber}</span>
-            </div>
-          </div>
+      <RunningHead>{moduleNumber}. {title}</RunningHead>
 
-          <nav className="flex items-center gap-3">
-            <DarkModeToggle />
-
-            <span className="text-border hidden sm:inline">|</span>
-
-            <div className="flex items-center gap-2">
-              {prevModule && (
-                <Link
-                  to={prevModule.path}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-                >
-                  <ChevronLeft size={16} />
-                  <span className="hidden sm:inline">{prevModule.title}</span>
-                </Link>
-              )}
-              {prevModule && nextModule && <span className="text-border">|</span>}
-              {nextModule && (
-                <Link
-                  to={nextModule.path}
-                  className="text-sm text-accent hover:text-accent/80 transition-colors flex items-center gap-1"
-                >
-                  <span className="hidden sm:inline">{nextModule.title}</span>
-                  <ChevronRight size={16} />
-                </Link>
-              )}
-            </div>
-          </nav>
-        </div>
-      </header>
-
-      {/* Main content */}
-      <main className="container mx-auto px-4 py-8 animate-fade-in">
-        {/* Title section */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-4 text-foreground">
-            {title}
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            {description}
-          </p>
-        </div>
-
-        {/* Module content */}
-        <div className="max-w-4xl mx-auto">
+      <main className="mx-auto max-w-[66rem] px-5 pb-16 pt-10 sm:pt-14">
+        <article className="book max-w-2xl">
+          <p className="font-sans text-sm text-muted-foreground">Modulo {moduleNumber}</p>
+          <h1 className="!mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+          <p className="text-xl leading-relaxed text-muted-foreground">{description}</p>
           {children}
-        </div>
+        </article>
+
+        <nav className="mt-16 grid max-w-2xl grid-cols-2 gap-6 border-t border-border pt-5 text-sm" aria-label="Moduli">
+          {prev ? (
+            <Link to={`/modulo-${prev.n}`} className="group">
+              <span className="text-muted-foreground">Modulo precedente</span>
+              <span className="mt-1 block font-display text-base font-semibold group-hover:text-accent">{prev.n}. {prev.title}</span>
+            </Link>
+          ) : <span />}
+          {next && (
+            <Link to={`/modulo-${next.n}`} className="group text-right">
+              <span className="text-muted-foreground">Modulo successivo</span>
+              <span className="mt-1 block font-display text-base font-semibold group-hover:text-accent">{next.n}. {next.title}</span>
+            </Link>
+          )}
+        </nav>
       </main>
     </div>
   );

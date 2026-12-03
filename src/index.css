@@ -112,29 +112,41 @@
 }
 
 @layer components {
-  .module-card {
-    @apply rounded-lg border border-border bg-card p-6;
+  /* Chapter prose: Literata, book rhythm. See DESIGN.md */
+  .book {
+    @apply font-display text-[1.0625rem] leading-[1.7];
+  }
+  .book > * + * { @apply mt-5; }
+  .book > h2 { @apply mt-12 text-2xl font-semibold tracking-tight; }
+  .book > h3 { @apply mt-8 text-lg font-semibold; }
+  .book ul, .book ol { @apply pl-6 space-y-1; }
+  .book ul { @apply list-disc; }
+  .book ol { @apply list-decimal; }
+  .book a { @apply text-accent underline underline-offset-2; }
+
+  .figure { @apply my-8 font-sans text-base leading-normal; clear: right; }
+  .note {
+    @apply my-6 border-t border-border pt-2 font-sans text-sm leading-relaxed text-muted-foreground;
+  }
+  @media (min-width: 1280px) {
+    .figure { margin-right: -17rem; }
+    .note { float: right; clear: right; width: 15rem; margin: 0.35rem -17rem 1rem 0; }
   }
 
-  .btn-play {
-    @apply inline-flex items-center justify-center gap-2;
-    @apply px-6 py-3 rounded-md font-semibold;
-    @apply bg-accent text-accent-foreground;
-    @apply transition-colors duration-150 hover:bg-accent/90;
-  }
+  .tbl { @apply font-sans text-sm tabular-nums border-collapse; }
+  .tbl th { @apply border-b border-foreground/30 px-3 py-1.5 text-left font-semibold; }
+  .tbl td { @apply border-b border-border px-3 py-1.5; }
+  .tbl th:first-child, .tbl td:first-child { @apply pl-0; }
 
-  .info-badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5;
-    @apply rounded-md text-sm font-medium;
-    @apply bg-primary/10 text-primary;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold;
+    @apply bg-primary text-primary-foreground transition-colors hover:bg-primary/85;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
   }
-
-  .section-title {
-    @apply text-2xl font-semibold tracking-tight;
-  }
-
-  .wave-canvas {
-    @apply rounded-md bg-muted/50;
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium;
+    @apply border border-border text-foreground transition-colors hover:bg-muted;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
   }
 }
 

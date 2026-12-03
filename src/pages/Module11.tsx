@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Play } from 'lucide-react';
 
@@ -110,155 +110,80 @@ const Module11 = () => {
   return (
     <ModuleLayout
       moduleNumber={11}
-      title="Temperamenti e virgola pitagorica"
-      description="Quando la matematica non torna: scopri il problema che ha tormentato i musicisti per secoli!"
-      prevModule={{ path: '/modulo-10', title: 'Battimenti' }}
+      description="Dodici quinte pure non tornano esattamente alla nota di partenza. Il temperamento equabile è il compromesso che risolve il problema."
     >
-      <div className="space-y-8">
-        {/* The problem */}
-        <div className="module-card bg-muted/40">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Il problema
-          </h3>
-          <p className="text-muted-foreground mb-4">
-            Se moltiplichi 12 volte per 3/2 (le quinte), dovresti tornare alla nota 
-            iniziale dopo 7 ottave. Ma...
-          </p>
-          <div className="grid sm:grid-cols-2 gap-4 mb-4">
-            <div className="p-4 rounded-lg bg-background text-center">
-              <div className="text-sm text-muted-foreground mb-1">12 quinte</div>
-              <div className="text-2xl font-mono font-bold">(3/2)¹² = 129.75</div>
-            </div>
-            <div className="p-4 rounded-lg bg-background text-center">
-              <div className="text-sm text-muted-foreground mb-1">7 ottave</div>
-              <div className="text-2xl font-mono font-bold">2⁷ = 128.00</div>
-            </div>
-          </div>
-          <p className="text-center font-medium text-accent">
-            Non sono uguali! La differenza si chiama "virgola pitagorica" ({commaCents.toFixed(1)} centesimi)
-          </p>
+      <p>
+        Nel modulo 7 la scala è stata costruita per quinte. Proseguendo, dopo dodici quinte si dovrebbe
+        tornare al Do, sette ottave più in alto. I conti però non coincidono.
+      </p>
+
+      <table className="tbl">
+        <tbody>
+          <tr><td>12 quinte</td><td>(3/2)¹²</td><td>= 129,75</td></tr>
+          <tr><td>7 ottave</td><td>2⁷</td><td>= 128,00</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        La differenza tra i due numeri si chiama <em>virgola pitagorica</em> e vale circa{' '}
+        {commaCents.toFixed(1)} centesimi di semitono. È piccola, ma basta perché un sistema costruito solo
+        con quinte pure non si chiuda.
+      </p>
+
+      <Figure n="11.1" caption="Le note della scala di Do nei due sistemi, in centesimi (¢) sopra il Do. Si può fare clic su un valore per ascoltare la nota, oppure ascoltare tutta la scala.">
+        <table className="tbl w-full">
+          <thead>
+            <tr>
+              <th>Nota</th>
+              <th><TermTooltip term="pitagorico">Pitagorica</TermTooltip></th>
+              <th><TermTooltip term="temperamento">Equabile</TermTooltip></th>
+              <th>Differenza</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pythagoreanScale.map((note, i) => (
+              <tr key={note.name}>
+                <td>{note.name}</td>
+                <td>
+                  <button onClick={() => playNote(note.ratio, i)} className={`rounded px-1 hover:text-accent ${playingNote === i && activeScale === 'pythagorean' ? 'bg-accent/20' : ''}`}>
+                    {note.cents.toFixed(0)} ¢
+                  </button>
+                </td>
+                <td>
+                  <button onClick={() => playNote(equalScale[i].ratio, i)} className={`rounded px-1 hover:text-accent ${playingNote === i && activeScale === 'equal' ? 'bg-accent/20' : ''}`}>
+                    {equalScale[i].cents} ¢
+                  </button>
+                </td>
+                <td className="text-muted-foreground">{(note.cents - equalScale[i].cents).toFixed(1)} ¢</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button onClick={() => playScale(pythagoreanScale, 'pythagorean')} className="btn"><Play size={14} fill="currentColor" /> Scala pitagorica</button>
+          <button onClick={() => playScale(equalScale, 'equal')} className="btn"><Play size={14} fill="currentColor" /> Scala equabile</button>
+          <button onClick={playComparison} className="btn-quiet">I due Mi insieme</button>
         </div>
+      </Figure>
 
-        {/* Scale comparison */}
-        <div className="grid lg:grid-cols-2 gap-6">
-          {/* Pythagorean */}
-          <div className="module-card">
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="font-semibold">Scala <TermTooltip term="pitagorico">Pitagorica</TermTooltip></h4>
-              <button
-                onClick={() => playScale(pythagoreanScale, 'pythagorean')}
-                className={`btn-play text-sm px-4 py-2 ${activeScale === 'pythagorean' ? 'animate-pulse' : ''}`}
-              >
-                <Play size={16} /> Ascolta
-              </button>
-            </div>
-            
-            <div className="space-y-2">
-              {pythagoreanScale.map((note, i) => (
-                <div
-                  key={note.name}
-                  className={`flex items-center gap-3 p-2 rounded-lg transition-all cursor-pointer hover:bg-muted/50 ${
-                    playingNote === i && activeScale === 'pythagorean' ? 'bg-accent/20' : ''
-                  }`}
-                  onClick={() => playNote(note.ratio, i)}
-                >
-                  <div className="w-12 text-sm font-medium">{note.name}</div>
-                  <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-amber-500 transition-all"
-                      style={{ width: `${(note.cents / 1200) * 100}%` }}
-                    />
-                  </div>
-                  <div className="w-16 text-xs text-muted-foreground text-right">
-                    {note.cents.toFixed(0)}¢
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground mt-3">
-              Costruita con quinte pure (3/2). Intervalli "perfetti" ma non chiude.
-            </p>
-          </div>
+      <p>
+        La scala pitagorica usa quinte pure (3/2): gli intervalli sono semplici, ma il sistema non si chiude.
+        Il <TermTooltip term="temperamento">temperamento</TermTooltip> equabile divide invece
+        l’<TermTooltip term="ottava">ottava</TermTooltip> in 12 <TermTooltip term="semitono">semitoni</TermTooltip>{' '}
+        uguali, ciascuno con rapporto 2<sup>1/12</sup>: gli intervalli non sono più puri, ma la scala si chiude
+        e si può suonare in tutte le tonalità.
+      </p>
 
-          {/* Equal temperament */}
-          <div className="module-card">
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="font-semibold"><TermTooltip term="temperamento">Temperamento</TermTooltip> Equabile</h4>
-              <button
-                onClick={() => playScale(equalScale, 'equal')}
-                className={`btn-play text-sm px-4 py-2 ${activeScale === 'equal' ? 'animate-pulse' : ''}`}
-              >
-                <Play size={16} /> Ascolta
-              </button>
-            </div>
-            
-            <div className="space-y-2">
-              {equalScale.map((note, i) => (
-                <div
-                  key={note.name}
-                  className={`flex items-center gap-3 p-2 rounded-lg transition-all cursor-pointer hover:bg-muted/50 ${
-                    playingNote === i && activeScale === 'equal' ? 'bg-accent/20' : ''
-                  }`}
-                  onClick={() => playNote(note.ratio, i)}
-                >
-                  <div className="w-12 text-sm font-medium">{note.name}</div>
-                  <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-muted/600 transition-all"
-                      style={{ width: `${(note.cents / 1200) * 100}%` }}
-                    />
-                  </div>
-                  <div className="w-16 text-xs text-muted-foreground text-right">
-                    {note.cents.toFixed(0)}¢
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground mt-3">
-              Divide l'<TermTooltip term="ottava">ottava</TermTooltip> in 12 <TermTooltip term="semitono">semitoni</TermTooltip> uguali. Meno pura ma chiude perfettamente.
-            </p>
-          </div>
-        </div>
+      <Note>
+        Il Mi pitagorico (81/64) è circa {(baseFreq * (81 / 64 - Math.pow(2, 4 / 12))).toFixed(1)} Hz più alto
+        di quello equabile. Suonati insieme per otto secondi producono un battimento lento (modulo 10).
+      </Note>
 
-        <div className="module-card text-center">
-          <h4 className="font-semibold mb-3">Senti la differenza?</h4>
-          <p className="text-sm text-muted-foreground mb-4">
-            Ascolta il Mi delle due scale insieme. Noterai un leggero "battimento" 
-            (come hai visto nel modulo precedente!) causato dalla piccola differenza di frequenza.
-          </p>
-          <button onClick={playComparison} className="btn-play">
-            Confronta i due Mi
-          </button>
-        </div>
-
-        <InfoBox type="tip" title="La soluzione moderna">
-          Oggi usiamo il <TermTooltip term="temperamento">temperamento</TermTooltip> equabile: ogni <TermTooltip term="semitono">semitono</TermTooltip> è
-          esattamente 1/12 dell'<TermTooltip term="ottava">ottava</TermTooltip>. Gli intervalli non sono "puri", ma possiamo
-          suonare in tutte le tonalità senza stonare!
-        </InfoBox>
-
-        {/* Summary */}
-        <div className="module-card bg-muted/40">
-          <h4 className="font-display text-lg font-semibold mb-4 text-center">
-            Cosa hai imparato
-          </h4>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center text-sm">
-            <div className="p-3 rounded-lg bg-background">
-              <div className="font-medium">Suono = Vibrazione</div>
-            </div>
-            <div className="p-3 rounded-lg bg-background">
-              <div className="font-medium">Note = Rapporti</div>
-            </div>
-            <div className="p-3 rounded-lg bg-background">
-              <div className="font-medium">Armonici = Fourier</div>
-            </div>
-            <div className="p-3 rounded-lg bg-background">
-              <div className="font-medium">Compromesso = Musica</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <p>
+        Il pulsante «I due Mi insieme» fa sentire la differenza: la colonna di destra della tabella dice
+        di quanto ogni nota pitagorica si scosta da quella temperata. Il temperamento equabile è lo standard
+        di oggi.
+      </p>
     </ModuleLayout>
   );
 };

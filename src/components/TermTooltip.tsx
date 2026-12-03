@@ -16,7 +16,7 @@ import { HelpCircle } from 'lucide-react';
  * Dizionario termini musicali comuni
  */
 export const MUSIC_TERMS: Record<string, string> = {
-  Hz: 'Hertz - Unità di misura della frequenza. 1 Hz = 1 ciclo al secondo. Ad esempio, il La centrale (A4) vibra a 440 Hz.',
+  Hz: 'Hertz: unità di misura della frequenza. 1 Hz = 1 ciclo al secondo. Ad esempio, il La centrale (A4) vibra a 440 Hz.',
   frequenza:
     'Numero di oscillazioni complete al secondo. Determina l\'altezza del suono: più alta la frequenza, più acuto il suono.',
   ampiezza:
@@ -40,7 +40,7 @@ export const MUSIC_TERMS: Record<string, string> = {
   sintesi:
     'Creazione di suoni tramite tecniche elettroniche. La sintesi additiva somma sinusoidi, la sottrattiva filtra forme d\'onda ricche.',
   ADSR:
-    'Attack, Decay, Sustain, Release - Parametri che descrivono come varia l\'ampiezza di un suono nel tempo.',
+    'Attack, Decay, Sustain, Release: parametri che descrivono come varia l\'ampiezza di un suono nel tempo.',
   spettro:
     'Rappresentazione grafica delle frequenze presenti in un suono e della loro intensità relativa.',
   fase:

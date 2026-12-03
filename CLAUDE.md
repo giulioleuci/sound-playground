@@ -17,7 +17,7 @@ An interactive educational web application that explores the connection between 
 src/
 ├── components/
 │   ├── ui/                    # shadcn/ui components
-│   ├── InfoBox.tsx           # Educational information boxes
+│   ├── Book.tsx              # Figure + margin Note (textbook layout)
 │   ├── ModuleLayout.tsx      # Shared layout for all modules
 │   ├── ModuleCard.tsx        # Module navigation cards
 │   ├── NavLink.tsx           # Navigation component
@@ -67,7 +67,7 @@ src/
 ### ModuleLayout
 - Wrapper component for all module pages
 - Provides consistent header, navigation, and footer
-- Accepts `moduleNumber`, `title`, `description`, and `nextModule` props
+- Accepts `moduleNumber` and `description`; title and prev/next come from `src/modules.ts`
 
 ### WaveVisualizer
 - Visual representation of sound waves
@@ -78,9 +78,9 @@ src/
 - Controls audio playback via useAudioContext hook
 - Toggles between play and pause states
 
-### InfoBox
-- Displays educational tips and information
-- Supports `type` prop: "tip", "info", "warning"
+### Book (`Figure`, `Note`)
+- Textbook layout: each instrument is a numbered `<Figure n="7.1" caption=…>`, asides are margin `<Note>`s
+- Visual and voice rules live in `DESIGN.md`; chapter titles and order in `src/modules.ts`
 
 ## Audio System
 

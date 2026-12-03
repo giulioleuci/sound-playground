@@ -3,7 +3,7 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { WaveVisualizer } from '@/components/WaveVisualizer';
 import { PlayButton } from '@/components/PlayButton';
 import { Slider } from '@/components/Slider';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { useAudioContext } from '@/hooks/useAudioContext';
 import { Oscilloscope } from '@/components/Spectrogram';
@@ -42,145 +42,57 @@ const Module3 = () => {
   return (
     <ModuleLayout
       moduleNumber={3}
-      title="Ampiezza e intensità"
-      description="Perché un suono è forte o debole? Dipende da quanto è grande la vibrazione, non da quanto è veloce!"
-      prevModule={{ path: '/modulo-2', title: 'Frequenza' }}
-      nextModule={{ path: '/modulo-4', title: 'Timbro' }}
+      description="Un suono è forte o debole a seconda di quanto è grande la vibrazione, non di quanto è veloce."
     >
-      <div className="space-y-8">
-        {/* Main interactive area */}
-        <div className="module-card">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-xl font-semibold">
-              Controlla il volume
-            </h3>
-            <span className="info-badge" style={{ 
-              backgroundColor: `hsl(330 80% ${60 - amplitude * 0.2}% / 0.15)`,
-              color: `hsl(330 80% ${50 - amplitude * 0.2}%)`
-            }}>
-              {getVolumeLabel()}
-            </span>
-          </div>
-          
-          <WaveVisualizer
-            frequency={frequency}
-            amplitude={amplitude}
-            isAnimating={isPlaying}
-            waveColor="#cf4a2e"
-          />
+      <p>
+        L’<TermTooltip term="ampiezza">ampiezza</TermTooltip> è lo spostamento massimo dell’onda dalla
+        posizione di riposo. Una vibrazione ampia sposta più aria e arriva all’orecchio come un suono forte;
+        una vibrazione piccola come un suono piano.
+      </p>
 
-          <div className="mt-6 space-y-6">
-            <Slider
-              value={amplitude}
-              onChange={handleAmplitudeChange}
-              min={10}
-              max={100}
-              step={1}
-              label="Ampiezza (volume)"
-              unit="%"
-              color="#cf4a2e"
-            />
-
-            <div className="flex justify-center">
-              <PlayButton 
-                isPlaying={isPlaying} 
-                onToggle={handleTogglePlay}
-                size="lg"
-              />
-            </div>
+      <Figure n="3.1" caption={<>Ampiezza e volume. La nota resta a 440 Hz; cambia solo l’altezza dell’onda. Indicazione dinamica: <em>{getVolumeLabel().toLowerCase()}</em>.</>}>
+        <WaveVisualizer frequency={frequency} amplitude={amplitude} isAnimating={isPlaying} waveColor="#cf4a2e" />
+        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end">
+          <PlayButton isPlaying={isPlaying} onToggle={handleTogglePlay} />
+          <div className="flex-1">
+            <Slider value={amplitude} onChange={handleAmplitudeChange} min={10} max={100} step={1} label="Ampiezza" unit="%" color="#cf4a2e" />
           </div>
         </div>
-
-        {/* Oscilloscope visualization */}
         {isPlaying && gainNodeRef.current && (
-          <div className="module-card">
-            <h3 className="font-display text-xl font-semibold mb-4">
-              Forma d'onda in tempo reale
-            </h3>
-            <Oscilloscope
-              audioSource={gainNodeRef.current as any}
-              fftSize={2048}
-            />
-            <p className="text-sm text-muted-foreground mt-3">
-              L'oscilloscopio mostra l'ampiezza dell'onda sonora nel tempo.
-              Nota come l'altezza dell'onda cambia quando modifichi l'ampiezza.
-            </p>
+          <div className="mt-5">
+            <p className="mb-2 text-sm text-muted-foreground">Oscilloscopio: il segnale reale in uscita.</p>
+            <Oscilloscope audioSource={gainNodeRef.current as any} fftSize={2048} />
           </div>
         )}
+      </Figure>
 
-        {/* Key distinction */}
-        <InfoBox type="warning" title="Attenzione alla differenza!">
-          La <TermTooltip term="frequenza">frequenza</TermTooltip> cambia quale nota senti (grave o acuta).
-          L'<TermTooltip term="ampiezza">ampiezza</TermTooltip> cambia quanto forte la senti. Sono due cose completamente diverse!
-        </InfoBox>
+      <p>
+        Spostando il cursore il suono cambia di volume ma non di nota. Con il suono acceso compare anche
+        l’oscilloscopio, che mostra il segnale reale: la sua altezza segue il cursore.
+      </p>
 
-        {/* Visual comparison */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="module-card">
-            <h4 className="font-semibold mb-3 flex items-center gap-2">
-              Suono debole
-            </h4>
-            <WaveVisualizer
-              frequency={440}
-              amplitude={25}
-              isAnimating={true}
-              waveColor="#cf4a2e"
-              showGrid={false}
-            />
-            <p className="text-sm text-muted-foreground mt-3">
-              L'onda è bassa: la vibrazione è piccola e il suono è piano.
-            </p>
-          </div>
-          
-          <div className="module-card">
-            <h4 className="font-semibold mb-3 flex items-center gap-2">
-              Suono forte
-            </h4>
-            <WaveVisualizer
-              frequency={440}
-              amplitude={80}
-              isAnimating={true}
-              waveColor="#cf4a2e"
-              showGrid={false}
-            />
-            <p className="text-sm text-muted-foreground mt-3">
-              L'onda è alta: la vibrazione è grande e il suono è forte.
-            </p>
-          </div>
+      <Note>
+        Frequenza e ampiezza sono indipendenti: si può avere una nota acuta e debole, o grave e forte.
+      </Note>
+
+      <Figure n="3.2" caption="La stessa nota a 440 Hz con ampiezza piccola (sinistra) e grande (destra).">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <WaveVisualizer frequency={440} amplitude={25} isAnimating waveColor="#cf4a2e" showGrid={false} />
+          <WaveVisualizer frequency={440} amplitude={80} isAnimating waveColor="#cf4a2e" showGrid={false} />
         </div>
+      </Figure>
 
-        {/* Summary */}
-        <div className="module-card bg-muted/40">
-          <h4 className="font-display text-lg font-semibold mb-4">
-            Riepilogo: cosa cambia cosa?
-          </h4>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-lg bg-background">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-3 h-3 rounded-full bg-accent" />
-                <span className="font-medium">Frequenza</span>
-              </div>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>→ Velocità della vibrazione</li>
-                <li>→ Cambia la nota (grave/acuta)</li>
-                <li>→ Si misura in Hz</li>
-              </ul>
-            </div>
-            <div className="p-4 rounded-lg bg-background">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-3 h-3 rounded-full bg-accent" />
-                <span className="font-medium"><TermTooltip term="ampiezza">Ampiezza</TermTooltip></span>
-              </div>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>→ Dimensione della vibrazione</li>
-                <li>→ Cambia il volume (piano/forte)</li>
-                <li>→ Si misura in decibel</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <h2>Frequenza e ampiezza a confronto</h2>
+      <table className="tbl">
+        <thead>
+          <tr><th></th><th><TermTooltip term="frequenza">Frequenza</TermTooltip></th><th><TermTooltip term="ampiezza">Ampiezza</TermTooltip></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Che cos’è</td><td>velocità della vibrazione</td><td>dimensione della vibrazione</td></tr>
+          <tr><td>Che cosa cambia</td><td>la nota: grave o acuta</td><td>il volume: piano o forte</td></tr>
+          <tr><td>Unità</td><td>hertz (Hz)</td><td>decibel (dB)</td></tr>
+        </tbody>
+      </table>
     </ModuleLayout>
   );
 };

@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Slider } from '@/components/Slider';
 import { PlayButton } from '@/components/PlayButton';
@@ -111,29 +111,35 @@ const Module10 = () => {
       ctx.lineTo(width, centerY);
       ctx.stroke();
 
-      // Draw combined wave with beats
+      // One second of signal: true envelope |f1-f2|, carrier slowed to 60 Hz so it stays legible
+      const amplitude = height / 2.5;
+      const df = freq2 - freq1;
+      const envelope = (tt: number) => Math.cos(Math.PI * df * tt) * amplitude;
+      const time = (x: number) => x / width + phaseRef.current * 0.005;
+
+      ctx.strokeStyle = 'hsl(220 40% 13% / 0.3)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x++) {
+          const y = centerY + sign * Math.abs(envelope(time(x)));
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
       ctx.strokeStyle = '#c47f0c';
-      ctx.lineWidth = 3;
-      ctx.shadowColor = '#c47f0c';
-      ctx.shadowBlur = 10;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-
-      const normalizedFreq1 = freq1 / 440;
-      const normalizedFreq2 = freq2 / 440;
-      const amplitude = height / 4;
-
       for (let x = 0; x <= width; x++) {
-        const t = (x / width) * Math.PI * 8 + phaseRef.current;
-        // Sum of two waves
-        const y1 = Math.sin(t * normalizedFreq1) * amplitude;
-        const y2 = Math.sin(t * normalizedFreq2) * amplitude;
-        const y = centerY + (y1 + y2) / 2;
-
+        const tt = time(x);
+        const y = centerY + envelope(tt) * Math.sin(2 * Math.PI * 60 * tt);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.shadowBlur = 0;
 
       if (isPlaying) {
         phaseRef.current += 0.05;
@@ -151,179 +157,65 @@ const Module10 = () => {
   return (
     <ModuleLayout
       moduleNumber={10}
-      title="I battimenti"
-      description="Quando due suoni simili si incontrano, creano un effetto speciale: i battimenti. Scopri come funziona!"
-      prevModule={{ path: '/modulo-9', title: 'Corde' }}
-      nextModule={{ path: '/modulo-11', title: 'Temperamenti' }}
+      description="Due suoni di frequenza molto vicina, suonati insieme, producono una pulsazione regolare del volume: il battimento."
     >
-      <div className="space-y-8">
-        {/* Main explanation */}
-        <div className="module-card bg-muted/40">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Cosa sono i battimenti?
-          </h3>
-          <p className="text-muted-foreground mb-4">
-            Quando due suoni hanno <TermTooltip term="frequenza">frequenze</TermTooltip> molto vicine, le loro onde si sommano e si cancellano
-            alternativamente, creando un effetto di "pulsazione" chiamato <TermTooltip term="battimento"><strong>battimento</strong></TermTooltip>.
-          </p>
-          <p className="text-muted-foreground">
-            Il numero di pulsazioni al secondo è uguale alla differenza tra le due frequenze!
-          </p>
+      <p>
+        Quando due onde hanno <TermTooltip term="frequenza">frequenze</TermTooltip> vicine, per un istante
+        sono in fase e si rinforzano, poco dopo sono in opposizione e si cancellano. Il volume sale e scende
+        con regolarità: è il <TermTooltip term="battimento">battimento</TermTooltip>. Le pulsazioni al
+        secondo sono pari alla differenza tra le due frequenze.
+      </p>
+
+      <Figure n="10.1" caption={<>Due sinusoidi a {freq1} e {freq2} Hz. Battimento: |{freq1} − {freq2}| = <strong>{beatFrequency} Hz</strong>, cioè {beatFrequency} pulsazioni al secondo. Il grafico copre un secondo; la linea tratteggiata è l’inviluppo, l’oscillazione interna è rallentata per leggibilità.</>}>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Slider value={freq1} onChange={setFreq1} min={420} max={460} step={1} label="Prima frequenza" unit=" Hz" color="#0f8a9d" />
+          <Slider value={freq2} onChange={setFreq2} min={420} max={460} step={1} label="Seconda frequenza" unit=" Hz" color="#4a63a8" />
         </div>
-
-        {/* Interactive beat explorer */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Sperimenta i battimenti
-          </h3>
-
-          <div className="grid sm:grid-cols-2 gap-6 mb-6">
-            <div>
-              <Slider
-                value={freq1}
-                onChange={setFreq1}
-                min={420}
-                max={460}
-                step={1}
-                label="Prima frequenza"
-                unit=" Hz"
-                color="#0f8a9d"
-              />
-            </div>
-            <div>
-              <Slider
-                value={freq2}
-                onChange={setFreq2}
-                min={420}
-                max={460}
-                step={1}
-                label="Seconda frequenza"
-                unit=" Hz"
-                color="#4a63a8"
-              />
-            </div>
-          </div>
-
-          {/* Beat frequency display */}
-          <div className="text-center mb-6">
-            <div className="inline-block p-4 rounded-lg bg-muted">
-              <div className="text-sm text-muted-foreground mb-1">Frequenza di battimento</div>
-              <div className="text-3xl font-bold text-accent">
-                {beatFrequency} Hz
-              </div>
-              <div className="text-sm text-muted-foreground mt-1">
-                = |{freq1} - {freq2}| pulsazioni al secondo
-              </div>
-            </div>
-          </div>
-
-          {/* Wave visualization */}
-          <canvas
-            ref={canvasRef}
-            className="w-full h-32 rounded-lg wave-canvas mb-6"
-          />
-
-          <div className="flex justify-center">
-            <PlayButton
-              isPlaying={isPlaying}
-              onToggle={playBoth}
-              size="lg"
-            />
-          </div>
+        <canvas ref={canvasRef} className="mt-5 h-32 w-full rounded bg-muted/40" />
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <PlayButton isPlaying={isPlaying} onToggle={playBoth} />
+          <span className="ml-2 text-sm text-muted-foreground">Esempi:</span>
+          {[1, 4, 10].map(d => (
+            <button key={d} onClick={() => { setFreq1(440); setFreq2(440 + d); }} className="btn-quiet !px-3 !py-1">
+              {d} Hz
+            </button>
+          ))}
         </div>
-
-        {/* Spectrogram and Oscilloscope visualizations */}
         {isPlaying && masterGainRef.current && (
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="module-card">
-              <h3 className="font-display text-xl font-semibold mb-4">
-                Spettro delle frequenze
-              </h3>
-              <Spectrogram
-                audioSource={masterGainRef.current as any}
-                fftSize={2048}
-                colorScheme="purple"
-              />
-              <p className="text-sm text-muted-foreground mt-3">
-                Lo spettrogramma mostra le due frequenze vicine ({freq1} Hz e {freq2} Hz)
-                che generano il battimento.
-              </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div>
+              <p className="mb-2 text-sm text-muted-foreground">Spettro: due picchi vicini, a {freq1} e {freq2} Hz.</p>
+              <Spectrogram audioSource={masterGainRef.current as any} fftSize={2048} colorScheme="purple" />
             </div>
-            <div className="module-card">
-              <h3 className="font-display text-xl font-semibold mb-4">
-                Ampiezza modulata
-              </h3>
-              <Oscilloscope
-                audioSource={masterGainRef.current as any}
-                fftSize={2048}
-              />
-              <p className="text-sm text-muted-foreground mt-3">
-                L'oscilloscopio mostra l'ampiezza che "pulsa" a {beatFrequency} Hz,
-                creando l'effetto di battimento.
-              </p>
+            <div>
+              <p className="mb-2 text-sm text-muted-foreground">Oscilloscopio: l’ampiezza che pulsa a {beatFrequency} Hz.</p>
+              <Oscilloscope audioSource={masterGainRef.current as any} fftSize={2048} />
             </div>
           </div>
         )}
+      </Figure>
 
-        <InfoBox type="tip" title="I musicisti usano i battimenti!">
-          Quando accordi una chitarra o un pianoforte, ascolti i battimenti tra due corde. 
-          Se i battimenti rallentano e poi scompaiono, le corde sono accordate! 
-          Questo metodo è usato da secoli.
-        </InfoBox>
+      <p>
+        Con 1 Hz di differenza il battimento è lento, quasi un’onda di volume; a 4 Hz è una pulsazione
+        chiara; a 10 Hz diventa un tremolio veloce.
+      </p>
 
-        {/* Examples */}
-        <div className="grid sm:grid-cols-3 gap-4">
-          <button
-            onClick={() => { setFreq1(440); setFreq2(441); }}
-            className="module-card text-center hover:border-accent/30 transition-colors cursor-pointer"
-          >
-            <div className="text-3xl font-bold text-accent mb-2">1 Hz</div>
-            <div className="text-sm font-medium">Battimento lento</div>
-            <div className="text-xs text-muted-foreground">440 + 441 Hz</div>
-          </button>
-          
-          <button
-            onClick={() => { setFreq1(440); setFreq2(444); }}
-            className="module-card text-center hover:border-accent/30 transition-colors cursor-pointer"
-          >
-            <div className="text-3xl font-bold text-accent mb-2">4 Hz</div>
-            <div className="text-sm font-medium">Battimento medio</div>
-            <div className="text-xs text-muted-foreground">440 + 444 Hz</div>
-          </button>
-          
-          <button
-            onClick={() => { setFreq1(440); setFreq2(450); }}
-            className="module-card text-center hover:border-accent/30 transition-colors cursor-pointer"
-          >
-            <div className="text-3xl font-bold text-blue-500 mb-2">10 Hz</div>
-            <div className="text-sm font-medium">Battimento veloce</div>
-            <div className="text-xs text-muted-foreground">440 + 450 Hz</div>
-          </button>
-        </div>
+      <h2>La formula</h2>
+      <p>
+        Sommando due onde di frequenza <em>f</em>₁ e <em>f</em>₂ si ottiene un’onda che oscilla alla
+        frequenza media (<em>f</em>₁ + <em>f</em>₂)/2, con un’ampiezza che varia con frequenza
+        |<em>f</em>₁ − <em>f</em>₂|. È questa ampiezza variabile che si sente pulsare.
+      </p>
 
-        {/* Math explanation */}
-        <div className="module-card bg-muted/40">
-          <h4 className="font-display text-lg font-semibold mb-4">
-            La matematica dei battimenti
-          </h4>
-          <div className="space-y-4 text-muted-foreground">
-            <p>
-              Quando due onde con frequenze f₁ e f₂ si sommano, il risultato è un'onda che 
-              oscilla alla frequenza media (f₁+f₂)/2, ma la cui ampiezza varia con frequenza |f₁-f₂|.
-            </p>
-            <p>
-              Ecco perché senti il volume che "pulsa" — è l'ampiezza che cresce e diminuisce!
-            </p>
-          </div>
-        </div>
+      <Note>
+        Accordando una chitarra o un pianoforte si ascoltano i battimenti tra due corde: quando
+        rallentano fino a sparire, le corde sono accordate. Il metodo si usa da secoli.
+      </Note>
 
-        <InfoBox type="warning" title="Nel prossimo modulo...">
-          Scoprirai che i battimenti sono fondamentali per capire la differenza tra
-          la scala pitagorica e quella moderna. Quando due note "dovrebbero" essere
-          uguali ma non lo sono, senti i battimenti!
-        </InfoBox>
-
-      </div>
+      <p>
+        I battimenti tornano nel modulo 11: rivelano le piccole differenze tra la scala pitagorica e
+        quella temperata, dove due note che dovrebbero coincidere non coincidono del tutto.
+      </p>
     </ModuleLayout>
   );
 };

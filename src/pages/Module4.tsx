@@ -1,8 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
-import { Square } from 'lucide-react';
 import { Spectrogram } from '@/components/Spectrogram';
 import { getAudioContext } from '@/lib/audioUtils';
 
@@ -58,8 +57,6 @@ const drawInstrumentWave = (
   ctx.lineWidth = 3;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 10;
   ctx.beginPath();
 
   for (let x = 0; x <= width; x++) {
@@ -93,7 +90,6 @@ const drawInstrumentWave = (
     else ctx.lineTo(x, y);
   }
   ctx.stroke();
-  ctx.shadowBlur = 0;
 };
 
 const Module4 = () => {
@@ -205,153 +201,99 @@ const Module4 = () => {
     };
   }, [activeInstrument, isPlaying]);
 
+  const active = instruments.find(i => i.id === activeInstrument);
+
   return (
     <ModuleLayout
       moduleNumber={4}
-      title="Timbro e spettro"
-      description="Perché un violino e un flauto suonano diversi anche quando suonano la stessa nota? La risposta sta nel 'colore' del suono."
-      prevModule={{ path: '/modulo-3', title: 'Ampiezza' }}
-      nextModule={{ path: '/modulo-5', title: 'Armonici' }}
+      description="Un violino e un flauto possono suonare la stessa nota e restare riconoscibili. La differenza si chiama timbro."
     >
-      <div className="space-y-8">
-        {/* Waveform selector */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Ascolta la stessa nota con timbri diversi
-          </h3>
-          <p className="text-muted-foreground mb-6">
-            Tutte queste forme d'onda suonano la stessa nota (La - 440 Hz), ma hanno un timbro diverso a causa della loro diversa composizione armonica.
-          </p>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {instruments.map((inst) => (
-              <button
-                key={inst.id}
-                onClick={() => playInstrument(inst.id)}
-                className={`p-4 rounded-lg border-2 transition-all duration-300 ${
-                  activeInstrument === inst.id 
-                    ? 'border-current' 
-                    : 'border-transparent bg-muted/50 hover:bg-muted'
-                }`}
-                style={{
-                  borderColor: activeInstrument === inst.id ? inst.color : undefined,
-                  boxShadow: activeInstrument === inst.id ? `0 0 20px ${inst.color}40` : undefined,
-                }}
-              >
-                <div className="font-medium text-sm">{inst.name}</div>
-                {activeInstrument === inst.id && isPlaying && (
-                  <div className="mt-2">
-                    <Square size={16} className="mx-auto" style={{ color: inst.color }} fill={inst.color} />
-                  </div>
-                )}
-              </button>
-            ))}
-          </div>
+      <p>
+        Il <TermTooltip term="timbro">timbro</TermTooltip> è la qualità che distingue due suoni con la
+        stessa altezza e la stessa intensità. Dipende dalla forma dell’onda, cioè da quali frequenze
+        la compongono e in che proporzione.
+      </p>
+      <p>
+        Nella figura 4.1 le quattro forme d’onda classiche dei sintetizzatori suonano tutte il La a 440 Hz.
+        La nota è la stessa; cambia la composizione armonica.
+      </p>
 
-          {isPlaying && (
-            <button
-              onClick={stopAll}
-              className="mt-4 mx-auto block px-6 py-2 rounded-full bg-muted text-muted-foreground hover:bg-muted/80 transition-colors"
-            >
-              Ferma il suono
-            </button>
-          )}
-        </div>
-
-        {/* Wave visualization */}
-        {activeInstrument && (
-          <div className="module-card animate-fade-in">
-            <h4 className="font-semibold mb-4">
-              <TermTooltip term="spettro">Forma d'onda</TermTooltip>: {instruments.find(i => i.id === activeInstrument)?.name}
-            </h4>
-            <canvas
-              ref={canvasRef}
-              className="w-full h-48 rounded-lg wave-canvas"
-              style={{ display: 'block' }}
-            />
-            <p className="text-sm text-muted-foreground mt-4">
-              {instruments.find(i => i.id === activeInstrument)?.description}
-            </p>
-          </div>
-        )}
-
-        {/* Real-time Spectrum Analysis */}
-        {activeInstrument && oscillatorRef.current && (
-          <div className="module-card animate-fade-in">
-            <h4 className="font-semibold mb-4">
-              Spettro in tempo reale
-            </h4>
-            <Spectrogram
-              audioSource={oscillatorRef.current}
-              fftSize={2048}
-              colorScheme={
-                instruments.find(i => i.id === activeInstrument)?.color === '#0f8a9d' ? 'blue' :
-                instruments.find(i => i.id === activeInstrument)?.color === '#4a63a8' ? 'purple' :
-                instruments.find(i => i.id === activeInstrument)?.color === '#cf4a2e' ? 'rainbow' :
-                'purple'
-              }
-              showFrequencyLabels={true}
-            />
-            <p className="text-sm text-muted-foreground mt-4">
-              Questo spettrogramma mostra l'analisi FFT in tempo reale. Le barre rappresentano
-              l'intensità di ciascuna frequenza presente nel suono.
-            </p>
-          </div>
-        )}
-
-        {/* Spectrum explanation */}
-        <div className="grid sm:grid-cols-2 gap-4">
+      <Figure n="4.1" caption={active ? <>{active.name}. {active.description}</> : 'Quattro forme d’onda alla stessa frequenza. Scegline una per ascoltarla.'}>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Forma d’onda">
           {instruments.map((inst) => (
-            <div 
+            <button
               key={inst.id}
-              className="module-card cursor-pointer hover:border-accent/30 transition-colors"
               onClick={() => playInstrument(inst.id)}
+              aria-pressed={activeInstrument === inst.id}
+              className={activeInstrument === inst.id ? 'btn' : 'btn-quiet'}
             >
-              <div className="flex items-center gap-3 mb-3">
-                <h4 className="font-semibold">{inst.name}</h4>
+              {inst.name}
+            </button>
+          ))}
+          {isPlaying && <button onClick={stopAll} className="btn-quiet ml-auto">Ferma</button>}
+        </div>
+        {activeInstrument ? (
+          <>
+            <canvas ref={canvasRef} className="mt-5 block h-48 w-full rounded bg-muted/40" />
+            {oscillatorRef.current && (
+              <div className="mt-5">
+                <p className="mb-2 text-sm text-muted-foreground">
+                  <TermTooltip term="spettro">Spettro</TermTooltip> in tempo reale (FFT): ogni barra è l’intensità di una frequenza.
+                </p>
+                <Spectrogram
+                  audioSource={oscillatorRef.current}
+                  fftSize={2048}
+                  colorScheme={activeInstrument === 'sine' ? 'blue' : activeInstrument === 'sawtooth' ? 'rainbow' : 'purple'}
+                  showFrequencyLabels={true}
+                />
               </div>
-              
-              {/* Simple spectrum visualization */}
-              <div className="flex items-end gap-1 h-16 mb-3">
+            )}
+          </>
+        ) : (
+          <div className="mt-5 flex h-48 items-center justify-center rounded bg-muted/40 text-sm text-muted-foreground">
+            Nessun suono
+          </div>
+        )}
+      </Figure>
+
+      <h2>Lo spettro</h2>
+      <p>
+        Lo spettro elenca le frequenze presenti in un suono. La sinusoide contiene solo la{' '}
+        <TermTooltip term="fondamentale">fondamentale</TermTooltip>; le altre forme aggiungono{' '}
+        <TermTooltip term="armonico">armonici</TermTooltip>, multipli interi della fondamentale,
+        ciascuna con le proprie proporzioni.
+      </p>
+
+      <Figure n="4.2" caption="Spettro schematico dei primi sei armonici per ciascuna forma d’onda. Si può fare clic per ascoltarla.">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          {instruments.map((inst) => (
+            <button key={inst.id} onClick={() => playInstrument(inst.id)} className="text-left" aria-label={`Ascolta: ${inst.name}`}>
+              <div className="flex h-16 items-end gap-1 border-b border-border">
                 {[1, 2, 3, 4, 5, 6].map((n) => {
-                  let height = 0;
-                  if (inst.id === 'sine') {
-                    height = n === 1 ? 100 : 0;
-                  } else if (inst.id === 'triangle') {
-                    height = n % 2 === 1 ? 100 / (n * n) : 0;
-                  } else if (inst.id === 'square') {
-                    height = n % 2 === 1 ? 100 / n : 0;
-                  } else {
-                    height = 100 / n;
-                  }
-                  
-                  return (
-                    <div
-                      key={n}
-                      className="flex-1 rounded-t transition-all"
-                      style={{ 
-                        height: `${Math.max(height, 5)}%`,
-                        backgroundColor: height > 0 ? inst.color : '#e5e7eb',
-                        opacity: height > 0 ? 1 : 0.3,
-                      }}
-                    />
-                  );
+                  const h = inst.id === 'sine' ? (n === 1 ? 100 : 0)
+                    : inst.id === 'triangle' ? (n % 2 ? 100 / (n * n) : 0)
+                    : inst.id === 'square' ? (n % 2 ? 100 / n : 0)
+                    : 100 / n;
+                  return <div key={n} className="flex-1" style={{ height: `${h}%`, backgroundColor: inst.color }} />;
                 })}
               </div>
-              <p className="text-xs text-muted-foreground">
-                Spettro: le barre mostrano quali frequenze compongono il suono
-              </p>
-            </div>
+              <span className="mt-2 block text-sm">{inst.name}</span>
+            </button>
           ))}
         </div>
+      </Figure>
 
-        <InfoBox type="tip" title="Lo spettro è come una ricetta!">
-          Ogni forma d'onda ha la sua "ricetta" di frequenze. L'onda sinusoidale usa solo
-          la frequenza principale (<TermTooltip term="fondamentale">fondamentale</TermTooltip>). L'onda a dente di sega mescola tutti gli
-          <TermTooltip term="armonico">armonici</TermTooltip> in proporzioni precise. Nel prossimo modulo vedremo come funziona la scomposizione di Fourier!
-        </InfoBox>
+      <table className="tbl">
+        <thead><tr><th>Forma d’onda</th><th>Armonici presenti</th><th>Ampiezze relative</th></tr></thead>
+        <tbody>
+          <tr><td>Sinusoidale</td><td>solo il 1°</td><td>1</td></tr>
+          <tr><td>Triangolare</td><td>dispari: 1°, 3°, 5°…</td><td>1, 1/9, 1/25… (1/n²)</td></tr>
+          <tr><td>Quadra</td><td>dispari: 1°, 3°, 5°…</td><td>1, 1/3, 1/5… (1/n)</td></tr>
+          <tr><td>Dente di sega</td><td>tutti: 1°, 2°, 3°…</td><td>1, 1/2, 1/3… (1/n)</td></tr>
+        </tbody>
+      </table>
 
-      </div>
+      <Note>La scomposizione di un suono nelle sue sinusoidi si chiama analisi di Fourier: è l’argomento del modulo 5.</Note>
     </ModuleLayout>
   );
 };

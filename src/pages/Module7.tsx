@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { ModuleLayout } from '@/components/ModuleLayout';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Play, RotateCcw, Plus } from 'lucide-react';
 
@@ -210,197 +210,94 @@ const Module7 = () => {
   return (
     <ModuleLayout
       moduleNumber={7}
-      title="Costruire la scala con le quinte"
-      description="Usa solo il rapporto 3/2 per costruire tutte le note della scala musicale. È matematica pura!"
-      prevModule={{ path: '/modulo-6', title: 'Ottava' }}
-      nextModule={{ path: '/modulo-8', title: 'Dominante' }}
+      description="Con un solo rapporto, 3/2, e qualche divisione per 2 si ottengono tutte le note della scala di Do maggiore."
     >
-      <div className="space-y-8">
-        {/* Building interface */}
-        <div className="module-card">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-xl font-semibold">
-              Costruisci la scala di Do maggiore
-            </h3>
-            <span className="info-badge">
-              {notes.length}/7 note
-            </span>
-          </div>
+      <p>
+        Salire di una <TermTooltip term="quinta">quinta</TermTooltip> significa moltiplicare la frequenza
+        per 3/2: da Do si arriva a Sol. Ripetendo l’operazione si ottengono Re, La, Mi e Si. Quando il
+        risultato supera 2, cioè esce dall’ottava, lo si divide per 2 per riportarlo dentro.
+        Il Fa si ottiene nell’altro verso, scendendo di una quinta da Do (× 2/3) e salendo poi di un’ottava.
+      </p>
 
-          <p className="text-muted-foreground mb-6">
-            Procedi per quinte: <strong>Do → Sol → Re → La → Mi → Si</strong>. Per il Fa, scendi di una quinta da Do. Moltiplica per 3/2 (salire di quinta) e dividi per 2 se superi l'ottava.
-          </p>
-
-          {/* Notes visualization */}
-          <div className="relative mb-6">
-            {/* Frequency line with labels */}
-            <div className="flex justify-between text-xs text-muted-foreground mb-1">
-              <span>Do (1)</span>
-              <span>Do₂ (2)</span>
-            </div>
-            <div className="h-2 bg-muted rounded-full mb-4" />
-            
-            {/* Note markers */}
-            <div className="relative h-28">
-              {notes.map((note, i) => {
-                const position = getPosition(note.ratio);
-                return (
-                  <button
-                    key={`${note.name}-${i}`}
-                    onClick={() => playNote(note.frequency, i)}
-                    className={`absolute transform -translate-x-1/2 transition-all ${
-                      activeNote === i ? 'scale-125 z-10' : 'hover:scale-110'
-                    }`}
-                    style={{ left: `${position}%` }}
-                  >
-                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center text-sm font-bold ${
-                      activeNote === i 
-                        ? 'bg-accent text-accent-foreground' 
-                        : 'bg-primary text-primary-foreground'
-                    }`}>
-                      {note.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground mt-1 text-center whitespace-nowrap">
-                      {formatRatio(note.ratio)}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Controls */}
-          <div className="flex justify-center gap-4">
-            <button
-              onClick={addFifth}
-              disabled={notes.length >= 7}
-              className="btn-play disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <Plus size={20} />
-              {notes.length < 6 ? 'Aggiungi quinta' : 'Aggiungi Fa'}
-            </button>
-
-            <button
-              onClick={reset}
-              className="px-6 py-3 rounded-full border-2 border-muted-foreground/30 text-muted-foreground hover:bg-muted transition-colors"
-            >
-              <RotateCcw size={20} className="inline mr-2" />
-              Ricomincia
-            </button>
-          </div>
+      <Figure n="7.1" caption={<>La scala costruita per quinte, su una scala logaritmica da Do (1) al Do dell’ottava sopra (2). Note costruite: {notes.length} su 7. Ogni nota si può ascoltare.</>}>
+        <div className="flex justify-between text-xs text-muted-foreground">
+          <span>Do = 1</span>
+          <span>Do all’ottava = 2</span>
         </div>
-
-        {/* Calculation steps */}
+        <div className="mt-1 h-px bg-foreground/40" />
+        <div className="relative h-20">
+          {notes.map((note, i) => (
+            <button
+              key={`${note.name}-${i}`}
+              onClick={() => playNote(note.frequency, i)}
+              className="absolute top-0 -translate-x-1/2 text-center"
+              style={{ left: `${getPosition(note.ratio)}%` }}
+            >
+              <span className="mx-auto block h-3 w-px bg-foreground/40" />
+              <span className={`mt-1 block rounded px-2 py-1 text-sm font-semibold ${activeNote === i ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground'}`}>
+                {note.name}
+              </span>
+              <span className="mt-1 block whitespace-nowrap text-xs tabular-nums text-muted-foreground">{formatRatio(note.ratio)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button onClick={addFifth} disabled={notes.length >= 7} className="btn">
+            <Plus size={14} /> {notes.length < 6 ? 'Aggiungi una quinta' : 'Aggiungi il Fa'}
+          </button>
+          <button onClick={playScale} disabled={notes.length < 3} className="btn-quiet">
+            <Play size={14} /> Ascolta la scala
+          </button>
+          <button onClick={reset} className="btn-quiet">
+            <RotateCcw size={14} /> Ricomincia
+          </button>
+        </div>
         {calculationSteps.length > 0 && (
-          <div className="module-card animate-fade-in">
-            <h3 className="font-display text-xl font-semibold mb-4">
-              Passaggi di costruzione
-            </h3>
-            <p className="text-sm text-muted-foreground mb-6">
-              Ecco come ogni nota è stata generata moltiplicando per 3/2 (salire di quinta) e dividendo per 2 (scendere di ottava)
-            </p>
-            <div className="space-y-4">
-              {calculationSteps.map((step, index) => (
-                <div
-                  key={index}
-                  className="border border-border px-4 py-3 bg-muted/30 rounded-md"
-                >
-                  <div className="font-semibold text-lg mb-2">
-                    {step.from} → {step.to}
-                  </div>
-                  <div className="space-y-1 text-sm">
-                    <div className="flex items-center gap-2">
-                      <span className="text-muted-foreground">1.</span>
-                      <span className="font-mono">{step.step1}</span>
-                      <span className="text-accent">→</span>
-                      <span className="font-mono font-semibold">{step.step1Result}</span>
-                    </div>
-                    {step.step2 && (
-                      <div className="flex items-center gap-2">
-                        <span className="text-muted-foreground">2.</span>
-                        <span className="font-mono">{step.step2}</span>
-                        <span className="text-accent">→</span>
-                        <span className="font-mono font-semibold">{step.step2Result}</span>
-                      </div>
-                    )}
-                    <div className="flex items-center gap-2 mt-2 pt-2 border-t border-muted">
-                      <span className="text-muted-foreground font-semibold">Rapporto finale:</span>
-                      <span className="font-mono text-lg font-bold text-accent">{step.finalRatio}</span>
-                    </div>
-                  </div>
-                </div>
+          <table className="tbl mt-6 w-full">
+            <thead><tr><th>Passaggio</th><th>Calcolo</th><th>Rapporto</th></tr></thead>
+            <tbody>
+              {calculationSteps.map((step, i) => (
+                <tr key={i}>
+                  <td className="whitespace-nowrap">{step.from} → {step.to}</td>
+                  <td>
+                    {step.step1} = {step.step1Result}
+                    {step.step2 && <><br />{step.step2} = {step.step2Result}</>}
+                  </td>
+                  <td className="font-semibold">{step.finalRatio}</td>
+                </tr>
               ))}
-            </div>
-          </div>
+            </tbody>
+          </table>
         )}
+      </Figure>
 
-        {/* Play scale */}
-        {notes.length >= 3 && (
-          <div className="module-card animate-fade-in">
-            <div className="flex items-center justify-between">
-              <div>
-                <h4 className="font-semibold">Ascolta la scala che hai costruito</h4>
-                <p className="text-sm text-muted-foreground">
-                  {notes.length} note ordinate per frequenza crescente
-                </p>
-              </div>
-              <button onClick={playScale} className="btn-play">
-                <Play size={20} />
-                Ascolta
-              </button>
-            </div>
-          </div>
-        )}
+      <p>
+        Le note non nascono nell’ordine della scala. Nascono nell’ordine delle quinte, e solo
+        ordinandole per frequenza si legge Do, Re, Mi, Fa, Sol, La, Si.
+      </p>
 
-        <InfoBox type="tip" title="La scala pitagorica">
-          Questo metodo di costruzione si basa sul <strong>ciclo delle quinte</strong>.
-          Partendo da Do e procedendo per <TermTooltip term="quinta">quinte</TermTooltip> (moltiplicando per 3/2)
-          otteniamo le 7 note della scala maggiore: Do, Re, Mi, Fa, Sol, La, Si.
-          È la base della <strong>accordatura pitagorica</strong> usata nell'antichità!
-        </InfoBox>
+      <table className="tbl">
+        <thead><tr><th>Ordine</th><th>Nota</th><th>Calcolo</th><th>Rapporto</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Do</td><td>nota di partenza</td><td>1</td></tr>
+          <tr><td>2</td><td>Sol</td><td>Do × 3/2</td><td>3/2</td></tr>
+          <tr><td>3</td><td>Re</td><td>Sol × 3/2 = 9/4, ÷ 2</td><td>9/8</td></tr>
+          <tr><td>4</td><td>La</td><td>Re × 3/2</td><td>27/16</td></tr>
+          <tr><td>5</td><td>Mi</td><td>La × 3/2 = 81/32, ÷ 2</td><td>81/64</td></tr>
+          <tr><td>6</td><td>Si</td><td>Mi × 3/2</td><td>243/128</td></tr>
+          <tr><td>7</td><td>Fa</td><td>Do × 2/3, × 2</td><td>4/3</td></tr>
+        </tbody>
+      </table>
 
-        {/* Visual explanation */}
-        <div className="grid sm:grid-cols-3 gap-4">
-          <div className="module-card text-center">
-            <div className="text-3xl font-bold text-accent mb-2">3/2</div>
-            <div className="text-sm font-medium">Salire di <TermTooltip term="quinta">quinta</TermTooltip></div>
-            <div className="text-xs text-muted-foreground">
-              Do → Sol → Re → La → Mi → Si
-            </div>
-          </div>
+      <Note>
+        Questo procedimento, detto ciclo delle quinte, è alla base dell’accordatura pitagorica,
+        usata fin dall’antichità.
+      </Note>
 
-          <div className="module-card text-center">
-            <div className="text-3xl font-bold text-accent mb-2">2/3</div>
-            <div className="text-sm font-medium">Scendere di quinta</div>
-            <div className="text-xs text-muted-foreground">
-              Do → Fa (poi ×2 per l'ottava)
-            </div>
-          </div>
-
-          <div className="module-card text-center">
-            <div className="text-3xl font-bold text-blue-500 mb-2">7</div>
-            <div className="text-sm font-medium">Note nella scala maggiore</div>
-            <div className="text-xs text-muted-foreground">
-              Do Re Mi Fa Sol La Si
-            </div>
-          </div>
-        </div>
-
-        <InfoBox type="info" title="L'ordine delle quinte">
-          <p className="mb-2">Le note non vengono generate nell'ordine della scala! Ecco la sequenza:</p>
-          <ol className="list-decimal list-inside space-y-1 text-sm">
-            <li><strong>Do</strong> - Nota di partenza (1/1)</li>
-            <li><strong>Sol</strong> - Prima quinta: Do × 3/2 = 3/2</li>
-            <li><strong>Re</strong> - Seconda quinta: Sol × 3/2 = 9/4 → ÷2 = 9/8</li>
-            <li><strong>La</strong> - Terza quinta: Re × 3/2 = 27/16</li>
-            <li><strong>Mi</strong> - Quarta quinta: La × 3/2 = 81/32 → ÷2 = 81/64</li>
-            <li><strong>Si</strong> - Quinta quinta: Mi × 3/2 = 243/128</li>
-            <li><strong>Fa</strong> - Quinta discendente: Do × 2/3 × 2 = 4/3</li>
-          </ol>
-          <p className="mt-2 text-sm">Solo dopo averle riordinate per frequenza otteniamo: Do, Re, Mi, Fa, Sol, La, Si!</p>
-        </InfoBox>
-
-      </div>
+      <p>
+        Bastano quindi due operazioni: × 3/2 per salire di quinta, × 2/3 per scendere, e un fattore 2
+        per restare nell’ottava. Il modulo 11 mostra che cosa succede quando si prosegue oltre le sette note.
+      </p>
     </ModuleLayout>
   );
 };

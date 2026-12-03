@@ -25,16 +25,8 @@ const Module14 = lazy(() => import('./pages/Module14'));
 const Glossario = lazy(() => import('./pages/Glossario'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-// Loading fallback component
 function LoadingFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <div className="inline-block w-16 h-16 border-4 border-accent/40 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-gray-700 dark:text-gray-300 font-semibold">Caricamento...</p>
-      </div>
-    </div>
-  );
+  return <p className="px-5 pt-20 text-sm text-muted-foreground">Caricamento…</p>;
 }
 
 // Inner app with keyboard shortcuts

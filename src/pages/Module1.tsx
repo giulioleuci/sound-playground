@@ -3,7 +3,7 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { WaveVisualizer } from '@/components/WaveVisualizer';
 import { PlayButton } from '@/components/PlayButton';
 import { Slider } from '@/components/Slider';
-import { InfoBox } from '@/components/InfoBox';
+import { Figure, Note } from '@/components/Book';
 import { TermTooltip } from '@/components/TermTooltip';
 import { useAudioContext } from '@/hooks/useAudioContext';
 
@@ -35,78 +35,38 @@ const Module1 = () => {
   return (
     <ModuleLayout
       moduleNumber={1}
-      title="Il suono come vibrazione"
-      description="Ogni suono che senti nasce da qualcosa che vibra. Scopri la connessione tra movimento e suono."
-      nextModule={{ path: '/modulo-2', title: 'Frequenza' }}
+      description="Ogni suono nasce da qualcosa che vibra. Questo modulo collega il movimento di un oggetto a quello che arriva all’orecchio."
     >
-      <div className="space-y-8">
-        {/* Main interactive area */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-4">
-            Osserva l'onda sonora
-          </h3>
-          
-          <WaveVisualizer
-            frequency={currentFrequency}
-            amplitude={60}
-            isAnimating={isPlaying}
-            speed={speed}
-          />
+      <p>
+        Una corda pizzicata, la membrana di un tamburo, le corde vocali: in tutti questi casi
+        qualcosa si muove avanti e indietro molto in fretta. Questo movimento si chiama{' '}
+        <TermTooltip term="frequenza">vibrazione</TermTooltip>, ed è l’origine di ogni suono.
+      </p>
+      <p>
+        L’oggetto che vibra spinge l’aria vicina, che a sua volta spinge quella più lontana.
+        La perturbazione si propaga come un’onda sull’acqua, finché raggiunge l’orecchio,
+        che la trasforma in suono.
+      </p>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-center gap-6">
-            <PlayButton 
-              isPlaying={isPlaying} 
-              onToggle={handleTogglePlay}
-              size="lg"
-            />
-            
-            <div className="flex-1 w-full">
-              <Slider
-                value={speed}
-                onChange={handleSpeedChange}
-                min={0.5}
-                max={2}
-                step={0.1}
-                label="Velocità della vibrazione"
-                unit="x"
-              />
-            </div>
+      <Figure n="1.1" caption="Un’onda sonora. L’altoparlante vibra con la velocità scelta dal cursore; la curva ne mostra l’andamento.">
+        <WaveVisualizer frequency={currentFrequency} amplitude={60} isAnimating={isPlaying} speed={speed} />
+        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end">
+          <PlayButton isPlaying={isPlaying} onToggle={handleTogglePlay} />
+          <div className="flex-1">
+            <Slider value={speed} onChange={handleSpeedChange} min={0.5} max={2} step={0.1} label="Velocità della vibrazione" unit="×" />
           </div>
         </div>
+      </Figure>
 
-        {/* Explanation */}
-        <InfoBox type="tip" title="Cosa sta succedendo?">
-          Quando premi play, stai facendo vibrare l'aria attraverso gli altoparlanti. 
-          L'onda che vedi rappresenta questa vibrazione: quando è veloce il suono è acuto, 
-          quando è lenta il suono è grave.
-        </InfoBox>
+      <p>
+        Con il suono acceso, sposta il cursore. Quando la vibrazione accelera le creste dell’onda
+        si avvicinano e il suono diventa più acuto; quando rallenta si allontanano e il suono diventa più grave.
+      </p>
 
-        {/* Key concepts */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">Il suono è movimento</h4>
-            <p className="text-sm text-muted-foreground">
-              Ogni suono è creato da qualcosa che si muove avanti e indietro molto velocemente:
-              una corda, la membrana di un tamburo, le tue corde vocali. Questo movimento si chiama <TermTooltip term="frequenza">vibrazione</TermTooltip>.
-            </p>
-          </div>
-          
-          <div className="module-card">
-            <h4 className="font-semibold mb-2">Le orecchie "vedono" le vibrazioni</h4>
-            <p className="text-sm text-muted-foreground">
-              Le vibrazioni viaggiano nell'aria come onde nell'acqua.
-              Quando raggiungono le tue orecchie, le trasformi in suoni. La velocità di queste vibrazioni è la <TermTooltip term="frequenza">frequenza</TermTooltip>.
-            </p>
-          </div>
-        </div>
-
-        {/* Experiment suggestion */}
-        <InfoBox type="info" title="Prova tu!">
-          Muovi il cursore mentre ascolti: nota come il suono cambia insieme all'onda.
-          Vibrazioni più veloci = suoni più acuti. Vibrazioni più lente = suoni più gravi.
-        </InfoBox>
-
-      </div>
+      <Note>
+        Il numero di vibrazioni al secondo si chiama <TermTooltip term="frequenza">frequenza</TermTooltip>.
+        Il modulo 2 la misura in hertz.
+      </Note>
     </ModuleLayout>
   );
 };

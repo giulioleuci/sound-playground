@@ -1,35 +1,19 @@
-/**
- * DarkModeToggle Component
- */
-
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/hooks/useProgress';
-import { cn } from '@/lib/utils';
 
-export function DarkModeToggle({ className }: { className?: string }) {
+export function DarkModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-
-  const handleToggle = () => {
-    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
-  };
+  const dark = resolvedTheme === 'dark';
+  const label = `Tema ${dark ? 'chiaro' : 'scuro'}`;
 
   return (
     <button
-      onClick={handleToggle}
-      className={cn(
-        'p-2 rounded-lg transition-colors',
-        'bg-muted',
-        'hover:bg-muted',
-        'text-foreground',
-        className
-      )}
-      title={`Passa a tema ${resolvedTheme === 'dark' ? 'chiaro' : 'scuro'}`}
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      className="rounded p-1 text-muted-foreground hover:text-foreground"
+      aria-label={label}
+      title={label}
     >
-      {resolvedTheme === 'dark' ? (
-        <Sun className="w-5 h-5" />
-      ) : (
-        <Moon className="w-5 h-5" />
-      )}
+      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 }

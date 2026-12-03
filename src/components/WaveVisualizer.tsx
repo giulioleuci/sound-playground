@@ -65,18 +65,14 @@ export const WaveVisualizer = ({
     }
 
     // Draw wave
-    const normalizedFrequency = frequency / 440; // Normalize around A4
-    const waveLength = width / (2 + normalizedFrequency * 3);
+    // Cycles on screen proportional to frequency (110 Hz = 1 cycle), so 2:1 looks 2:1
+    const waveLength = width / (frequency / 110);
     const waveAmplitude = (amplitude / 100) * (height / 3);
 
     ctx.strokeStyle = waveColor;
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-
-    // Add glow effect
-    ctx.shadowColor = waveColor;
-    ctx.shadowBlur = 10;
 
     ctx.beginPath();
     for (let x = 0; x <= width; x++) {
@@ -88,9 +84,6 @@ export const WaveVisualizer = ({
       }
     }
     ctx.stroke();
-
-    // Reset shadow
-    ctx.shadowBlur = 0;
 
     if (isAnimating) {
       phaseRef.current += 0.05 * speed * (frequency / 440);
@@ -134,7 +127,7 @@ export const WaveVisualizer = ({
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-48 rounded-lg wave-canvas"
+      className="w-full h-48 rounded bg-muted/40"
       style={{ display: 'block' }}
     />
   );
