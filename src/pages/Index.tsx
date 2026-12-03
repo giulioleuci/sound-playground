@@ -1,6 +1,5 @@
 // avoid-ai-design-ignore-file: L6 (single left-aligned column by design)
 import { ModuleCard } from '@/components/ModuleCard';
-import { ProgressBar } from '@/components/ProgressBar';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 
 const modules = [
@@ -107,10 +106,6 @@ const Index = () => {
       </header>
 
       <main className="container mx-auto px-4 pb-16">
-        <div className="mb-12 max-w-3xl">
-          <ProgressBar showDetails={true} />
-        </div>
-
         <h2 className="section-title mb-2">I moduli</h2>
         <ol className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 border-t border-border">
           {modules.map((module) => (

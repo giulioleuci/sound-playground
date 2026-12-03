@@ -23,7 +23,6 @@ const Module12 = lazy(() => import('./pages/Module12'));
 const Module13 = lazy(() => import('./pages/Module13'));
 const Module14 = lazy(() => import('./pages/Module14'));
 const Glossario = lazy(() => import('./pages/Glossario'));
-const Sfida = lazy(() => import('./pages/Sfida'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Loading fallback component
@@ -163,14 +162,6 @@ function AppContent() {
           element={
             <Suspense fallback={<LoadingFallback />}>
               <Glossario />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/sfida"
-          element={
-            <Suspense fallback={<LoadingFallback />}>
-              <Sfida />
             </Suspense>
           }
         />

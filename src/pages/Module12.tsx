@@ -9,13 +9,10 @@ import { InfoBox } from '@/components/InfoBox';
 import { PlayButton } from '@/components/PlayButton';
 import { Slider } from '@/components/Slider';
 import { getAudioContext, stopOscillator, type OscillatorNodes } from '@/lib/audioUtils';
-import { useModuleStatus } from '@/hooks/useProgress';
 import { useCanvas } from '@/hooks/useCanvas';
 import { clearCanvas, drawSineWave } from '@/lib/canvasUtils';
 import { PresetManager } from '@/components/PresetManager';
 import { TermTooltip } from '@/components/TermTooltip';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Spectrogram } from '@/components/Spectrogram';
 
 interface Harmonic {
@@ -41,7 +38,6 @@ export default function Module12() {
   const [harmonics, setHarmonics] = useState<Harmonic[]>(HAMMOND_DRAWBARS);
   const oscillatorsRef = useRef<OscillatorNodes[]>([]);
   const masterGainRef = useRef<GainNode | null>(null);
-  const { markCompleted } = useModuleStatus(12);
 
   // Visualizzazione forma d'onda composita
   const draw = useCallback(
@@ -332,22 +328,7 @@ export default function Module12() {
           </ul>
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={12} questions={getQuizForModule(12)} />
-        </div>
 
-        <div className="flex justify-center">
-          <button
-            onClick={() => markCompleted(100)}
-            className="px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
-          >
-            Segna Modulo Come Completato
-          </button>
-        </div>
       </div>
     </ModuleLayout>
   );

@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
-import { ProgressBadge } from '@/components/ProgressBar';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 
 interface ModuleLayoutProps {
@@ -41,7 +40,6 @@ export const ModuleLayout = ({
           </div>
 
           <nav className="flex items-center gap-3">
-            <ProgressBadge />
             <DarkModeToggle />
 
             <span className="text-border hidden sm:inline">|</span>

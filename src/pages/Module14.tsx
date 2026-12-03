@@ -8,11 +8,8 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
 import { PlayButton } from '@/components/PlayButton';
 import { getAudioContext, stopOscillator, type OscillatorNodes } from '@/lib/audioUtils';
-import { useModuleStatus } from '@/hooks/useProgress';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Brain, Volume2, VolumeX, TrendingUp, Headphones, Layers, Music } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Spectrogram } from '@/components/Spectrogram';
 
 export default function Module14() {
@@ -30,7 +27,6 @@ export default function Module14() {
   const missingFundMasterGainRef = useRef<GainNode | null>(null);
   const shepardIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const tritoneIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const { markCompleted } = useModuleStatus(14);
 
   // Shepard Tone - scala infinita che sale
   const handleShepardTone = useCallback(() => {
@@ -678,22 +674,7 @@ export default function Module14() {
           </ul>
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={14} questions={getQuizForModule(14)} />
-        </div>
 
-        <div className="flex justify-center">
-          <button
-            onClick={() => markCompleted(100)}
-            className="px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
-          >
-            Segna Modulo Come Completato
-          </button>
-        </div>
       </div>
     </ModuleLayout>
   );

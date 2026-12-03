@@ -6,8 +6,6 @@ import { Slider } from '@/components/Slider';
 import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { useAudioContext } from '@/hooks/useAudioContext';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 
 const Module2 = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -154,13 +152,6 @@ const Module2 = () => {
           </p>
         </div>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={2} questions={getQuizForModule(2)} />
-        </div>
       </div>
     </ModuleLayout>
   );

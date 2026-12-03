@@ -3,8 +3,6 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Square } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Spectrogram } from '@/components/Spectrogram';
 import { getAudioContext } from '@/lib/audioUtils';
 
@@ -353,13 +351,6 @@ const Module4 = () => {
           <TermTooltip term="armonico">armonici</TermTooltip> in proporzioni precise. Nel prossimo modulo vedremo come funziona la scomposizione di Fourier!
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={4} questions={getQuizForModule(4)} />
-        </div>
       </div>
     </ModuleLayout>
   );

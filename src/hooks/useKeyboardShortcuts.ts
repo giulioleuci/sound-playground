@@ -25,9 +25,6 @@ export function useKeyboardShortcuts(customHandlers?: Record<string, () => void>
       } else if (event.key === 'g' && !event.ctrlKey && !event.metaKey) {
         navigate('/glossario');
         event.preventDefault();
-      } else if (event.key === 's' && !event.ctrlKey && !event.metaKey) {
-        navigate('/sfida');
-        event.preventDefault();
       } else if (event.key >= '1' && event.key <= '9') {
         const moduleNum = parseInt(event.key);
         if (moduleNum <= 14) {

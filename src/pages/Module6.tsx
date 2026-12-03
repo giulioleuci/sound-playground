@@ -4,8 +4,6 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Play } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 
 const notes = [
   { name: 'Do₃', frequency: 261.63, ratio: '1' },
@@ -200,13 +198,6 @@ const Module6 = () => {
           Ogni ottava moltiplica per 2!
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={6} questions={getQuizForModule(6)} />
-        </div>
       </div>
     </ModuleLayout>
   );

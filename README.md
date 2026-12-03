@@ -11,7 +11,6 @@ Sound Playground è una piattaforma didattica che guida gli utenti attraverso i 
 - Armoniche e trasformata di Fourier
 - Scale musicali e temperamenti
 - Sintesi audio e psicoacustica
-- Quiz interattivi e giochi di ear training
 
 ## ✨ Caratteristiche
 

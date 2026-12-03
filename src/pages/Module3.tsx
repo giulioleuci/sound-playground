@@ -6,8 +6,6 @@ import { Slider } from '@/components/Slider';
 import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { useAudioContext } from '@/hooks/useAudioContext';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Oscilloscope } from '@/components/Spectrogram';
 
 const Module3 = () => {
@@ -182,13 +180,6 @@ const Module3 = () => {
           </div>
         </div>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={3} questions={getQuizForModule(3)} />
-        </div>
       </div>
     </ModuleLayout>
   );

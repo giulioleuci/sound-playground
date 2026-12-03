@@ -8,14 +8,11 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
 import { Slider } from '@/components/Slider';
 import { getAudioContext } from '@/lib/audioUtils';
-import { useModuleStatus } from '@/hooks/useProgress';
 import { useCanvas } from '@/hooks/useCanvas';
 import { clearCanvas } from '@/lib/canvasUtils';
 import { PresetManager } from '@/components/PresetManager';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Music, Piano, Guitar, Drum } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Oscilloscope } from '@/components/Spectrogram';
 
 interface ADSRParams {
@@ -43,7 +40,6 @@ export default function Module13() {
   const [isPlaying, setIsPlaying] = useState(false);
   const noteStartTimeRef = useRef<number>(0);
   const activeGainRef = useRef<GainNode | null>(null);
-  const { markCompleted } = useModuleStatus(13);
 
   // Visualizza ADSR envelope
   const draw = useCallback(
@@ -412,22 +408,7 @@ export default function Module13() {
           </ul>
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={13} questions={getQuizForModule(13)} />
-        </div>
 
-        <div className="flex justify-center">
-          <button
-            onClick={() => markCompleted(100)}
-            className="px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
-          >
-            Segna Modulo Come Completato
-          </button>
-        </div>
       </div>
     </ModuleLayout>
   );

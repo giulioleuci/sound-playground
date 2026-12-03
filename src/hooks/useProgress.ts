@@ -1,89 +1,18 @@
 /**
- * Custom Hooks per Progress Tracking e Storage
+ * Custom Hooks per preferenze, preset e tema
  */
 
 import { useState, useEffect, useCallback } from 'react';
 import {
-  getModuleProgress,
-  markModuleCompleted,
-  markModuleVisited,
-  isModuleCompleted,
-  getCompletionPercentage,
   getPreferences,
   setPreference,
   getPresets,
   savePreset,
   deletePreset,
   getPresetsByModule,
-  type ModuleProgress,
   type UserPreferences,
   type AudioPreset,
 } from '@/lib/storage';
-
-/**
- * Hook per tracciare progresso moduli
- */
-export function useModuleProgress() {
-  const [progress, setProgress] = useState<ModuleProgress[]>([]);
-  const [completionPercentage, setCompletionPercentage] = useState(0);
-
-  useEffect(() => {
-    const loadProgress = () => {
-      setProgress(getModuleProgress());
-      setCompletionPercentage(getCompletionPercentage());
-    };
-
-    loadProgress();
-
-    // Listen per storage events (sync tra tabs)
-    window.addEventListener('storage', loadProgress);
-    return () => window.removeEventListener('storage', loadProgress);
-  }, []);
-
-  const markCompleted = useCallback((moduleNumber: number, quizScore?: number) => {
-    markModuleCompleted(moduleNumber, quizScore);
-    setProgress(getModuleProgress());
-    setCompletionPercentage(getCompletionPercentage());
-  }, []);
-
-  const markVisited = useCallback((moduleNumber: number) => {
-    markModuleVisited(moduleNumber);
-    setProgress(getModuleProgress());
-  }, []);
-
-  const isCompleted = useCallback((moduleNumber: number) => {
-    return isModuleCompleted(moduleNumber);
-  }, []);
-
-  return {
-    progress,
-    completionPercentage,
-    markCompleted,
-    markVisited,
-    isCompleted,
-  };
-}
-
-/**
- * Hook per singolo modulo
- */
-export function useModuleStatus(moduleNumber: number) {
-  const { progress, markCompleted, markVisited, isCompleted } = useModuleProgress();
-
-  const moduleProgress = progress.find(p => p.moduleNumber === moduleNumber);
-
-  useEffect(() => {
-    // Auto-mark come visitato quando il modulo viene montato
-    markVisited(moduleNumber);
-  }, [moduleNumber, markVisited]);
-
-  return {
-    isCompleted: isCompleted(moduleNumber),
-    lastVisited: moduleProgress?.lastVisited,
-    quizScore: moduleProgress?.quizScore,
-    markCompleted: (score?: number) => markCompleted(moduleNumber, score),
-  };
-}
 
 /**
  * Hook per preferenze utente

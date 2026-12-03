@@ -3,8 +3,6 @@ import { ModuleLayout } from '@/components/ModuleLayout';
 import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Play, RotateCcw, Plus } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 
 interface ScaleNote {
   name: string;
@@ -402,13 +400,6 @@ const Module7 = () => {
           <p className="mt-2 text-sm">Solo dopo averle riordinate per frequenza otteniamo: Do, Re, Mi, Fa, Sol, La, Si!</p>
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={7} questions={getQuizForModule(7)} />
-        </div>
       </div>
     </ModuleLayout>
   );

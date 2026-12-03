@@ -1,17 +1,7 @@
 /**
  * LocalStorage Utilities
- * Gestione persistenza dati: progress tracking, preset, preferenze
+ * Gestione persistenza dati: preset, preferenze
  */
-
-/**
- * Interfaccia per progresso moduli
- */
-export interface ModuleProgress {
-  moduleNumber: number;
-  completed: boolean;
-  lastVisited?: Date;
-  quizScore?: number;
-}
 
 /**
  * Interfaccia per preset audio personalizzati
@@ -41,10 +31,8 @@ export interface UserPreferences {
  * Chiavi localStorage
  */
 const STORAGE_KEYS = {
-  PROGRESS: 'soundplayground_progress',
   PRESETS: 'soundplayground_presets',
   PREFERENCES: 'soundplayground_preferences',
-  QUIZ_RESULTS: 'soundplayground_quiz_results',
 } as const;
 
 /**
@@ -135,68 +123,6 @@ class Storage {
 }
 
 /**
- * === PROGRESS TRACKING ===
- */
-
-export function getModuleProgress(): ModuleProgress[] {
-  return Storage.get<ModuleProgress[]>(STORAGE_KEYS.PROGRESS, []);
-}
-
-export function setModuleProgress(progress: ModuleProgress[]): void {
-  Storage.set(STORAGE_KEYS.PROGRESS, progress);
-}
-
-export function markModuleCompleted(moduleNumber: number, quizScore?: number): void {
-  const progress = getModuleProgress();
-  const existingIndex = progress.findIndex(p => p.moduleNumber === moduleNumber);
-
-  const moduleProgress: ModuleProgress = {
-    moduleNumber,
-    completed: true,
-    lastVisited: new Date(),
-    quizScore,
-  };
-
-  if (existingIndex >= 0) {
-    progress[existingIndex] = moduleProgress;
-  } else {
-    progress.push(moduleProgress);
-  }
-
-  setModuleProgress(progress);
-}
-
-export function markModuleVisited(moduleNumber: number): void {
-  const progress = getModuleProgress();
-  const existingIndex = progress.findIndex(p => p.moduleNumber === moduleNumber);
-
-  if (existingIndex >= 0) {
-    progress[existingIndex].lastVisited = new Date();
-  } else {
-    progress.push({
-      moduleNumber,
-      completed: false,
-      lastVisited: new Date(),
-    });
-  }
-
-  setModuleProgress(progress);
-}
-
-export function isModuleCompleted(moduleNumber: number): boolean {
-  const progress = getModuleProgress();
-  const moduleProgress = progress.find(p => p.moduleNumber === moduleNumber);
-  return moduleProgress?.completed ?? false;
-}
-
-export function getCompletionPercentage(): number {
-  const progress = getModuleProgress();
-  const totalModules = 14; // 11 originali + 3 nuovi
-  const completedModules = progress.filter(p => p.completed).length;
-  return Math.round((completedModules / totalModules) * 100);
-}
-
-/**
  * === PRESET MANAGEMENT ===
  */
 
@@ -283,56 +209,13 @@ export function setPreference<K extends keyof UserPreferences>(
 }
 
 /**
- * === QUIZ RESULTS ===
- */
-
-export interface QuizResult {
-  moduleNumber: number;
-  score: number;
-  totalQuestions: number;
-  completedAt: Date;
-  answers: {
-    questionIndex: number;
-    correct: boolean;
-    userAnswer: number;
-    correctAnswer: number;
-  }[];
-}
-
-export function getQuizResults(): QuizResult[] {
-  return Storage.get<QuizResult[]>(STORAGE_KEYS.QUIZ_RESULTS, []);
-}
-
-export function saveQuizResult(result: QuizResult): void {
-  const results = getQuizResults();
-  results.push(result);
-  Storage.set(STORAGE_KEYS.QUIZ_RESULTS, results);
-
-  // Aggiorna anche il progress
-  markModuleCompleted(result.moduleNumber, result.score);
-}
-
-export function getQuizResultsByModule(moduleNumber: number): QuizResult[] {
-  return getQuizResults().filter(r => r.moduleNumber === moduleNumber);
-}
-
-export function getBestQuizScore(moduleNumber: number): number | null {
-  const results = getQuizResultsByModule(moduleNumber);
-  if (results.length === 0) return null;
-
-  return Math.max(...results.map(r => r.score));
-}
-
-/**
  * === UTILITIES ===
  */
 
 export function exportUserData(): string {
   const data = {
-    progress: getModuleProgress(),
     presets: getPresets(),
     preferences: getPreferences(),
-    quizResults: getQuizResults(),
     exportedAt: new Date(),
   };
 
@@ -343,10 +226,8 @@ export function importUserData(jsonData: string): boolean {
   try {
     const data = JSON.parse(jsonData);
 
-    if (data.progress) Storage.set(STORAGE_KEYS.PROGRESS, data.progress);
     if (data.presets) Storage.set(STORAGE_KEYS.PRESETS, data.presets);
     if (data.preferences) Storage.set(STORAGE_KEYS.PREFERENCES, data.preferences);
-    if (data.quizResults) Storage.set(STORAGE_KEYS.QUIZ_RESULTS, data.quizResults);
 
     return true;
   } catch (error) {

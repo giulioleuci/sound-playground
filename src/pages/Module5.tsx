@@ -4,8 +4,6 @@ import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { PlayButton } from '@/components/PlayButton';
 import { Plus, Minus } from 'lucide-react';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Spectrogram } from '@/components/Spectrogram';
 import { getAudioContext } from '@/lib/audioUtils';
 
@@ -367,13 +365,6 @@ const Module5 = () => {
           </div>
         </div>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={5} questions={getQuizForModule(5)} />
-        </div>
       </div>
     </ModuleLayout>
   );

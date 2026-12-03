@@ -4,8 +4,6 @@ import { InfoBox } from '@/components/InfoBox';
 import { TermTooltip } from '@/components/TermTooltip';
 import { Slider } from '@/components/Slider';
 import { PlayButton } from '@/components/PlayButton';
-import { Quiz } from '@/components/Quiz';
-import { getQuizForModule } from '@/data/quizzes';
 import { Spectrogram, Oscilloscope } from '@/components/Spectrogram';
 import { getAudioContext } from '@/lib/audioUtils';
 
@@ -325,13 +323,6 @@ const Module10 = () => {
           uguali ma non lo sono, senti i battimenti!
         </InfoBox>
 
-        {/* Quiz */}
-        <div className="module-card">
-          <h3 className="font-display text-xl font-semibold mb-6">
-            Verifica la tua comprensione
-          </h3>
-          <Quiz moduleNumber={10} questions={getQuizForModule(10)} />
-        </div>
       </div>
     </ModuleLayout>
   );
