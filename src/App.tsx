@@ -1,8 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Toaster } from '@/components/ui/toaster';
-import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
@@ -28,8 +25,6 @@ const Module14 = lazy(() => import('./pages/Module14'));
 const Glossario = lazy(() => import('./pages/Glossario'));
 const Sfida = lazy(() => import('./pages/Sfida'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-
-const queryClient = new QueryClient();
 
 // Loading fallback component
 function LoadingFallback() {
@@ -195,15 +190,11 @@ function AppContent() {
 const basename = import.meta.env.BASE_URL || '/';
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter basename={basename}>
-        <AppContent />
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <TooltipProvider>
+    <BrowserRouter basename={basename}>
+      <AppContent />
+    </BrowserRouter>
+  </TooltipProvider>
 );
 
 export default App;
